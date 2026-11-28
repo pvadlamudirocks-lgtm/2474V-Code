@@ -1,0 +1,5 @@
+include/commissioning_6c.hpp:1:9: warning: #pragma once in main file
+    1 | #pragma once
+      |         ^~~~
+include/commissioning_6c.hpp:32:15: error: static assertion failed: Legacy autonomous-only powered path remains locked; use Phase 6E.1
+   32 | static_assert(!VALKYRIE_6C_NATIVE,"Legacy autonomous-only powered path remains locked; use Phase 6E.1");

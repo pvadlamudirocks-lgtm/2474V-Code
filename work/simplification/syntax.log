@@ -1,0 +1,8 @@
+src/autons.cpp: In function 'void autons::boomerang()':
+src/autons.cpp:26:36: error: designator order for field 'lemlib::MoveToPoseParams::lead' does not match declaration order in 'lemlib::MoveToPoseParams'
+   26 | void boomerang(){chassis.moveToPose(12,24,45,5000,{.maxSpeed=50,.lead=.4});}
+      |                  ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/autons.cpp: In function 'void autons::reverse_boomerang()':
+src/autons.cpp:27:44: error: designator order for field 'lemlib::MoveToPoseParams::lead' does not match declaration order in 'lemlib::MoveToPoseParams'
+   27 | void reverse_boomerang(){chassis.moveToPose(-12,-24,45,5000,{.forwards=false,.maxSpeed=50,.lead=.4});}
+      |                          ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

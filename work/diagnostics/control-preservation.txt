@@ -1,0 +1,5 @@
+UNCHANGED class DirectDrivePolicy {
+UNCHANGED class GuardedMechanismHardware
+UNCHANGED     static void watchdog
+UNCHANGED     bool setup(bool observed_calibration)
+UNCHANGED     DriveInput input()

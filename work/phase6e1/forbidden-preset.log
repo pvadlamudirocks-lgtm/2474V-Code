@@ -1,0 +1,6 @@
+include/commissioning_6c.hpp:1:9: warning: #pragma once in main file
+    1 | #pragma once
+      |         ^~~~
+include/commissioning_6c.hpp:33:24: error: static assertion failed: Phase 6E.1 permits only point preset 1, never bench/shadow/other native presets
+   33 | static_assert(!powered || (native_review_approved && !VALKYRIE_6C_BENCH && !VALKYRIE_6D_SHADOW && VALKYRIE_6C_TEST==1),
+      |               ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

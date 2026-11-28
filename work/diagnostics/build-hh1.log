@@ -1,0 +1,43 @@
+In file included from include/lemlib/logger/logger.hpp:9,
+                 from include/lemlib/api.hpp:8,
+                 from include/chassis.hpp:3,
+                 from C:\Users\vadla\Downloads\2474V-LemLib-2E\src\chassis.cpp:1:
+include/lemlib/logger/baseSink.hpp: In member function 'void lemlib::BaseSink::log(lemlib::Level, fmt::v10::format_string<T ...>, T&& ...)':
+include/lemlib/logger/baseSink.hpp:80:78: warning: missing initializer for member 'lemlib::Message::message' [-Wmissing-field-initializers]
+   80 |             Message message = Message {.level = level, .time = pros::millis()};
+      |                                                                              ^
+Compiled chassis.cpp
+Compiled commissioning_runtime.cpp
+Compiled drive_diagnostics.cpp
+Compiled driver_control.cpp
+Compiled driver_pros_adapter.cpp
+In file included from include/lemlib/logger/logger.hpp:9,
+                 from include/lemlib/api.hpp:8,
+                 from include/native_motion_lemlib.hpp:3,
+                 from include/integrated_pros.hpp:4,
+                 from C:\Users\vadla\Downloads\2474V-LemLib-2E\src\integrated_pros.cpp:1:
+include/lemlib/logger/baseSink.hpp: In member function 'void lemlib::BaseSink::log(lemlib::Level, fmt::v10::format_string<T ...>, T&& ...)':
+include/lemlib/logger/baseSink.hpp:80:78: warning: missing initializer for member 'lemlib::Message::message' [-Wmissing-field-initializers]
+   80 |             Message message = Message {.level = level, .time = pros::millis()};
+      |                                                                              ^
+Compiled integrated_pros.cpp
+Compiled integrated_runtime.cpp
+Compiled lifecycle_pros.cpp
+Compiled lift_control.cpp
+Compiled main.cpp
+Compiled mechanisms_pros_adapter.cpp
+Compiled mechanisms.cpp
+In file included from include/lemlib/logger/logger.hpp:9,
+                 from include/lemlib/api.hpp:8,
+                 from include/native_motion_lemlib.hpp:3,
+                 from C:\Users\vadla\Downloads\2474V-LemLib-2E\src\native_motion_lemlib.cpp:1:
+include/lemlib/logger/baseSink.hpp: In member function 'void lemlib::BaseSink::log(lemlib::Level, fmt::v10::format_string<T ...>, T&& ...)':
+include/lemlib/logger/baseSink.hpp:80:78: warning: missing initializer for member 'lemlib::Message::message' [-Wmissing-field-initializers]
+   80 |             Message message = Message {.level = level, .time = pros::millis()};
+      |                                                                              ^
+Compiled native_motion_lemlib.cpp
+Compiled robot_lifecycle.cpp
+   text	   data	    bss	    dec	    hex	filename
+2332992	   6542	60017185	62356719	3b77cef	C:\Users\vadla\Downloads\2474V-LemLib-2E\work\diagnostics\build-hh1\cold.package.elf
+  36851	     16	48235476	48272343	2e093d7	C:\Users\vadla\Downloads\2474V-LemLib-2E\work\diagnostics\build-hh1\hot.package.elf
+PASS: fresh compile/link and V5 binaries, heading hold=1, output=C:\Users\vadla\Downloads\2474V-LemLib-2E\work\diagnostics\build-hh1; no upload

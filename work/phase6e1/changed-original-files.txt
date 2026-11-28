@@ -1,0 +1,5 @@
+include/commissioning_6c.hpp
+include/drive_diagnostics.hpp
+src/commissioning_runtime.cpp
+src/drive_diagnostics.cpp
+tools/build_diagnostics_native.ps1

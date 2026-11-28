@@ -1,0 +1,68 @@
+{
+  "phase": "6D2-startup-retry",
+  "files": [
+    {
+      "path": "src/commissioning_runtime.cpp",
+      "before": "1cfedbb0a946d353851365b2d5b12260f403ae36c71a57cc321f2a3056a3d528",
+      "after": "56001fc5b06a0dd1c75017108855a15dbda23cedad447bf2ecccd2fd5c157d7a"
+    }
+  ],
+  "unchanged": [
+    {
+      "path": "firmware/LemLib.a",
+      "sha256": "bc918ee483d65d164e38f1741b4b4c1a7414d86c7e8cb9d767bf8976e00116fe"
+    },
+    {
+      "path": "include/robot_config.hpp",
+      "sha256": "5df10ecaab38110153cf78cd03552c2f4cff08193570efe201f3afb724a4998b"
+    },
+    {
+      "path": "include/native_output_guard.hpp",
+      "sha256": "569b8889f177f9479f1ff2ba034855ee7a8a0f097c0db66006de7000126066f5"
+    },
+    {
+      "path": "include/native_motion.hpp",
+      "sha256": "07ffe477c6e070be17622fe43d8825af7af67c8b224910424921f9e70bd84782"
+    },
+    {
+      "path": "src/native_motion_lemlib.cpp",
+      "sha256": "e91799e401769d53f5d5062e5e3357b92fb3d79427e47cd00ce0bab4d87f6ec0"
+    },
+    {
+      "path": "include/runtime_interlock.hpp",
+      "sha256": "5e0326d6ef80909767bd1fbad5085be924d70b23013eeae5e4956eb679dce0f4"
+    },
+    {
+      "path": "include/drive_diagnostics_config.hpp",
+      "sha256": "53478b73d8294882d9122d53019bcba94b4c10d2efed89d6100d7bc6686cdfcc"
+    },
+    {
+      "path": "include/pitch_recovery.hpp",
+      "sha256": "6bc12fb1a8ff9cf4b180de14ec9163eca8ff637e2a66957657551f1e0b305f7f"
+    },
+    {
+      "path": "include/driver_heading_hold.hpp",
+      "sha256": "c5b07883663584e6ab18b08428c69a8a40f1c8ee4ae94de6b71c39f61f7129b8"
+    },
+    {
+      "path": "Makefile",
+      "sha256": "b1f70befa36b049a0be1d02df2081dc83b644799bf4e282a9d3fc7a8e60d69c7"
+    },
+    {
+      "path": "common.mk",
+      "sha256": "7620e7634630cff160471120c05c0854df2057ceff115d06cf38ed05148c999e"
+    },
+    {
+      "path": "include/drive_diagnostics.hpp",
+      "sha256": "3fe2d20605b15d63dcf430faae3650930d788dceb261796bd843a8ed3c19feed"
+    },
+    {
+      "path": "src/drive_diagnostics.cpp",
+      "sha256": "6474c722d4864640df4516a62d79d1d740ab2f33fc3c8393b168393bb9077ad3"
+    },
+    {
+      "path": "include/commissioning_6c.hpp",
+      "sha256": "3b981e9ef7cfab375b357d376f071d6f9e3902c72ca388a5e3fefb1601155e51"
+    }
+  ]
+}
