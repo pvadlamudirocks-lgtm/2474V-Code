@@ -29,7 +29,31 @@ constexpr bool uniquePorts(){
  }return true;
 }
 static_assert(uniquePorts(),"Distance port collision with active or reserved device");
-inline constexpr std::array<SensorGeometry,3> geometry{}; // All unmeasured
+// Measured December 3, 2026.
+// Coordinates in inches relative to odometry center.
+// Mount geometry measured; sensor performance not yet qualified.
+inline constexpr std::array<SensorGeometry,3> geometry{{
+    // P8 - Left, height 10.50 inches
+    {
+        .calibrated = false,
+        .lift_mounted = false,
+        .x = -4.50,
+        .y = 5.00,
+        .yaw = 270.0
+    },
+
+    // P9 - Front, not installed
+    {},
+
+    // P10 - Right, height 11.00 inches
+    {
+        .calibrated = false,
+        .lift_mounted = false,
+        .x = 4.00,
+        .y = 2.75,
+        .yaw = 90.0
+    }
+}};
 // Front: collection, preload score, stack score. Each is independently measured.
 inline constexpr std::array<SensorGeometry,3> front_geometry{};
 inline constexpr bool native_review_approved=false; // independent of old routes
@@ -49,3 +73,4 @@ inline constexpr Pose provisional_start{61.565f,-60.935f,0}; // NOT a deployment
 // No route qualification or motion authorization is implied by entering measurements.
 inline constexpr Plan plan{};
 }
+
