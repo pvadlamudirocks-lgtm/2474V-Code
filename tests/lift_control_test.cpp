@@ -15,7 +15,17 @@ int main(){
  assert(l.target(38.5,1000,Finish::hold,true,100,610));for(unsigned t=620;t<=820;t+=10)l.update(38.5,t);assert(l.status().mode==LiftMode::holding);assert(l.update(35,830).value==280);assert(!l.status().settled);
  assert(l.manual(true,false,35,840).value==200);assert(l.manual(false,false,35,850).value==0);assert(l.status().mode==LiftMode::idle);
  assert(l.target(38.5,1000,Finish::stop,false,35,860));assert(l.update(NAN,870).value==0);assert(l.status().mode==LiftMode::fault);assert(!l.ready());assert(!l.establish_home(0,880));
- LiftControl bad;assert(bad.establish_home(0,0));assert(bad.manual(true,false,90000,10).value==0);assert(bad.status().mode==LiftMode::fault);
+ // Finite out-of-range feedback is a directional limit, not a sensor fault.
+ // Preserve the startup reference and permit an explicit inward manual recovery.
+ LiftControl bad;assert(bad.establish_home(0,0));
+ assert(bad.manual(true,false,90000,10).value==0);assert(bad.ready());assert(bad.status().result==LiftResult::limit);
+ assert(!bad.target(38.5,1000,Finish::stop,false,90000,15));
+ assert(bad.manual(false,true,90000,20).value==-180);assert(bad.ready());
+ LiftControl low;assert(low.establish_home(0,0));
+ assert(low.manual(false,true,-10,10).value==0);assert(low.ready());assert(low.status().result==LiftResult::limit);
+ assert(!low.target(38.5,1000,Finish::stop,false,-10,15));
+ assert(low.manual(true,false,-10,20).value==200);assert(low.ready());
+ assert(!low.establish_home(0,30));
  LiftControl wrap;assert(wrap.establish_home(0,0xfffffff0u));assert(wrap.target(50,1000,Finish::stop,false,0,0xfffffff0u));assert(wrap.update(0,4).value==4000);
  std::cout<<"lift control tests passed\n";
 }

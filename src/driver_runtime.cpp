@@ -4,6 +4,7 @@
 #include "driver_heading_hold.hpp"
 #include <cmath>
 #include <cerrno>
+#include <cstdio>
 namespace robot {
 namespace {
 using commissioning::DriveInput;using commissioning::DriveOutput;
@@ -44,28 +45,67 @@ void run_driver(){
     if(!begin_driver())return;
     DirectDrivePolicy policy;commissioning::HeadingHold heading;
     bool previous_r1=false,previous_down=false;
+    bool arcade_fallback=!driver_feedback_available(), armed=false, mechanisms_available=driver_mechanisms_available(), odom_failed=false;
+    unsigned recoveries=0;
     while(!pros::competition::is_disabled()&&!pros::competition::is_autonomous()){
         const auto now=pros::millis();driver_heartbeat();
-        if(!sensors_healthy())break;
+        // A recovered sensor can still leave an invalid integrated pose. Do not
+        // re-enable heading hold mid-period on the strength of one valid sample.
+        if(!odom_failed&&!sensors_healthy()){
+            odom_failed=true;heading.reset();
+            std::printf("DRIVER WARNING: localization invalid; heading assist off for this driver period\n");
+        }
         DriveInput input{};input.allowed=true;
         errno=0;const int connected=hw::controller.is_connected();bool ok=!errno&&(connected==1||connected==2);
         bool a=false,up=false;ok=ok&&button(pros::E_CONTROLLER_DIGITAL_A,a);
-        errno=0;input.forward=hw::controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);ok=ok&&!errno&&std::abs(input.forward)<=127;
-        errno=0;input.turn=hw::controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);ok=ok&&!errno&&std::abs(input.turn)<=127;
-        errno=0;const int up_edge=hw::controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP);ok=ok&&!errno&&(up_edge==0||up_edge==1);up=up_edge==1;
-        bool l1=false,l2=false,r1=false,down=false,b=false,x=false,y=false;
-        ok=ok&&button(pros::E_CONTROLLER_DIGITAL_L1,l1)&&button(pros::E_CONTROLLER_DIGITAL_L2,l2)&&button(pros::E_CONTROLLER_DIGITAL_R1,r1)&&button(pros::E_CONTROLLER_DIGITAL_DOWN,down)&&button(pros::E_CONTROLLER_DIGITAL_B,b)&&button(pros::E_CONTROLLER_DIGITAL_X,x)&&button(pros::E_CONTROLLER_DIGITAL_Y,y);
+        errno=0;input.forward=hw::controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);ok=ok&&!errno&&input.forward>=-127&&input.forward<=127;
+        errno=0;input.turn=hw::controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);ok=ok&&!errno&&input.turn>=-127&&input.turn<=127;
+        errno=0;const int up_edge=hw::controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP);up=!errno&&up_edge==1;
+        bool l1=false,l2=false,r1=false,down=false,b=false,x=false;
+        const bool mechanism_input_ok=button(pros::E_CONTROLLER_DIGITAL_L1,l1)&&button(pros::E_CONTROLLER_DIGITAL_L2,l2)&&button(pros::E_CONTROLLER_DIGITAL_R1,r1)&&button(pros::E_CONTROLLER_DIGITAL_DOWN,down)&&button(pros::E_CONTROLLER_DIGITAL_B,b)&&button(pros::E_CONTROLLER_DIGITAL_X,x);
         input.valid=ok;input.held=a;
         legacy::Feedback fb{};fb.sampled_ms=pros::millis();
         errno=0;const auto l=hw::left.get_position(0);const int le=errno;
         errno=0;const auto r=hw::right.get_position(0);const int re=errno;
-        fb.left={l,legacy::Units::rotations,true};fb.right={r,legacy::Units::rotations,true};fb.valid=!le&&!re&&std::isfinite(l)&&std::isfinite(r);
-        auto base=policy.step(input,up,fb,pros::millis());if(!base)break;
-        const auto output=heading.apply(input,*base,chassis.getPose().theta,now);
-        if(!driver_output(output,policy.coast()))break;
-        const bool allow=ok&&!a&&output.active;
+        fb.left={l,legacy::Units::rotations,true};fb.right={r,legacy::Units::rotations,true};fb.valid=driver_feedback_available()&&!le&&!re&&std::isfinite(l)&&std::isfinite(r);
+        // Keep the existing neutral rearm on startup, controller loss or A.
+        if(!ok||a)armed=false;
+        else if(std::abs(input.forward)<=5&&std::abs(input.turn)<=5)armed=true;
+        const auto feedback_now=pros::millis();
+        if(!arcade_fallback&&!legacy::normalize(fb,feedback_now)){
+            arcade_fallback=true;policy.reset();heading.reset();
+            std::printf("DRIVER WARNING: encoder feedback; direct arcade, no position hold for this driver period\n");
+        }
+        std::optional<DriveOutput> base;
+        if(!arcade_fallback){
+            base=policy.step(input,up,fb,feedback_now);
+            if(!base){arcade_fallback=true;policy.reset();heading.reset();std::printf("DRIVER WARNING: feedback controller failed; direct arcade fallback\n");}
+        }
+        if(arcade_fallback){
+            base=DriveOutput{};
+            if(armed&&ok&&!a){
+                const auto cmd=legacy::arcade_mix(input.forward,input.turn);
+                if(cmd)base=DriveOutput{legacy::command_to_mv(cmd->left),legacy::command_to_mv(cmd->right),true};
+            }
+        }
+        DriveOutput output=*base;
+        if(!odom_failed&&!arcade_fallback)output=heading.apply(input,output,chassis.getPose().theta,now);
+        else heading.reset();
+        if(!driver_output(output,!arcade_fallback&&policy.coast())){
+            // Up to three recoveries per driver period, only when stopped outputs
+            // and ownership are verified. New input must pass neutral rearm.
+            if(recoveries>=3||!recover_driver_output())break;
+            ++recoveries;armed=false;policy.reset();heading.reset();
+            previous_r1=false;previous_down=false;pros::delay(10);continue;
+        }
+        const bool allow=ok&&!a&&output.active&&mechanism_input_ok;
         const mechanisms::DriverInput buttons{l1,l2,down&&!previous_down,r1&&!previous_r1,b,x};
-        if(!driver_mechanisms(buttons,allow,!l1&&!l2&&!down&&!r1&&!b&&!x))break;
+        if(mechanisms_available&&!driver_mechanisms(buttons,allow,!l1&&!l2&&!down&&!r1&&!b&&!x)){
+            // The mechanism session is quarantined; do not keep retrying a failed lift.
+            mechanisms_available=false;
+            if(!quarantine_driver_mechanisms()){std::printf("DRIVER STOP: mechanism zero write failed\n");break;}
+            std::printf("DRIVER WARNING: mechanism fault; lift/toggle stopped; drivetrain remains available\n");
+        }
         previous_r1=allow?r1:false;previous_down=allow?down:false;
         pros::delay(10);
     }

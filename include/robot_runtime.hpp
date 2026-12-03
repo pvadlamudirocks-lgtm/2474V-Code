@@ -14,8 +14,13 @@ bool begin_driver();
 void run_driver();
 bool driver_output(commissioning::DriveOutput output,bool coast);
 bool sensors_healthy();
+bool driver_mechanisms_available();
+bool driver_feedback_available();
+bool recover_driver_output();
 void driver_heartbeat();
 bool driver_mechanisms(mechanisms::DriverInput input,bool allowed,bool neutral);
+// Quarantine mechanism control, confirming zero writes before continuing drive.
+bool quarantine_driver_mechanisms();
 // Serialized, nonblocking autonomous mechanism interfaces. Physical qualification
 // is separate from startup homing. Persistent P16 reference is never reset here.
 bool lift_to(double degrees,unsigned timeout_ms,mechanisms::Finish finish=mechanisms::Finish::stop);

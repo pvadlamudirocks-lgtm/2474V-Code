@@ -18,7 +18,7 @@ lemlib::ControllerSettings angular_controller(3.5,0,10,0,1.5,150,3,300,0);
 lemlib::Drivetrain drivetrain(&hw::left,&hw::right,11.25,2.75,450,2);
 // Positive vertical offset is RIGHT; positive horizontal offset is FRONT.
 // Both verified Rotation directions remain non-reversed. Horizontal measurement is left-positive.
-lemlib::TrackingWheel vertical_tracker(&hw::vertical,1.9585,0.500,1);
-lemlib::TrackingWheel horizontal_tracker(&hw::horizontal,2.000,1.375,1);
+lemlib::TrackingWheel vertical_tracker(&hw::vertical,1.9585,1.200,1);
+lemlib::TrackingWheel horizontal_tracker(&hw::horizontal,2.000,2.000,1);
 lemlib::OdomSensors odometry(&vertical_tracker,nullptr,&horizontal_tracker,nullptr,&hw::imu);
 lemlib::Chassis chassis(drivetrain,lateral_controller,angular_controller,odometry);
