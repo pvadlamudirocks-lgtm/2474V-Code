@@ -70,7 +70,7 @@ int main(){
     assert(normal.motions.size()==6);
     const float xs[]={.021f,0,-18.874f,0,0,-26.130f},ys[]={20.308f,0,17.003f,0,0,15.432f};
     const float hs[]={0,298.38f,0,213.55f,253.21f,0};
-    const unsigned ts[]={3500,2200,3500,2200,1800,2500};
+    const unsigned ts[]={3500,2200,3500,900,1800,2500};
     const int speeds[]={65,55,65,55,55,40},ids[]={4,5,8,10,12,9};
     for(int i=0;i<6;++i){const auto& c=normal.motions[i];assert(c.timeout==ts[i]&&c.stage_id==ids[i]);
         if(c.kind==Kind::point){assert(c.target.x==xs[i]&&c.target.y==ys[i]&&c.point.forwards&&c.point.maxSpeed==speeds[i]&&c.point.minSpeed==0&&c.point.earlyExitRange==0);}

@@ -39,6 +39,19 @@ void menu_help(){
 void prompt(){std::printf("CAL_PROMPT,session=%u,trial=%u,mode=%s,next=%s,R2_or_Space,c_cancel,r_retry\n",capture.session,capture.trial,modeName(active_mode),eventName(active_mode,capture.event));}
 }
 Mode calibrationMode(){return active_mode;}
+void shadowTick(unsigned now,Pose pose,double lift,bool stationary){
+ if(!config::shadow_localization_enabled)return;
+ static std::array<std::array<Range,3>,3> history{};static unsigned samples=0,last=0,logged=0;
+ if(samples&&now-last<50)return;
+ last=now;
+ for(int i=0;i<3;++i)history[i][samples%3]=readRange(i);
+ ++samples;if(now-logged<250)return;logged=now;
+ for(int i=0;i<3;++i){
+  std::array<Range,3> ordered;for(unsigned j=0;j<3;++j)ordered[j]=history[i][(samples+j)%3];
+  const auto proposal=shadowCorrection(pose,config::geometry[i],config::shadow_walls[i],ordered,now,stationary?0:unknown,lift,stationary,false);
+  std::printf("DISTANCE SHADOW ms=%u port=%d accepted=%d reason=%s original=%.4f,%.4f,%.3f proposed=%.4f,%.4f,%.3f applied=0 sensor_qualified=%d\n",now,config::distance_ports[i],bool(proposal),proposal?"proposal_only":proposal.reason,pose.x,pose.y,pose.heading,proposal.pose.x,proposal.pose.y,proposal.pose.heading,config::geometry[i].calibrated);
+ }
+}
 void calibrationEnd(){capture.session=0;still=false;previous_valid=false;first_valid=false;cancelled=false;
  active_mode=config::calibration_mode;sensor_index=config::calibration_sensor_index;known_mm=config::measured_sensor_distance_mm;}
 void calibrationMenu(const MenuCommand& cmd,bool allowed){

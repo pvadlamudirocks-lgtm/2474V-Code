@@ -6,9 +6,10 @@ $out=Join-Path $root 'work\pinnacle'
 New-Item -ItemType Directory -Force $out | Out-Null
 $cc=(Resolve-Path $Compiler).Path;$env:PATH=(Split-Path $cc)+';'+$env:PATH;$env:TEMP=$out;$env:TMP=$out
 $script:results=@()
-function Test([string]$name,[string[]]$sources,[string[]]$includes=@('include')){
+function Test([string]$name,[string[]]$sources,[string[]]$includes=@('include'),[string[]]$flags=@()){
  $exe=Join-Path $out ($name+'.exe');$args=@('-std=c++20','-O0','-g','-Wall','-Wextra')
  foreach($i in $includes){$args+=('-I'+$i)}
+ $args+=$flags
  & $cc @args @sources -o $exe
  if($LASTEXITCODE){$script:results+="$name COMPILE_FAIL";return}
  & $exe
@@ -26,6 +27,8 @@ Test 'driver' @('tests/driver_control_test.cpp','src/driver_control.cpp')
 Test 'lift' @('tests/lift_control_test.cpp','src/lift_control.cpp')
 Test 'mechanisms' @('tests/mechanisms_test.cpp','src/mechanisms.cpp','src/lift_control.cpp')
 Test 'diagnostics' @('tests/drive_diagnostics_test.cpp','src/driver_control.cpp')
+Test 'diagnostics-legacy' @('tests/drive_diagnostics_test.cpp','src/driver_control.cpp') @('include') @('-DVALKYRIE_HH_SPEED_PRIORITY=0')
+Test 'diagnostics-bypass' @('tests/drive_diagnostics_test.cpp','src/driver_control.cpp') @('include') @('-DVALKYRIE_HEADING_HOLD=0')
 Test 'phase6e1' @('tests/phase6e1_test.cpp','work/phase6e1/native_output_guard.cpp','work/phase6e1/native_motion.cpp')
 Test 'interlock' @('tests/interlock_test.cpp')
 # The original wrapper extracts until a distant comment. Extract exactly one

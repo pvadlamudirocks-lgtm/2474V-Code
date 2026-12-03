@@ -53,6 +53,10 @@ struct Wall {
 struct Correction {Pose pose{};const char* reason="not checked";explicit operator bool()const{return reason==nullptr;}};
 Correction wallCorrection(Pose,const SensorGeometry&,const Wall&,const std::array<Range,3>&,
                          unsigned now,double speed,double lift,bool lift_settled,bool obstructed);
+// Pure proposal only: never grants permission to apply it. Geometry measurement
+// is independent of sensor performance qualification.
+Correction shadowCorrection(Pose,const SensorGeometry&,const Wall&,const std::array<Range,3>&,
+                          unsigned now,double speed,double lift,bool lift_settled,bool obstructed);
 struct Dock {
  bool qualified=false,required=false,target_visible=false;
  double target_mm=unknown,tolerance_mm=unknown,min_mm=unknown,max_mm=unknown;
@@ -85,7 +89,7 @@ struct Plan {
  ScoreProfile preload{},stack{};
  double collection_lift=unknown,safe_retreat_lift=unknown;
  unsigned stable_ms=200;
- bool preload_only=false; // supervised diagnostic only; must end at first score
+ bool preload_only=false; // independently qualified route; must end at first score
 };
 bool secondCycleAllowed(const Plan&,unsigned elapsed);
 const char* validate(const Plan&);

@@ -39,6 +39,8 @@ int main(){
  assert(std::freopen("work/pinnacle/menu-test.log","w",stdout));
  auto tick=[&](unsigned t,bool mark=false,double y=0,unsigned session=1){clock_ms=t;calibrationTick(session,t,mark,0,{0,float(y),0},0,0);};
  tick(0);assert(calibrationMode()==Mode::off);
+ for(int mode=1;mode<=16;++mode){calibrationMenu(parse(":mode="+std::to_string(mode)+"\n"),true);assert(calibrationMode()==static_cast<Mode>(mode));}
+ calibrationMenu(parse(":mode=0\n"),true);assert(calibrationMode()==Mode::off);
  calibrationMenu(parse(":mode=1\n"),false);assert(calibrationMode()==Mode::off);
  calibrationMenu(parse(":mode=1\n",2),true);assert(calibrationMode()==Mode::off);
  calibrationMenu(parse(":mode=1\n"),true);assert(calibrationMode()==Mode::gap_preload);

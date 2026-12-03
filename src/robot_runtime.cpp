@@ -73,7 +73,7 @@ bool overlap_mode_ok(){
 }
 bool pinnacle_field_mode_ok(){
     return !standalone_calibration.load()&&robot::pinnacle::authorizedMode(robot::pinnacle::NativeAuthorization::field,
-        false,robot::pinnacle::config::field_autonomous_qualified,
+        false,robot::pinnacle::config::select_preload_fallback?robot::pinnacle::config::preload_competition_qualified:robot::pinnacle::config::field_autonomous_qualified,
         {pros::competition::is_connected(),pros::competition::is_competition_switch(),pros::competition::is_field_control(),pros::competition::is_autonomous(),pros::competition::is_disabled()});
 }
 bool strict_session_mode_ok(){return pinnacle_field_session.load()?pinnacle_field_mode_ok():overlap_mode_ok();}
@@ -296,6 +296,11 @@ void route_recorder(void*){
             else std::printf("ROUTE KEYBOARD READY: Space or R2 marks a waypoint; tap Space at least 1.1s apart\n");
         }
 
+        if(robot::pinnacle::config::shadow_localization_enabled){
+            const auto q=chassis.getPose();bool stationary=true;
+            for(int p:{6,4,3,2}){errno=0;const double rpm=pros::c::motor_get_actual_velocity(p);stationary&=!errno&&std::isfinite(rpm)&&std::abs(rpm)<=robot::pinnacle::config::stationary_rpm;}
+            robot::pinnacle::shadowTick(now,{q.x,q.y,q.theta},mechanism_hw.lift_position(),stationary);
+        }
         if(now-optical_log_at>=250){
             robot::toggle_auto::Diagnostic snapshot;bool copied=false;
             if(mechanism_mutex.take(0)){snapshot=robot::toggle_auto::diagnostic();mechanism_mutex.give();copied=true;}
@@ -1179,7 +1184,7 @@ public:
     }
     bool pinnacleOpen(Pose release,double target,double xy,double heading,double lift_tolerance){
         Lock transition(transition_mutex);Lock mechanism(mechanism_mutex);
-        if(!strict_overlap_||!pinnacle::config::native_review_approved||!pinnacleStationary())return false;
+        if(!strict_overlap_||!(pinnacle::config::select_preload_fallback?pinnacle::config::preload_review_approved:pinnacle::config::native_review_approved)||!pinnacleStationary())return false;
         const double lift=mechanism_hw.lift_position();const auto q=chassis.getPose();
         if(!healthy_lift()||!std::isfinite(lift)||!std::isfinite(target)||!lift_.status().settled||
             std::abs(lift-target)>lift_tolerance||std::hypot(q.x-release.x,q.y-release.y)>xy||
@@ -1188,7 +1193,7 @@ public:
     }
     bool pinnacleClose(Pose target,double lift_target,double xy,double heading,double lift_tolerance){
         Lock transition(transition_mutex);Lock mechanism(mechanism_mutex);
-        if(!strict_overlap_||!pinnacle::config::native_review_approved||!pinnacleStationary()||!healthy_lift())return false;
+        if(!strict_overlap_||!(pinnacle::config::select_preload_fallback?pinnacle::config::preload_review_approved:pinnacle::config::native_review_approved)||!pinnacleStationary()||!healthy_lift())return false;
         const auto q=chassis.getPose();const double z=mechanism_hw.lift_position();
         if(!std::isfinite(z)||!std::isfinite(lift_target)||!lift_.status().settled||std::abs(z-lift_target)>lift_tolerance||
            std::hypot(q.x-target.x,q.y-target.y)>xy||std::abs(pinnacle::headingError(q.theta,target.heading))>heading)return false;
@@ -1350,7 +1355,7 @@ class PinnacleNativeAdapter final : public pinnacle::Port {
     }
 public:
     explicit PinnacleNativeAdapter(unsigned deadline):native_(deadline,true,pinnacle::config::authorization==pinnacle::NativeAuthorization::field){}
-    bool begin() override {return pinnacle::config::native_review_approved&&native_.begin();}
+    bool begin() override {return (pinnacle::config::select_preload_fallback?pinnacle::config::preload_review_approved:pinnacle::config::native_review_approved)&&native_.begin();}
     unsigned now() override{return native_.now();}
     void delay10() override{native_.delay10();}
     bool service(Sample& s) override{
@@ -1408,17 +1413,24 @@ public:
         if(!service(current)||!stationary())return false;
         const auto* geometry=selectedGeometry(stage.sensor,current.lift);
         if(!geometry){std::printf("PINNACLE WALL SKIP: unqualified front profile/lift motion\n");return true;}
+        if(!pinnacle::config::apply_distance_corrections){
+            const auto shadow=pinnacle::shadowCorrection(current.pose,*geometry,stage.wall,readings,now(),0,current.lift,current.settled,false);
+            std::printf("DISTANCE SHADOW accepted=%d reason=%s original=%.3f,%.3f,%.2f proposed=%.3f,%.3f,%.2f applied=0\n",bool(shadow),shadow?"proposal_only":shadow.reason,current.pose.x,current.pose.y,current.pose.heading,shadow.pose.x,shadow.pose.y,shadow.pose.heading);
+            return true;
+        }
         const auto correction=pinnacle::wallCorrection(current.pose,*geometry,stage.wall,
             readings,now(),0,current.lift,current.settled,!geometryValid(stage.sensor,current.lift));
         if(!correction){std::printf("PINNACLE WALL SKIP reason=%s\n",correction.reason);return true;}
         // Explicit stationary checkpoint only; never a boot or arbitrary sensor reset.
+        if(!pinnacle::config::apply_distance_corrections){std::printf("DISTANCE PROPOSAL applied=0 original=%.3f,%.3f,%.2f proposed=%.3f,%.3f,%.2f\n",current.pose.x,current.pose.y,current.pose.heading,correction.pose.x,correction.pose.y,correction.pose.heading);return true;}
         return setPose(correction.pose);
     }
 };
 void runConfiguredPinnacle(){
-    if(!pinnacle::config::native_review_approved){std::printf("PINNACLE LOCKED: native review, calibration and loader-clear input pending\n");return;}
-    const auto plan=pinnacle::authoredPlan();
-    if(plan.preload_only&&pinnacle::config::authorization!=pinnacle::NativeAuthorization::diagnostic){std::printf("PINNACLE LOCKED: preload-only plan is diagnostic only\n");return;}
+    if(!(pinnacle::config::select_preload_fallback?pinnacle::config::preload_review_approved:pinnacle::config::native_review_approved)){std::printf("PINNACLE LOCKED: native review, calibration and loader-clear input pending\n");return;}
+    const auto plan=pinnacle::config::select_preload_fallback?pinnacle::config::preload_plan:pinnacle::authoredPlan();
+    if(pinnacle::config::select_preload_fallback&&!plan.preload_only){std::printf("PINNACLE LOCKED: preload-only plan is diagnostic only\n");return;}
+    if(pinnacle::config::authorization==pinnacle::NativeAuthorization::field&&!(pinnacle::config::select_preload_fallback?pinnacle::config::preload_competition_qualified:pinnacle::config::field_autonomous_qualified))return;
     PinnacleNativeAdapter port(plan.deadline);
     const auto r=pinnacle::execute(plan,port);
     std::printf("PINNACLE OFFLINE ROUTE result=%s stage=%u\n",r?"complete":r.error,(unsigned)r.command);

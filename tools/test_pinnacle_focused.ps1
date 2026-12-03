@@ -21,3 +21,4 @@ foreach($mode in @(1,9)){
 }
 Invoke-Suite 'calibration-menu' @('tests/pinnacle_calibration_menu_test.cpp','src/pinnacle_logger.cpp','src/pinnacle_menu.cpp','src/pinnacle_offline.cpp','src/pinnacle_navigation.cpp') @('-DVALKYRIE_AUTON_COMMAND_INTERFACE=9')
 Invoke-Suite 'driver' @('tests/driver_control_test.cpp','src/driver_control.cpp')
+Invoke-Suite 'geometry-shadow' @('tests/geometry_shadow_test.cpp','src/pinnacle_offline.cpp','src/pinnacle_navigation.cpp','src/lift_control.cpp')

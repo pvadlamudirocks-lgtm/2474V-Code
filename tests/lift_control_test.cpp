@@ -5,8 +5,8 @@
 using namespace robot::mechanisms;
 int main(){
  LiftControl l; assert(!l.ready()); assert(l.manual(true,false,0,0).value==0);assert(l.establish_home(0,0));assert(!l.establish_home(0,1));
- auto o=l.manual(true,false,0,10);assert(o.velocity&&o.value==200);o=l.manual(false,true,10,20);assert(o.velocity&&o.value==-180);
- assert(l.manual(false,true,2,30).value==0);assert(l.manual(true,false,3000,40).value==0);assert(l.manual(false,true,3000,50).value==-180);assert(l.manual(true,true,10,60).value==0);
+ auto o=l.manual(true,false,0,10);assert(o.velocity&&o.value==200);o=l.manual(false,true,10,20);assert(o.velocity&&o.value==-config::down_rpm);
+ assert(l.manual(false,true,2,30).value==0);assert(l.manual(true,false,3000,40).value==0);assert(l.manual(false,true,3000,50).value==-config::down_rpm);assert(l.manual(true,true,10,60).value==0);
  assert(!l.target(NAN,1000,Finish::stop,false,10,60));assert(!l.target(3001,1000,Finish::stop,false,10,60));assert(!l.target(38.5,0,Finish::stop,false,10,60));assert(!l.target(38.5,1000,Finish::hold,false,10,60));
  assert(l.target(401.7,1000,Finish::stop,false,0,70));assert(l.update(0,80).value==12000);assert(l.update(400,90).value==135); // truncation of floating error
  for(unsigned t=100;t<290;t+=10){assert(l.update(401, t).value>0);assert(!l.status().settled);}assert(l.update(401,290).value==0);assert(l.status().settled&&l.status().result==LiftResult::reached&&l.status().mode==LiftMode::idle);
@@ -20,7 +20,7 @@ int main(){
  LiftControl bad;assert(bad.establish_home(0,0));
  assert(bad.manual(true,false,90000,10).value==0);assert(bad.ready());assert(bad.status().result==LiftResult::limit);
  assert(!bad.target(38.5,1000,Finish::stop,false,90000,15));
- assert(bad.manual(false,true,90000,20).value==-180);assert(bad.ready());
+ assert(bad.manual(false,true,90000,20).value==-config::down_rpm);assert(bad.ready());
  LiftControl low;assert(low.establish_home(0,0));
  assert(low.manual(false,true,-10,10).value==0);assert(low.ready());assert(low.status().result==LiftResult::limit);
  assert(!low.target(38.5,1000,Finish::stop,false,-10,15));

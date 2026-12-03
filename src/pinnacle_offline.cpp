@@ -65,6 +65,12 @@ Correction wallCorrection(Pose p,const SensorGeometry& g,const Wall& w,const std
  if(!finite(out.pose)){out.pose=p;out.reason="nonfinite corrected pose";return out;}
  out.reason=nullptr;return out;
 }
+Correction shadowCorrection(Pose p,const SensorGeometry& geometry,const Wall& wall,const std::array<Range,3>& readings,unsigned now,double speed,double lift,bool settled,bool blocked){
+ auto measured=geometry;
+ if(!std::isfinite(measured.x)||!std::isfinite(measured.y)||!std::isfinite(measured.yaw))return {p,"unmeasured shadow geometry"};
+ measured.calibrated=true; // isolated copy for simulation; original qualification stays false
+ return wallCorrection(p,measured,wall,readings,now,speed,lift,settled,blocked);
+}
 DockDecision docking(const Dock& c,const Range& r,unsigned now,unsigned elapsed,double travel,bool geometry){
  auto fail=[&](){return c.required?DockDecision::abort:DockDecision::planned_odometry;};
  if(!c.qualified||!c.target_visible||!geometry||!std::isfinite(c.target_mm)||!std::isfinite(c.tolerance_mm)||c.tolerance_mm<=0||
@@ -97,6 +103,7 @@ const char* validate(const Plan& p){
  bool closed=false,clear=false,collection_ready=false;unsigned scores=0;
  for(unsigned i=0;i<p.count;++i){const auto& s=p.stages[i];
   if(p.preload_only&&(s.action==Action::loader_handoff||s.action==Action::collection_open||scores))return "preload diagnostic must end at first score";
+  if(p.preload_only&&(s.action==Action::wall_checkpoint||s.action==Action::dock))return "preload fallback must be independent of distance sensors";
   if(p.second_start==i&&i&&scores!=2)return "optional cycle must start after two complete scores";
   if(!s.timeout||s.timeout>p.deadline)return "invalid stage deadline";
   if((s.action==Action::close||s.action==Action::score_open||s.action==Action::collection_open)&&(!s.claw_dwell_ms||s.claw_dwell_ms>=s.timeout||s.timeout-s.claw_dwell_ms<=p.stable_ms))return "unmeasured claw dwell or stage budget";

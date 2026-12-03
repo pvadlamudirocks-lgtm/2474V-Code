@@ -1,0 +1,16 @@
+pinnacle EXIT=0
+logger_1 EXIT=0
+logger_9 EXIT=0
+driver EXIT=0
+lift EXIT=0
+mechanisms EXIT=0
+diagnostics EXIT=0
+diagnostics-legacy EXIT=0
+diagnostics-bypass EXIT=0
+phase6e1 EXIT=0
+interlock EXIT=0
+commands EXIT=0
+candidate_overlap EXIT=0
+candidate_final_approach EXIT=0
+candidate_native_stationarity EXIT=0
+candidate_integrated EXIT=0

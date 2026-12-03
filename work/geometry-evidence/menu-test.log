@@ -1,0 +1,165 @@
+CAL MENU: :menu | :mode=0..16 | :distance=INDEX,MM | :retry | :cancel (Enter after each); R2 or Space captures
+CAL MODE 0 off
+CAL MODE 1 gap_preload
+CAL MODE 2 gap_stack
+CAL MODE 3 goal_before_lower
+CAL MODE 4 goal_before_turn
+CAL MODE 5 loader_extraction
+CAL MODE 6 loader_before_raise
+CAL MODE 7 loader_before_turn
+CAL MODE 8 lift_positions
+CAL MODE 9 raise_unloaded
+CAL MODE 10 lower_unloaded
+CAL MODE 11 raise_loaded
+CAL MODE 12 lower_loaded
+CAL MODE 13 claw_open
+CAL MODE 14 claw_close
+CAL MODE 15 loader_clear
+CAL MODE 16 sensor_distance
+CAL SENSOR INDEX: 0=P8 left, 1=P9 front, 2=P10 right; mode 16 requires measured distance in mm
+CAL SELECT mode=1 gap_preload
+CAL_PROMPT,session=1,trial=2,mode=gap_preload,next=contact_or_measured_zero_gap,R2_or_Space,c_cancel,r_retry
+CAL SELECT mode=2 gap_stack
+CAL_PROMPT,session=1,trial=3,mode=gap_stack,next=contact_or_measured_zero_gap,R2_or_Space,c_cancel,r_retry
+CAL SELECT mode=3 goal_before_lower
+CAL_PROMPT,session=1,trial=4,mode=goal_before_lower,next=reference_pose,R2_or_Space,c_cancel,r_retry
+CAL SELECT mode=4 goal_before_turn
+CAL_PROMPT,session=1,trial=5,mode=goal_before_turn,next=reference_pose,R2_or_Space,c_cancel,r_retry
+CAL SELECT mode=5 loader_extraction
+CAL_PROMPT,session=1,trial=6,mode=loader_extraction,next=reference_pose,R2_or_Space,c_cancel,r_retry
+CAL SELECT mode=6 loader_before_raise
+CAL_PROMPT,session=1,trial=7,mode=loader_before_raise,next=reference_pose,R2_or_Space,c_cancel,r_retry
+CAL SELECT mode=7 loader_before_turn
+CAL_PROMPT,session=1,trial=8,mode=loader_before_turn,next=reference_pose,R2_or_Space,c_cancel,r_retry
+CAL SELECT mode=8 lift_positions
+CAL_PROMPT,session=1,trial=9,mode=lift_positions,next=preload_clearance,R2_or_Space,c_cancel,r_retry
+CAL SELECT mode=9 raise_unloaded
+CAL_PROMPT,session=1,trial=10,mode=raise_unloaded,next=motion_start,R2_or_Space,c_cancel,r_retry
+CAL SELECT mode=10 lower_unloaded
+CAL_PROMPT,session=1,trial=11,mode=lower_unloaded,next=motion_start,R2_or_Space,c_cancel,r_retry
+CAL SELECT mode=11 raise_loaded
+CAL_PROMPT,session=1,trial=12,mode=raise_loaded,next=motion_start,R2_or_Space,c_cancel,r_retry
+CAL SELECT mode=12 lower_loaded
+CAL_PROMPT,session=1,trial=13,mode=lower_loaded,next=motion_start,R2_or_Space,c_cancel,r_retry
+CAL SELECT mode=13 claw_open
+CAL_PROMPT,session=1,trial=14,mode=claw_open,next=command_observed,R2_or_Space,c_cancel,r_retry
+CAL SELECT mode=14 claw_close
+CAL_PROMPT,session=1,trial=15,mode=claw_close,next=command_observed,R2_or_Space,c_cancel,r_retry
+CAL SELECT mode=15 loader_clear
+CAL_PROMPT,session=1,trial=16,mode=loader_clear,next=clamped_stack,R2_or_Space,c_cancel,r_retry
+CAL SELECT mode=16 sensor_distance
+CAL_PROMPT,session=1,trial=17,mode=sensor_distance,next=known_measured_distance,R2_or_Space,c_cancel,r_retry
+CAL SELECT mode=0 off
+CAL IDLE: :mode=N to begin
+CAL SELECT mode=1 gap_preload
+CAL_PROMPT,session=1,trial=19,mode=gap_preload,next=contact_or_measured_zero_gap,R2_or_Space,c_cancel,r_retry
+CAL_SAMPLE,1,19,0,200,valid=1,stationary=0,x=0.0000,y=0.0000,h=0.000,lift=0.000,claw_command=0,claw_observed=unknown,p5=0,p7=0,imu=0.000,p16=0,raw_errors=0/0/0/0,rpm=0.00/0.00/0.00/0.00,rpm_stationary_valid=1,lift_command_target=nan,raw_read_end_ms=200
+CAL_RANGE,1,19,0,port=8,ms=200,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=200
+CAL_RANGE,1,19,0,port=9,ms=200,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=200
+CAL_RANGE,1,19,0,port=10,ms=200,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=200
+CAL_SAMPLE,1,19,0,400,valid=1,stationary=0,x=0.0000,y=0.0000,h=0.000,lift=0.000,claw_command=0,claw_observed=unknown,p5=0,p7=0,imu=0.000,p16=0,raw_errors=0/0/0/0,rpm=0.00/0.00/0.00/0.00,rpm_stationary_valid=1,lift_command_target=nan,raw_read_end_ms=400
+CAL_RANGE,1,19,0,port=8,ms=400,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=400
+CAL_RANGE,1,19,0,port=9,ms=400,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=400
+CAL_RANGE,1,19,0,port=10,ms=400,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=400
+CAL_SAMPLE,1,19,0,600,valid=1,stationary=1,x=0.0000,y=0.0000,h=0.000,lift=0.000,claw_command=0,claw_observed=unknown,p5=0,p7=0,imu=0.000,p16=0,raw_errors=0/0/0/0,rpm=0.00/0.00/0.00/0.00,rpm_stationary_valid=1,lift_command_target=nan,raw_read_end_ms=600
+CAL_RANGE,1,19,0,port=8,ms=600,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=600
+CAL_RANGE,1,19,0,port=9,ms=600,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=600
+CAL_RANGE,1,19,0,port=10,ms=600,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=600
+CAL_EVENT,1,19,0,ms=600,name=contact_or_measured_zero_gap,accepted=1,human_marker=1
+CAL_PROMPT,session=1,trial=19,mode=gap_preload,next=scoring_gap,R2_or_Space,c_cancel,r_retry
+CAL_SAMPLE,1,19,1,800,valid=1,stationary=0,x=0.0000,y=-3.0000,h=0.000,lift=0.000,claw_command=0,claw_observed=unknown,p5=0,p7=0,imu=0.000,p16=0,raw_errors=0/0/0/0,rpm=0.00/0.00/0.00/0.00,rpm_stationary_valid=1,lift_command_target=nan,raw_read_end_ms=800
+CAL_RANGE,1,19,1,port=8,ms=800,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=800
+CAL_RANGE,1,19,1,port=9,ms=800,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=800
+CAL_RANGE,1,19,1,port=10,ms=800,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=800
+CAL_SAMPLE,1,19,1,1000,valid=1,stationary=0,x=0.0000,y=-3.0000,h=0.000,lift=0.000,claw_command=0,claw_observed=unknown,p5=0,p7=0,imu=0.000,p16=0,raw_errors=0/0/0/0,rpm=0.00/0.00/0.00/0.00,rpm_stationary_valid=1,lift_command_target=nan,raw_read_end_ms=1000
+CAL_RANGE,1,19,1,port=8,ms=1000,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=1000
+CAL_RANGE,1,19,1,port=9,ms=1000,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=1000
+CAL_RANGE,1,19,1,port=10,ms=1000,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=1000
+CAL_SAMPLE,1,19,1,1200,valid=1,stationary=1,x=0.0000,y=-3.0000,h=0.000,lift=0.000,claw_command=0,claw_observed=unknown,p5=0,p7=0,imu=0.000,p16=0,raw_errors=0/0/0/0,rpm=0.00/0.00/0.00/0.00,rpm_stationary_valid=1,lift_command_target=nan,raw_read_end_ms=1200
+CAL_RANGE,1,19,1,port=8,ms=1200,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=1200
+CAL_RANGE,1,19,1,port=9,ms=1200,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=1200
+CAL_RANGE,1,19,1,port=10,ms=1200,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=1200
+CAL_EVENT,1,19,1,ms=1200,name=scoring_gap,accepted=1,human_marker=1
+CAL_RELATIVE,1,19,forward=-3.0000,right=0.0000,dh=0.000,straight=1,positive_backoff=3.0000,elapsed_ms=600,moving_event=0
+CAL_PROMPT,session=1,trial=19,mode=gap_preload,next=complete_retry_for_next_trial,R2_or_Space,c_cancel,r_retry
+CAL SELECT mode=16 sensor_distance
+CAL_PROMPT,session=1,trial=20,mode=sensor_distance,next=known_measured_distance,R2_or_Space,c_cancel,r_retry
+CAL_SAMPLE,1,20,0,1400,valid=1,stationary=0,x=0.0000,y=0.0000,h=0.000,lift=0.000,claw_command=0,claw_observed=unknown,p5=0,p7=0,imu=0.000,p16=0,raw_errors=0/0/0/0,rpm=0.00/0.00/0.00/0.00,rpm_stationary_valid=1,lift_command_target=nan,raw_read_end_ms=1400
+CAL_RANGE,1,20,0,port=8,ms=1400,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=1400
+CAL_RANGE,1,20,0,port=9,ms=1400,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=1400
+CAL_RANGE,1,20,0,port=10,ms=1400,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=1400
+CAL_SAMPLE,1,20,0,1600,valid=1,stationary=0,x=0.0000,y=0.0000,h=0.000,lift=0.000,claw_command=0,claw_observed=unknown,p5=0,p7=0,imu=0.000,p16=0,raw_errors=0/0/0/0,rpm=0.00/0.00/0.00/0.00,rpm_stationary_valid=1,lift_command_target=nan,raw_read_end_ms=1600
+CAL_RANGE,1,20,0,port=8,ms=1600,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=1600
+CAL_RANGE,1,20,0,port=9,ms=1600,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=1600
+CAL_RANGE,1,20,0,port=10,ms=1600,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=1600
+CAL_SAMPLE,1,20,0,1800,valid=1,stationary=1,x=0.0000,y=0.0000,h=0.000,lift=0.000,claw_command=0,claw_observed=unknown,p5=0,p7=0,imu=0.000,p16=0,raw_errors=0/0/0/0,rpm=0.00/0.00/0.00/0.00,rpm_stationary_valid=1,lift_command_target=nan,raw_read_end_ms=1800
+CAL_RANGE,1,20,0,port=8,ms=1800,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=1800
+CAL_RANGE,1,20,0,port=9,ms=1800,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=1800
+CAL_RANGE,1,20,0,port=10,ms=1800,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=1800
+CAL_EVENT,1,20,0,ms=1800,name=known_measured_distance,accepted=0,human_marker=1
+CAL_INVALID,repeat_event_or_retry_trial,stationary=1,straight=1,backoff=-0.0000
+CAL_PROMPT,session=1,trial=20,mode=sensor_distance,next=known_measured_distance,R2_or_Space,c_cancel,r_retry
+CAL KNOWN RANGE port=10 mm=250.00
+CAL_PROMPT,session=1,trial=21,mode=sensor_distance,next=known_measured_distance,R2_or_Space,c_cancel,r_retry
+CAL_SAMPLE,1,21,0,2000,valid=1,stationary=0,x=0.0000,y=0.0000,h=0.000,lift=0.000,claw_command=0,claw_observed=unknown,p5=0,p7=0,imu=0.000,p16=0,raw_errors=0/0/0/0,rpm=0.00/0.00/0.00/0.00,rpm_stationary_valid=1,lift_command_target=nan,raw_read_end_ms=2000
+CAL_RANGE,1,21,0,port=8,ms=2000,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=2000
+CAL_RANGE,1,21,0,port=9,ms=2000,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=2000
+CAL_RANGE,1,21,0,port=10,ms=2000,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=250.00,api_errors=0/0/0,end_ms=2000
+CAL_SAMPLE,1,21,0,2200,valid=1,stationary=0,x=0.0000,y=0.0000,h=0.000,lift=0.000,claw_command=0,claw_observed=unknown,p5=0,p7=0,imu=0.000,p16=0,raw_errors=0/0/0/0,rpm=0.00/0.00/0.00/0.00,rpm_stationary_valid=1,lift_command_target=nan,raw_read_end_ms=2200
+CAL_RANGE,1,21,0,port=8,ms=2200,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=2200
+CAL_RANGE,1,21,0,port=9,ms=2200,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=2200
+CAL_RANGE,1,21,0,port=10,ms=2200,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=250.00,api_errors=0/0/0,end_ms=2200
+CAL_SAMPLE,1,21,0,2400,valid=1,stationary=1,x=0.0000,y=0.0000,h=0.000,lift=0.000,claw_command=0,claw_observed=unknown,p5=0,p7=0,imu=0.000,p16=0,raw_errors=0/0/0/0,rpm=0.00/0.00/0.00/0.00,rpm_stationary_valid=1,lift_command_target=nan,raw_read_end_ms=2400
+CAL_RANGE,1,21,0,port=8,ms=2400,mm=-1,confidence=-1,size=-1,error=0,device=0,valid=0,known_mm=nan,api_errors=0/0/0,end_ms=0
+CAL_RANGE,1,21,0,port=9,ms=2400,mm=-1,confidence=-1,size=-1,error=0,device=0,valid=0,known_mm=nan,api_errors=0/0/0,end_ms=0
+CAL_RANGE,1,21,0,port=10,ms=2400,mm=-1,confidence=-1,size=-1,error=0,device=0,valid=0,known_mm=250.00,api_errors=0/0/0,end_ms=0
+CAL_EVENT,1,21,0,ms=2400,name=known_measured_distance,accepted=0,human_marker=1
+CAL_INVALID,repeat_event_or_retry_trial,stationary=1,straight=1,backoff=-0.0000
+CAL_PROMPT,session=1,trial=21,mode=sensor_distance,next=known_measured_distance,R2_or_Space,c_cancel,r_retry
+CAL_SAMPLE,1,21,0,2600,valid=1,stationary=1,x=0.0000,y=0.0000,h=0.000,lift=0.000,claw_command=0,claw_observed=unknown,p5=0,p7=0,imu=0.000,p16=0,raw_errors=0/0/0/0,rpm=0.00/0.00/0.00/0.00,rpm_stationary_valid=1,lift_command_target=nan,raw_read_end_ms=2600
+CAL_RANGE,1,21,0,port=8,ms=2600,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=2600
+CAL_RANGE,1,21,0,port=9,ms=2600,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=2600
+CAL_RANGE,1,21,0,port=10,ms=2600,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=250.00,api_errors=0/0/0,end_ms=2600
+CAL_EVENT,1,21,0,ms=2600,name=known_measured_distance,accepted=1,human_marker=1
+CAL_DISTANCE_RESULT,port=10,known_mm=250.00,reading_mm=254,error_mm=4.00
+CAL_PROMPT,session=1,trial=21,mode=sensor_distance,next=complete_retry_for_next_trial,R2_or_Space,c_cancel,r_retry
+CAL_CANCEL,1,21
+CAL_PROMPT,session=1,trial=22,mode=sensor_distance,next=known_measured_distance,R2_or_Space,c_cancel,r_retry
+CAL_SAMPLE,1,22,0,3000,valid=1,stationary=0,x=0.0000,y=0.0000,h=0.000,lift=0.000,claw_command=0,claw_observed=unknown,p5=0,p7=0,imu=0.000,p16=0,raw_errors=0/0/0/0,rpm=0.00/0.00/0.00/0.00,rpm_stationary_valid=1,lift_command_target=nan,raw_read_end_ms=3000
+CAL_RANGE,1,22,0,port=8,ms=3000,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=3000
+CAL_RANGE,1,22,0,port=9,ms=3000,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=3000
+CAL_RANGE,1,22,0,port=10,ms=3000,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=250.00,api_errors=0/0/0,end_ms=3000
+CAL_SAMPLE,1,22,0,3200,valid=1,stationary=0,x=0.0000,y=0.0000,h=0.000,lift=0.000,claw_command=0,claw_observed=unknown,p5=0,p7=0,imu=0.000,p16=0,raw_errors=0/0/0/0,rpm=0.00/0.00/0.00/0.00,rpm_stationary_valid=1,lift_command_target=nan,raw_read_end_ms=3200
+CAL_RANGE,1,22,0,port=8,ms=3200,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=3200
+CAL_RANGE,1,22,0,port=9,ms=3200,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=3200
+CAL_RANGE,1,22,0,port=10,ms=3200,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=250.00,api_errors=0/0/0,end_ms=3200
+CAL_SAMPLE,1,22,0,3400,valid=1,stationary=1,x=0.0000,y=0.0000,h=0.000,lift=0.000,claw_command=0,claw_observed=unknown,p5=0,p7=0,imu=0.000,p16=0,raw_errors=0/0/0/0,rpm=0.00/0.00/0.00/0.00,rpm_stationary_valid=1,lift_command_target=nan,raw_read_end_ms=3400
+CAL_RANGE,1,22,0,port=8,ms=3400,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=3400
+CAL_RANGE,1,22,0,port=9,ms=3400,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=3400
+CAL_RANGE,1,22,0,port=10,ms=3400,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=250.00,api_errors=0/0/0,end_ms=3400
+CAL_EVENT,1,22,0,ms=3400,name=known_measured_distance,accepted=1,human_marker=1
+CAL_DISTANCE_RESULT,port=10,known_mm=250.00,reading_mm=254,error_mm=4.00
+CAL_PROMPT,session=1,trial=22,mode=sensor_distance,next=complete_retry_for_next_trial,R2_or_Space,c_cancel,r_retry
+CAL SELECT mode=0 off
+CAL IDLE: :mode=N to begin
+CAL SELECT mode=8 lift_positions
+CAL_PROMPT,session=1,trial=24,mode=lift_positions,next=preload_clearance,R2_or_Space,c_cancel,r_retry
+CAL MENU: :menu | :mode=0..16 | :distance=INDEX,MM | :retry | :cancel (Enter after each); R2 or Space captures
+CAL MODE 0 off
+CAL MODE 1 gap_preload
+CAL MODE 2 gap_stack
+CAL MODE 3 goal_before_lower
+CAL MODE 4 goal_before_turn
+CAL MODE 5 loader_extraction
+CAL MODE 6 loader_before_raise
+CAL MODE 7 loader_before_turn
+CAL MODE 8 lift_positions
+CAL MODE 9 raise_unloaded
+CAL MODE 10 lower_unloaded
+CAL MODE 11 raise_loaded
+CAL MODE 12 lower_loaded
+CAL MODE 13 claw_open
+CAL MODE 14 claw_close
+CAL MODE 15 loader_clear
+CAL MODE 16 sensor_distance
+CAL SENSOR INDEX: 0=P8 left, 1=P9 front, 2=P10 right; mode 16 requires measured distance in mm

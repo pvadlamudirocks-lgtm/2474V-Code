@@ -17,6 +17,7 @@ public:
         return control_.establish_home(p,now)&&target(0,4000,p,now);
     }
     bool target(double d,unsigned timeout,double p,unsigned now){
+        if(!std::isfinite(d)||d<0||d>400)return false;
         if(!control_.target(d,timeout,mechanisms::Finish::hold,true,p,now))return false;
         integral_=0;previous_error_=0;previous_update_=now;return true;
     }

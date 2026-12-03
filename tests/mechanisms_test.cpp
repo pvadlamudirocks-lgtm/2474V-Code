@@ -11,7 +11,7 @@ struct Fake:Hardware{
 int main(){
  Fake f;Mechanisms m(f); Qualification q{true,true,true,true,true};assert(!m.initialize_once({},0));assert(f.writes==0);assert(!m.begin(Mode::driver,0));assert(m.initialize_once(q,0));assert(f.reset==1&&!f.open);assert(!m.initialize_once(q,1));
  f.m=Mode::driver;assert(m.begin(f.m,10));assert(m.driver_tick({true,false,false,false,true,false},20));assert(f.lift.velocity&&f.lift.value==200&&f.tog==127);
- f.pos=20;assert(m.driver_tick({false,true,false,true,false,true},30));assert(f.lift.value==-180&&f.tog==-127&&f.open);
+ f.pos=20;assert(m.driver_tick({false,true,false,true,false,true},30));assert(f.lift.value==-config::down_rpm&&f.tog==-127&&f.open);
  assert(m.driver_tick({false,false,true,false,false,false},40));assert(f.lift.value==0&&!m.status().preset_accepted);assert(f.tog==0);
  assert(m.driver_tick({true,true,false,false,true,true},50));assert(f.lift.value==0&&f.tog==0);assert(m.stop());assert(f.reset==1&&f.open);
  f.m=Mode::autonomous;assert(m.begin(f.m,100));assert(!m.auton_target(401.7,1000,Finish::hold,100));assert(m.auton_target(401.7,1000,Finish::stop,100));assert(!m.auton_toggle(395,100));f.pos=401.7;

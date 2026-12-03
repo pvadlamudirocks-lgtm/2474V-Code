@@ -59,6 +59,16 @@ inline constexpr std::array<SensorGeometry,3> front_geometry{};
 inline constexpr bool native_review_approved=false; // independent of old routes
 inline constexpr NativeAuthorization authorization=NativeAuthorization::diagnostic;
 inline constexpr bool field_autonomous_qualified=false;
+// Separate qualification chain for a one-score route; no loader/sensor dependency.
+inline constexpr bool preload_competition_qualified=false;
+inline constexpr bool preload_review_approved=false;
+inline constexpr bool select_preload_fallback=false;
+inline constexpr Plan preload_plan{};
+inline constexpr bool apply_distance_corrections=false;
+// Shadow proposals require an explicit surveyed wall and measured filtering
+// limits. No field coordinate or sensor threshold is supplied here.
+inline constexpr bool shadow_localization_enabled=false;
+inline constexpr std::array<Wall,3> shadow_walls{};
 // Future rules-approved external clearance signal; no default timer or controller fallback.
 inline constexpr bool field_clearance_qualified=false;
 using ClearanceSignal=bool (*)(unsigned stage_started,unsigned now);
