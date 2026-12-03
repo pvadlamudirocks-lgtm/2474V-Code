@@ -14,10 +14,10 @@ function Test([string]$name,[string[]]$sources,[string[]]$includes=@('include'))
  & $exe
  $script:results+= "$name EXIT=$LASTEXITCODE"
 }
-Test 'pinnacle' @('tests/pinnacle_offline_test.cpp','src/pinnacle_offline.cpp','src/pinnacle_executor.cpp')
+Test 'pinnacle' @('tests/pinnacle_offline_test.cpp','src/pinnacle_offline.cpp','src/pinnacle_executor.cpp','src/pinnacle_navigation.cpp')
 foreach($mode in @(1,9)){
  $exe=Join-Path $out "logger-$mode.exe"
- & $cc -std=c++20 -O0 -g -Wall -Wextra -Iinclude "-DVALKYRIE_PINNACLE_CALIBRATION_MODE=$mode" tests/pinnacle_logger_test.cpp src/pinnacle_logger.cpp src/pinnacle_offline.cpp -o $exe
+ & $cc -std=c++20 -O0 -g -Wall -Wextra -Iinclude "-DVALKYRIE_PINNACLE_CALIBRATION_MODE=$mode" tests/pinnacle_logger_test.cpp src/pinnacle_logger.cpp src/pinnacle_offline.cpp src/pinnacle_navigation.cpp -o $exe
  if($LASTEXITCODE){$script:results+="logger_$mode COMPILE_FAIL";continue}
  & $exe
  $script:results+="logger_$mode EXIT=$LASTEXITCODE"

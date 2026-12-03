@@ -1,4 +1,5 @@
 #include "robot_runtime.hpp"
+#include "optical_toggle.hpp"
 #include "pinnacle_config.hpp"
 #include "pinnacle_logger.hpp"
 #include "native_stationarity.hpp"
@@ -246,6 +247,7 @@ void route_keyboard_reader(void*){
     }
 }
 void route_recorder(void*){
+    unsigned optical_log_at=0;
     bool recording = false;
     bool previous_r2 = true;
 
@@ -292,6 +294,12 @@ void route_recorder(void*){
             std::printf("ROUTE START units=inches,degrees clock_ms=%u\n",start);
             if(robot::pinnacle::config::calibration_only)std::printf("CAL ONLY READY: standalone manual driver; :menu then Enter; no powered autonomous\n");
             else std::printf("ROUTE KEYBOARD READY: Space or R2 marks a waypoint; tap Space at least 1.1s apart\n");
+        }
+
+        if(now-optical_log_at>=250){
+            robot::toggle_auto::Diagnostic snapshot;bool copied=false;
+            if(mechanism_mutex.take(0)){snapshot=robot::toggle_auto::diagnostic();mechanism_mutex.give();copied=true;}
+            if(copied){optical_log_at=now;robot::toggle_auto::printDiagnostic(snapshot);}
         }
 
         errno = 0;
@@ -493,6 +501,7 @@ bool sensors_healthy(){
     const auto p=chassis.getPose();if(!std::isfinite(p.x)||!std::isfinite(p.y)||!std::isfinite(p.theta))return invalid();return true;
 }
 void initialize_robot(){
+    std::printf("2474V ALLIANCE=%s automatic Toggle unqualified/disabled\n",toggle_auto::allianceName());
     static bool attempted=false;
     if(attempted)return;attempted=true;
     const auto block=[](const char* msg){reason=msg;std::printf("INIT BLOCK %s\n",msg);std::fflush(stdout);};
@@ -580,6 +589,7 @@ void initialize_robot(){
 }
 void stop_mechanisms(){
     Lock lock(mechanism_mutex);
+    toggle_auto::cancel();
     const bool stopped=mechanism_controller.stop();
     record_toggle_command(stopped?0:999);
     driver_mechanism_session=false;
@@ -996,6 +1006,7 @@ bool driver_output(commissioning::DriveOutput out,bool coast){
 }
 bool driver_mechanisms(mechanisms::DriverInput in,bool allowed,bool neutral){
     Lock lock(mechanism_mutex);
+    in.automatic_toggle=toggle_auto::driverCommand(pros::millis(),allowed&&owner==Owner::driver&&driver_mode()&&!faulted&&!pinnacle::config::calibration_only,pros::competition::is_autonomous(),in.b||in.x);
     if(!mechanisms_ready.load())return false;
     if(!allowed||owner!=Owner::driver||(pinnacle::config::calibration_only&&!driver_mode())){
         bool ok;
@@ -1009,7 +1020,7 @@ bool driver_mechanisms(mechanisms::DriverInput in,bool allowed,bool neutral){
         driver_mechanism_session=true;record_toggle_command(0);return true;
     }
     const bool ok=mechanism_controller.driver_tick(in,pros::millis());
-    record_toggle_command(ok?(in.b==in.x?0:(in.b?mechanisms::config::toggle_power:-mechanisms::config::toggle_power)):999);
+    record_toggle_command(ok?(in.b||in.x?(in.b==in.x?0:(in.b?mechanisms::config::toggle_power:-mechanisms::config::toggle_power)):in.automatic_toggle):999);
     return ok;
 }
 bool quarantine_driver_mechanisms(){

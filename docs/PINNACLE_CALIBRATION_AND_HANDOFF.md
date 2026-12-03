@@ -154,3 +154,5 @@ Do not finalize JerryIO targets from today's provisional coordinates. `(61.565,-
 ## Rollback
 
 Keep the backup ZIP and its manifest. To inspect or roll back, extract it into a **new** sibling/reference directory first and verify its hashes. Restore only the two modified original files (`src/autons.cpp`, `src/robot_runtime.cpp`) from that backup if reverting this integration, then remove the explicitly listed new Pinnacle files from the working copy after preserving any later work. Do not restore an older Git version over the December 1 user changes. Do not overwrite existing V8 backups or modify the EZ-Template reference. Rebuild the intended selector cleanly before any separately authorized deployment. The cohesive checkpoint source package is for inspection; replacing a newer live project wholesale is not recommended.
+
+December 3 update: use Interface 9 runtime :menu / :mode=N / :distance=INDEX,MM commands; all modes share one build. Optical raw diagnostics and alliance variants are documented in OPTICAL_TOGGLE_IMPLEMENTATION.md. Automatic Toggle is suppressed in Interface 9; no autonomous or color actuation is enabled by calibration selection.

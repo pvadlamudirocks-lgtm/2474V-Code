@@ -3,7 +3,7 @@
 namespace robot::mechanisms {
 enum class Mode { disabled, driver, autonomous };
 enum class ToggleResult { idle, running, reached, cancelled, fault };
-struct DriverInput { bool l1=false,l2=false,down_edge=false,r1_edge=false,b=false,x=false; };
+struct DriverInput { bool l1=false,l2=false,down_edge=false,r1_edge=false,b=false,x=false; int automatic_toggle=0; };
 struct Qualification { bool home_confirmed=false, lift_limits=false, lift_feedback=false, claw_polarity=false, toggle_direction=false; };
 struct Status { LiftStatus lift; ToggleResult toggle=ToggleResult::idle; bool claw_known=false, claw_open=false, fault=false; bool preset_accepted=false; };
 class Hardware {

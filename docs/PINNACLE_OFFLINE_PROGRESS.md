@@ -30,3 +30,7 @@
 Read this file and current source before continuing. Do not repeat backup or replace current files with candidates. Preserve original src/chassis.cpp, all driver files, main.cpp, legacy V8 and existing fault policy. Unmeasured values stay invalid; new native route stays locked.
 
 Finalized December 2, 2026: both final clean PROS builds completed successfully; default selector 2/calibration off left in bin. All feasible offline phases complete; physical qualification remains locked.
+
+December 3 Optical task: checkpoint e29e793 preserved remotely; development branch optical-driver-development-2026-12-03. Existing second-pass focused suites pass (138 offline, 32 navigation, logger 1/9, menu, exhaustive driver). Driver-only Optical adapter and sole-writer integration added; all actuation/classification qualifications remain false. Autonomous timed Toggle unchanged and tested at 395ms. Alliance clean variant builds/full matrix in progress; no upload.
+
+December 3 final: Optical integration/tests complete; all four final clean PROS builds passed and artifact/source hashes verified. Full matrix has only the four reproducible existing failures. Package and implementation commit/push are the final preservation steps. Original checkpoint and reference remain preserved.

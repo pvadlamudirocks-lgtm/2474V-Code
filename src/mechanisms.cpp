@@ -64,7 +64,8 @@ bool Mechanisms::driver_tick(DriverInput in,std::uint32_t now){
     } else if(in.down_edge) preset_accepted_=false;
     if(!output(lift_.manual(in.l1,in.l2,p,now)))return false;
     if(in.r1_edge&&!claw(!claw_open_))return false;
-    return toggle(in.b==in.x?0:(in.b?c::toggle_power:-c::toggle_power));
+    const int automatic=(in.automatic_toggle==127||in.automatic_toggle==-127)?in.automatic_toggle:0;
+    return toggle(in.b||in.x?(in.b==in.x?0:(in.b?c::toggle_power:-c::toggle_power)):automatic);
 }
 bool Mechanisms::auton_target(double d,std::uint32_t timeout,Finish finish,std::uint32_t now){
     if(!authorized(Mode::autonomous)||pulse_active_||lift_.status().mode!=LiftMode::idle)return false;

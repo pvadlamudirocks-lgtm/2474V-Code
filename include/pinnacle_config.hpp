@@ -21,7 +21,7 @@ inline constexpr int calibration_sensor_index=0; // 0 left, 1 front, 2 right
 static_assert(calibration_sensor_index>=0&&calibration_sensor_index<3);
 inline constexpr std::array<int,3> distance_ports{8,9,10}; // LEFT, FRONT, RIGHT
 constexpr bool uniquePorts(){
- constexpr int occupied[]{2,3,4,5,6,7,11,12,13,14,15,16,17,19,20};
+ constexpr int occupied[]{2,3,4,5,6,7,11,12,13,14,15,16,17,18,19,20};
  for(unsigned i=0;i<distance_ports.size();++i){
   if(distance_ports[i]<1||distance_ports[i]>21)return false;
   for(int p:occupied)if(p==distance_ports[i])return false;
