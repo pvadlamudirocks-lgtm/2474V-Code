@@ -1,0 +1,1 @@
+PASS all 655 current hashes match completed baseline comparison; protected tuning/driver/header unchanged; V8/lifecycle edits logging-only; local continuous recorder retained.

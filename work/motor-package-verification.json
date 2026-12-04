@@ -1,0 +1,8 @@
+{
+  "archive": "C:\\Users\\vadla\\Documents\\Codex\\2026-11-25\\before-making-any-changes-verify-your\\outputs\\2474V_Motor_Fault_Tolerance_20261204-105243.zip",
+  "files": 1083,
+  "bytes": 104377221,
+  "sha256": "276BB88321083572260154E3AA7CB4AD316D2E3812FF5C7F38EA869053462114",
+  "verified": true,
+  "excluded": "Git metadata; other historical recursive backups; compiler/cache; generated objects and test executables. Pre-motor continuity checkpoint ZIP (containing earlier backups) and current native variants included; earlier nested backups are not duplicated."
+}

@@ -14,6 +14,13 @@ MenuCommand CalibrationMenu::feed(char key,unsigned session,bool allowed){
  collecting_=false;line_[size_]=0;size_=0;MenuCommand result{MenuAction::invalid,session};
  if(overflow_)return result;
  if(!std::strcmp(line_,"menu"))result.action=MenuAction::help;
+ else if(!std::strcmp(line_,"guided"))result.action=MenuAction::guided;
+ else if(!std::strcmp(line_,"free"))result.action=MenuAction::free;
+ else if(!std::strcmp(line_,"undo"))result.action=MenuAction::undo;
+ else if(!std::strcmp(line_,"review"))result.action=MenuAction::review;
+ else if(!std::strcmp(line_,"reset"))result.action=MenuAction::reset;
+ else if(!std::strcmp(line_,"raw=1")){result.action=MenuAction::raw;result.value=1;}
+ else if(!std::strcmp(line_,"raw=0")){result.action=MenuAction::raw;result.value=0;}
  else if(!std::strcmp(line_,"cancel"))result.action=MenuAction::cancel;
  else if(!std::strcmp(line_,"retry"))result.action=MenuAction::retry;
  else {int mode=0,sensor=0,mm=0;char extra=0;

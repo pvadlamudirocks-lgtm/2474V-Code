@@ -1,0 +1,28 @@
+{
+  "preserved": true,
+  "backup_sha256": "31BAE6AFC634A0C310DF748FD27207F26ADDE3343E0104F0108E69B12ABD9BFF",
+  "protected": [
+    "src/chassis.cpp",
+    "src/driver_control.cpp",
+    "include/driver_heading_hold.hpp",
+    "include/robot_config.hpp",
+    "include/pinnacle_config.hpp",
+    "src/mechanisms.cpp",
+    "src/lift_control.cpp",
+    "src/autons.cpp",
+    "src/auton_commands.cpp",
+    "src/pinnacle_navigation.cpp",
+    "src/pinnacle_executor.cpp",
+    "src/rapid_calibration.cpp",
+    "include/rapid_calibration.hpp",
+    "src/pinnacle_logger.cpp",
+    "src/pinnacle_menu.cpp",
+    "src/main.cpp",
+    "include/continuity.hpp",
+    "Makefile",
+    "common.mk",
+    "project.pros"
+  ],
+  "changed_files": 21,
+  "backup": "C:\\Users\\vadla\\Downloads\\2474V-LemLib-2E\\backups\\motor-tolerance-20261204-100043\\pre-motor-tolerance.zip"
+}

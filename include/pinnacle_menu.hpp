@@ -1,7 +1,7 @@
 #pragma once
 #include <cstddef>
 namespace robot::pinnacle {
-enum class MenuAction {none,help,mode,distance,cancel,retry,invalid};
+enum class MenuAction {none,help,mode,distance,cancel,retry,invalid,guided,free,undo,review,reset,raw};
 struct MenuCommand {MenuAction action=MenuAction::none;unsigned session=0;int value=0,sensor=0;};
 // Colon-prefixed, bounded lines. No allocation or robot commands.
 class CalibrationMenu {

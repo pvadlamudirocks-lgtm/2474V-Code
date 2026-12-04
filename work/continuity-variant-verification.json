@@ -1,0 +1,38 @@
+[
+  {
+    "variant": "red",
+    "interface": 8,
+    "files": 2,
+    "source_files": 639,
+    "current_source_match": true,
+    "binary_match": true,
+    "manifest": "C:\\Users\\vadla\\Downloads\\2474V-LemLib-2E\\work\\alliance-artifacts\\red\\manifest.json"
+  },
+  {
+    "variant": "blue",
+    "interface": 8,
+    "files": 2,
+    "source_files": 639,
+    "current_source_match": true,
+    "binary_match": true,
+    "manifest": "C:\\Users\\vadla\\Downloads\\2474V-LemLib-2E\\work\\alliance-artifacts\\blue\\manifest.json"
+  },
+  {
+    "variant": "calibration",
+    "interface": 9,
+    "files": 2,
+    "source_files": 639,
+    "current_source_match": true,
+    "binary_match": true,
+    "manifest": "C:\\Users\\vadla\\Downloads\\2474V-LemLib-2E\\work\\alliance-artifacts\\calibration\\manifest.json"
+  },
+  {
+    "variant": "fallback",
+    "interface": 2,
+    "files": 2,
+    "source_files": 639,
+    "current_source_match": true,
+    "binary_match": true,
+    "manifest": "C:\\Users\\vadla\\Downloads\\2474V-LemLib-2E\\work\\alliance-artifacts\\fallback\\manifest.json"
+  }
+]

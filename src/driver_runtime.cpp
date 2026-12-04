@@ -1,3 +1,5 @@
+#include "continuity.hpp"
+#include "telemetry_queue.hpp"
 #include "robot_runtime.hpp"
 #include "chassis.hpp"
 #include "driver_control.hpp"
@@ -52,8 +54,8 @@ void run_driver(){
         // A recovered sensor can still leave an invalid integrated pose. Do not
         // re-enable heading hold mid-period on the strength of one valid sample.
         if(!odom_failed&&!sensors_healthy()){
-            odom_failed=true;heading.reset();
-            std::printf("DRIVER WARNING: localization invalid; heading assist off for this driver period\n");
+            odom_failed=true;heading.reset();continuity::ledger.note(continuity::Code::localization,now,continuity::Effect::degraded);
+            telemetry::printf("DRIVER WARNING: localization invalid; heading assist off for this driver period\n");
         }
         DriveInput input{};input.allowed=true;
         errno=0;const int connected=hw::controller.is_connected();bool ok=!errno&&(connected==1||connected==2);
@@ -69,17 +71,21 @@ void run_driver(){
         errno=0;const auto r=hw::right.get_position(0);const int re=errno;
         fb.left={l,legacy::Units::rotations,true};fb.right={r,legacy::Units::rotations,true};fb.valid=driver_feedback_available()&&!le&&!re&&std::isfinite(l)&&std::isfinite(r);
         // Keep the existing neutral rearm on startup, controller loss or A.
+        static bool controller_bad=false;
+        if(!ok&&!controller_bad)continuity::ledger.note(continuity::Code::controller,now,continuity::Effect::local);
+        controller_bad=!ok;
+        if(ok)continuity::ledger.resolve(continuity::Code::controller,now);
         if(!ok||a)armed=false;
         else if(std::abs(input.forward)<=5&&std::abs(input.turn)<=5)armed=true;
         const auto feedback_now=pros::millis();
         if(!arcade_fallback&&!legacy::normalize(fb,feedback_now)){
-            arcade_fallback=true;policy.reset();heading.reset();
-            std::printf("DRIVER WARNING: encoder feedback; direct arcade, no position hold for this driver period\n");
+            arcade_fallback=true;policy.reset();heading.reset();continuity::ledger.note(continuity::Code::encoder,now,continuity::Effect::degraded);
+            telemetry::printf("DRIVER WARNING: encoder feedback; direct arcade, no position hold for this driver period\n");
         }
         std::optional<DriveOutput> base;
         if(!arcade_fallback){
             base=policy.step(input,up,fb,feedback_now);
-            if(!base){arcade_fallback=true;policy.reset();heading.reset();std::printf("DRIVER WARNING: feedback controller failed; direct arcade fallback\n");}
+            if(!base){arcade_fallback=true;policy.reset();heading.reset();continuity::ledger.note(continuity::Code::encoder,now,continuity::Effect::degraded);telemetry::printf("DRIVER WARNING: feedback controller failed; direct arcade fallback\n");}
         }
         if(arcade_fallback){
             base=DriveOutput{};
@@ -91,6 +97,11 @@ void run_driver(){
         DriveOutput output=*base;
         if(!odom_failed&&!arcade_fallback)output=heading.apply(input,output,chassis.getPose().theta,now);
         else heading.reset();
+        if(driver_telemetry_paused()){
+            armed=false;policy.reset();heading.reset();previous_r1=previous_down=false;
+            resume_driver_telemetry(ok&&!a&&mechanism_input_ok&&std::abs(input.forward)<=5&&std::abs(input.turn)<=5&&!l1&&!l2&&!r1&&!down&&!b&&!x);
+            output={}; // release is followed by the existing policy's neutral rebase
+        }
         if(!driver_output(output,!arcade_fallback&&policy.coast())){
             // Up to three recoveries per driver period, only when stopped outputs
             // and ownership are verified. New input must pass neutral rearm.
@@ -103,9 +114,10 @@ void run_driver(){
         if(mechanisms_available&&!driver_mechanisms(buttons,allow,!l1&&!l2&&!down&&!r1&&!b&&!x)){
             // The mechanism session is quarantined; do not keep retrying a failed lift.
             mechanisms_available=false;
-            if(!quarantine_driver_mechanisms()){std::printf("DRIVER STOP: mechanism zero write failed\n");break;}
-            std::printf("DRIVER WARNING: mechanism fault; lift/toggle stopped; drivetrain remains available\n");
+            if(!quarantine_driver_mechanisms()){telemetry::printf("DRIVER STOP: mechanism zero write failed\n");break;}
+            telemetry::printf("DRIVER WARNING: mechanism fault; lift/toggle stopped; drivetrain remains available\n");
         }
+        if(!mechanisms_available&&!driver_isolated_toggle(buttons,allow)){telemetry::printf("DRIVER STOP: isolated mechanism zero unconfirmed\n");break;}
         previous_r1=allow?r1:false;previous_down=allow?down:false;
         pros::delay(10);
     }

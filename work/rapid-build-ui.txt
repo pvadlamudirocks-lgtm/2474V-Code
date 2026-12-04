@@ -1,0 +1,27 @@
+Compiled src/autons.cpp [OK]
+Compiled src/motion_log.cpp [OK]
+Compiled src/pinnacle_logger.cpp [OK]
+Compiled src/rapid_calibration.cpp [OK]
+Compiled src/robot_runtime.cpp [WARNINGS]
+src/robot_runtime.cpp: In function 'bool {anonymous}::pinnacle_field_mode_ok()':
+src/robot_runtime.cpp:79:41: warning: narrowing conversion of 'pros::competition::is_connected()' from 'uint8_t' {aka 'unsigned char'} to 'bool' [-Wnarrowing]
+   79 |         {pros::competition::is_connected(),pros::competition::is_competition_switch(),pros::competition::is_field_control(),pros::competition::is_autonomous(),pros::competition::is_disabled()});
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+src/robot_runtime.cpp:79:84: warning: narrowing conversion of 'pros::competition::is_competition_switch()' from 'uint8_t' {aka 'unsigned char'} to 'bool' [-Wnarrowing]
+   79 |         {pros::competition::is_connected(),pros::competition::is_competition_switch(),pros::competition::is_field_control(),pros::competition::is_autonomous(),pros::competition::is_disabled()});
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+src/robot_runtime.cpp:79:122: warning: narrowing conversion of 'pros::competition::is_field_control()' from 'uint8_t' {aka 'unsigned char'} to 'bool' [-Wnarrowing]
+   79 |         {pros::competition::is_connected(),pros::competition::is_competition_switch(),pros::competition::is_field_control(),pros::competition::is_autonomous(),pros::competition::is_disabled()});
+      |                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+src/robot_runtime.cpp:79:157: warning: narrowing conversion of 'pros::competition::is_autonomous()' from 'uint8_t' {aka 'unsigned char'} to 'bool' [-Wnarrowing]
+   79 |         {pros::competition::is_connected(),pros::competition::is_competition_switch(),pros::competition::is_field_control(),pros::competition::is_autonomous(),pros::competition::is_disabled()});
+      |                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+src/robot_runtime.cpp:79:190: warning: narrowing conversion of 'pros::competition::is_disabled()' from 'uint8_t' {aka 'unsigned char'} to 'bool' [-Wnarrowing]
+   79 |         {pros::competition::is_connected(),pros::competition::is_competition_switch(),pros::competition::is_field_control(),pros::competition::is_autonomous(),pros::competition::is_disabled()});
+      |                                                                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+Adding timestamp [OK]
+Linking hot project with ./bin/cold.package.elf and LemLib,libc,liblvgl,libm,libpros [OK]
+Section sizes:
+   text	   data	    bss	  total	    hex	filename
+48.16KB  3.64KB  46.07MB  46.12MB 2e1dc85 bin/hot.package.elf
+Creating bin/hot.package.bin for VEX EDR V5 [DONE]

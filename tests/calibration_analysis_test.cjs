@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('assert'),fs=require('fs'),path=require('path');const {analyze,relative,writeAnalysis}=require('../tools/calibration_analysis.cjs');
+const cap=(id,name,x=0,y=0,h=0,ms=id*100)=>`RAPID_CAPTURE trial=1 id=${id} ms=${ms} step=0 name=${name} accepted=1 reason=accepted x=${x} y=${y} h=${h} lift=42 claw_command=0 stationary=1`;
+const detail=(id,ms=id*100,error='0/0/0/0')=>`ROUTE DETAIL id=${id} ms=${ms} p5_cdeg=0 p7_cdeg=0 p16_cdeg=4200 imu_deg=0 raw_errors=${error} rpm6=0 rpm4=0 rpm3=0 rpm2=0 rpm_errors=0/0/0/0`;
+let log=['ROUTE START clock_ms=1000',cap(1,'goal_base',0,0,359),detail(1),cap(2,'preload_score_pose',0,-3,1),detail(2),cap(2,'preload_score_pose',0,-3,1),cap(3,'safe_lower'),detail(3,300,'0/1/0/0'),'broken\uFFFDline',cap(4,'safe_turn'),'RAPID_UNDO trial=1 id=2','LOG_STATS dropped=2 truncated=1 write_failures=0'].join('\n');
+let r=analyze(log);assert.equal(r.captures.length,4);assert(r.captures[1].undone);assert(!r.captures[2].usable&&!r.captures[3].usable);assert(r.issues.some(i=>/duplicate/.test(i.reason)));assert(r.issues.some(i=>/corrupted/.test(i.reason)));assert(r.issues.some(i=>/missing matching/.test(i.reason)));assert(!r.recommendations.some(i=>i.name==='preload_score_pose'));
+r=analyze(['ROUTE START',cap(1,'goal_base',0,0,359),detail(1),cap(2,'preload_score_pose',0,-3,1),detail(2)].join('\n'));assert.equal(r.pairs.length,1);assert.equal(r.pairs[0].heading,2);assert(r.pairs[0].positive_backoff>2.99);assert(r.missing.length>0);
+r=analyze(['ROUTE START',cap(1,'unloaded_raise_start',0,0,0,4294967290),detail(1,4294967290),cap(2,'unloaded_raise_end',0,0,0,5),detail(2,5)].join('\n'));assert.equal(r.timings[0].elapsed_ms,11);
+r=analyze(['ROUTE START',cap(1,'goal_base'),detail(1),cap(1,'goal_base',5)].join('\n'));assert(!r.captures[0].usable);
+r=analyze(['ROUTE START','ROUTE WAYPOINT id=1 ms=100 valid=1 x=0 y=2 h=0 lift=42 claw=CLOSED',detail(1)].join('\n'));assert(r.captures[0].usable&&r.captures[0].name==='free');
+for(const h of [0,90,180,270]){const a={x:0,y:0,h},b={x:-4*Math.sin(h*Math.PI/180),y:-4*Math.cos(h*Math.PI/180),h};assert(Math.abs(relative(a,b).forward+4)<1e-8);}
+r=analyze([cap(1,'goal_base'),detail(1)].join('\n'));assert(!r.captures[0].usable&&r.recommendations.length===0);
+r=analyze(['ROUTE START',cap(1,'goal_base'),detail(1,100,'1/0/0/0')].join('\n'));assert(r.missing.length>=24&&r.recommendations.length===0);
+r=analyze(['ROUTE START',cap(1,'goal_base'),detail(1),detail(1,1000,'1/0/0/0')].join('\n'));assert(r.captures[0].usable);
+const root=path.join(__dirname,'../work/rapid-analysis-test');fs.mkdirSync(root,{recursive:true});const raw=path.join(root,'input.log'),out=path.join(root,'result-'+Date.now());fs.writeFileSync(raw,Buffer.concat([Buffer.from(log),Buffer.from([255])]));writeAnalysis(raw,out);assert(fs.readFileSync(raw).equals(fs.readFileSync(path.join(out,'original-raw.log'))));assert(fs.existsSync(path.join(out,'waypoints.csv')));assert.throws(()=>writeAnalysis(raw,out));console.log('PASS analysis missing/duplicate/conflicting/corrupt/invalid/retry/wrap/provenance and raw-byte preservation');

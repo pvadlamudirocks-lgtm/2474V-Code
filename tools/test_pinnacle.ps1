@@ -18,7 +18,7 @@ function Test([string]$name,[string[]]$sources,[string[]]$includes=@('include'),
 Test 'pinnacle' @('tests/pinnacle_offline_test.cpp','src/pinnacle_offline.cpp','src/pinnacle_executor.cpp','src/pinnacle_navigation.cpp')
 foreach($mode in @(1,9)){
  $exe=Join-Path $out "logger-$mode.exe"
- & $cc -std=c++20 -O0 -g -Wall -Wextra -Iinclude "-DVALKYRIE_PINNACLE_CALIBRATION_MODE=$mode" tests/pinnacle_logger_test.cpp src/pinnacle_logger.cpp src/pinnacle_offline.cpp src/pinnacle_navigation.cpp -o $exe
+ & $cc -std=c++20 -O0 -g -Wall -Wextra -Iinclude "-DVALKYRIE_PINNACLE_CALIBRATION_MODE=$mode" tests/pinnacle_logger_test.cpp src/pinnacle_logger.cpp src/rapid_calibration.cpp tests/telemetry_host_stub.cpp src/pinnacle_offline.cpp src/pinnacle_navigation.cpp -o $exe
  if($LASTEXITCODE){$script:results+="logger_$mode COMPILE_FAIL";continue}
  & $exe
  $script:results+="logger_$mode EXIT=$LASTEXITCODE"
@@ -37,7 +37,7 @@ $source=[IO.File]::ReadAllText((Join-Path $root 'src/autons.cpp'))
 $start=$source.IndexOf('void pinnacle_commands() {');$open=$source.IndexOf('{',$start);$depth=1;$end=$open+1
 while($depth -gt 0 -and $end -lt $source.Length){if($source[$end] -eq '{'){$depth++};if($source[$end] -eq '}'){$depth--};$end++}
 [IO.File]::WriteAllText((Join-Path $out 'authored_pinnacle.hpp'),$source.Substring($start,$end-$start))
-Test 'commands' @('tests/auton_commands_test.cpp','src/auton_commands.cpp','src/lift_control.cpp') @('include',$out)
+Test 'commands' @('tests/auton_commands_test.cpp','src/auton_commands.cpp','src/lift_control.cpp','tests/telemetry_host_stub.cpp') @('include',$out)
 # Candidate files are compiled in their original location; never copied over live runtime.
 $candidate=Join-Path $env:USERPROFILE 'Downloads\2474V_Development\Native_Integration'
 if(!(Test-Path $candidate)){$candidate=Join-Path $root 'evidence\native_candidate'}

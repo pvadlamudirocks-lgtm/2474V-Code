@@ -1,0 +1,116 @@
+src/pinnacle_executor.cpp: In function 'robot::auton::Result robot::pinnacle::execute(const Plan&, Port&)':
+src/pinnacle_executor.cpp:45:10: warning: enumeration value 'navigate' not handled in switch [-Wswitch]
+   45 |    switch(s.action){
+      |          ^
+PASS Pinnacle offline checks=138 (synthetic fixtures, no physical qualification)
+PASS: 65025 joystick pairs
+PASS: 65365 total assertions (includes 65,025 joystick cases)
+lift control tests passed
+mechanism session tests passed
+PASS hh=1 frozen comparisons=119026 formatter bounds/ASCII/errors and atomic mailbox stress=3854
+PASS hh=1 frozen comparisons=119026 formatter bounds/ASCII/errors and atomic mailbox stress=3870
+PASS hh=0 frozen comparisons=119026 formatter bounds/ASCII/errors and atomic mailbox stress=47820
+tests/phase6e1_test.cpp: In function 'int main()':
+tests/phase6e1_test.cpp:33:9: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+   33 |         if(stop==0)e.held=false;if(stop==1)e.enabled=false;if(stop==2)e.faults=2;if(stop==3)e.now=4000;if(stop==4)cancel=true;
+      |         ^~
+tests/phase6e1_test.cpp:33:33: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+   33 |         if(stop==0)e.held=false;if(stop==1)e.enabled=false;if(stop==2)e.faults=2;if(stop==3)e.now=4000;if(stop==4)cancel=true;
+      |                                 ^~
+PASS Phase 6E.1 preset, one-shot R2, unsafe press/release, strict faults, deadline/cancel/mode, between-side release, settle wraparound and read-only PID reconstruction
+PASS: interlock authorization, heartbeat, wraparound, deadline, contention, zero retries
+PASS command sequence, edits, validation, faults, cleanup, deadlines, V8 PI
+PASS normal: drive=1600 lift=1000 total=2100 (simulated ms)
+PASS rejected scenario 1: service/deadline during transit
+PASS rejected scenario 2: transit corridor exceeded
+PASS rejected scenario 3: drive ended before raise trigger
+PASS rejected scenario 4: lift watchdog
+PASS rejected scenario 5: raise rejected
+PASS rejected scenario 6: arrival outside tolerance
+PASS rejected scenario 7: initial home/pose/stationarity
+PASS rejected scenario 8: arrival drift
+PASS rejected scenario 9: service/deadline during transit
+PASS rejected scenario 10: service/deadline during transit
+PASS invalid corridor rejected before motion
+PASS overall deadline
+PASS 00 settled arrival elapsed=1500 native=1000
+PASS 01 preflight service/clearance/deadline elapsed=0 native=0
+PASS 02 motion rejected elapsed=200 native=0
+PASS 03 service/clearance/deadline elapsed=410 native=0
+PASS 04 no progress outside tolerance elapsed=1100 native=0
+PASS 05 stationary endpoint outside tolerance elapsed=1300 native=1000
+PASS 06 approach corridor exceeded elapsed=700 native=0
+PASS 07 stationary endpoint outside tolerance elapsed=1300 native=1000
+PASS 08 approach corridor exceeded elapsed=1200 native=0
+PASS 09 service/clearance/deadline elapsed=500 native=0
+PASS 10 drive did not settle elapsed=1700 native=1000
+PASS 11 settled arrival elapsed=1700 native=1000
+PASS 12 native watchdog elapsed=2850 native=0
+PASS 13 stationary endpoint outside tolerance elapsed=1400 native=1000
+PASS 14 service/clearance/deadline elapsed=410 native=0
+PASS 15 native motion never observed elapsed=300 native=0
+PASS invalid diagonal plan
+PASS overall deadline
+PASS unsafe speed rejected
+PASS stationary valid feedback
+PASS rejected feedback case 0
+PASS rejected feedback case 1
+PASS rejected feedback case 2
+PASS rejected feedback case 3
+PASS rejected feedback case 4
+PASS rejected feedback case 5
+PASS rejected feedback case 6
+PASS rejected feedback case 7
+PASS rejected feedback case 8
+PASS rejected feedback case 9
+PASS rejected feedback case 10
+PASS rejected feedback case 11
+PASS rejected feedback case 12
+PASS rejected feedback case 13
+PASS inclusive RPM boundary
+PASS integrated 00: complete (mock ms=4800)
+PASS integrated 01: startup rejected (mock ms=0)
+PASS integrated 02: drive rejected (mock ms=200)
+PASS integrated 03: raise rejected (mock ms=450)
+PASS integrated 04: service/deadline during transit (mock ms=710)
+PASS integrated 05: arrival outside tolerance (mock ms=1800)
+PASS integrated 06: no progress outside tolerance (mock ms=3200)
+PASS integrated 07: stationary endpoint outside tolerance (mock ms=3400)
+PASS integrated 08: service/clearance/deadline (mock ms=2600)
+PASS integrated 09: drive did not settle (mock ms=3800)
+PASS integrated 10: experimental lowering drift/health (mock ms=3710)
+PASS integrated 11: experimental lowering timeout (mock ms=7750)
+PASS integrated 12: experimental hold drift (mock ms=4660)
+PASS integrated 13: arrival outside tolerance (mock ms=510)
+PASS integrated 14: experimental hold drift (mock ms=4660)
+PASS native-like startup 15: complete (mock ms=5000)
+PASS native-like startup 16: experimental home settling rejected (mock ms=1000)
+PASS native-like startup 17: experimental home settling rejected (mock ms=0)
+PASS native-like startup 18: experimental home settling rejected (mock ms=0)
+PASS native-like startup 19: experimental home settling service/deadline (mock ms=100)
+PASS native-default lock rejects before acquisition
+PASS invalid integrated route 0: experimental transit plan
+PASS invalid integrated route 1: experimental approach plan
+PASS invalid integrated route 2: experimental approach plan
+PASS invalid integrated route 3: experimental lower/release plan
+PASS invalid integrated route 4: experimental sequence/order
+PASS invalid integrated route 5: experimental transit plan
+PASS invalid integrated route 6: experimental approach plan
+PASS legacy route still executes with native-default lock
+PASS shared autonomous deadline across transit, approach and release hold
+pinnacle EXIT=0
+logger_1 EXIT=0
+logger_9 EXIT=0
+driver EXIT=0
+lift EXIT=0
+mechanisms EXIT=0
+diagnostics EXIT=0
+diagnostics-legacy EXIT=0
+diagnostics-bypass EXIT=0
+phase6e1 EXIT=0
+interlock EXIT=0
+commands EXIT=0
+candidate_overlap EXIT=0
+candidate_final_approach EXIT=0
+candidate_native_stationarity EXIT=0
+candidate_integrated EXIT=0

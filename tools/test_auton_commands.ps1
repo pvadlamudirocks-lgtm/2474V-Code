@@ -21,7 +21,7 @@ function Test([string]$name,[string[]]$sources){
     if($LASTEXITCODE){$script:failures+=$name;Write-Output "FAIL suite=$name";return}
     Write-Output "PASS suite=$name"
 }
-Test 'commands' @('tests/auton_commands_test.cpp','src/auton_commands.cpp','src/lift_control.cpp')
+Test 'commands' @('tests/auton_commands_test.cpp','src/auton_commands.cpp','src/lift_control.cpp','tests/telemetry_host_stub.cpp')
 Test 'driver' @('tests/driver_control_test.cpp','src/driver_control.cpp')
 Test 'lift' @('tests/lift_control_test.cpp','src/lift_control.cpp')
 Test 'mechanisms' @('tests/mechanisms_test.cpp','src/mechanisms.cpp','src/lift_control.cpp')

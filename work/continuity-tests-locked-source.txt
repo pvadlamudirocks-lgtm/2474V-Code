@@ -1,0 +1,6 @@
+In file included from tests/continuity_runtime_test.cpp:38:
+work/continuity/runtime_under_test.hpp: In function 'bool geometryValid(int, double)':
+work/continuity/runtime_under_test.hpp:266:17: error: 'st' was not declared in this scope; did you mean 'std'?
+  266 |             if(!st.claw_known||!st.claw_open)return false;
+      |                 ^~
+      |                 std

@@ -1,0 +1,767 @@
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\UnwindLevel1-gcc-ext.c:41:1: warning: redeclaration of '_Unwind_Resume_or_Rethrow' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+   41 | _Unwind_Resume_or_Rethrow(_Unwind_Exception *exception_object) {
+      | ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/unwind.h:107:5: note: previous declaration is here
+  107 |     _Unwind_Resume_or_Rethrow(_Unwind_Exception *exception_object);
+      |     ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\UnwindLevel1-gcc-ext.c:65:1: warning: redeclaration of '_Unwind_GetDataRelBase' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+   65 | _Unwind_GetDataRelBase(struct _Unwind_Context *context) {
+      | ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/unwind.h:164:18: note: previous declaration is here
+  164 | extern uintptr_t _Unwind_GetDataRelBase(struct _Unwind_Context *context)
+      |                  ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\UnwindLevel1-gcc-ext.c:78:1: warning: redeclaration of '_Unwind_GetTextRelBase' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+   78 | _Unwind_GetTextRelBase(struct _Unwind_Context *context) {
+      | ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/unwind.h:166:18: note: previous declaration is here
+  166 | extern uintptr_t _Unwind_GetTextRelBase(struct _Unwind_Context *context)
+      |                  ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\UnwindLevel1-gcc-ext.c:87:25: warning: redeclaration of '_Unwind_FindEnclosingFunction' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+   87 | _LIBUNWIND_EXPORT void *_Unwind_FindEnclosingFunction(void *pc) {
+      |                         ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/unwind.h:160:14: note: previous declaration is here
+  160 | extern void *_Unwind_FindEnclosingFunction(void *pc);
+      |              ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\UnwindLevel1-gcc-ext.c:133:1: warning: redeclaration of '_Unwind_Backtrace' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  133 | _Unwind_Backtrace(_Unwind_Trace_Fn callback, void *ref) {
+      | ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/unwind.h:115:28: note: previous declaration is here
+  115 | extern _Unwind_Reason_Code _Unwind_Backtrace(_Unwind_Trace_Fn, void *);
+      |                            ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\UnwindLevel1-gcc-ext.c:212:31: warning: redeclaration of '_Unwind_Find_FDE' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  212 | _LIBUNWIND_EXPORT const void *_Unwind_Find_FDE(const void *pc,
+      |                               ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/unwind.h:152:20: note: previous declaration is here
+  152 | extern const void *_Unwind_Find_FDE(const void *pc, struct dwarf_eh_bases *);
+      |                    ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\UnwindLevel1-gcc-ext.c:233:29: warning: redeclaration of '_Unwind_GetCFA' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  233 | _LIBUNWIND_EXPORT uintptr_t _Unwind_GetCFA(struct _Unwind_Context *context) {
+      |                             ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/unwind.h:120:18: note: previous declaration is here
+  120 | extern uintptr_t _Unwind_GetCFA(struct _Unwind_Context *);
+      |                  ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\UnwindLevel1-gcc-ext.c:246:29: warning: redeclaration of '_Unwind_GetIPInfo' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  246 | _LIBUNWIND_EXPORT uintptr_t _Unwind_GetIPInfo(struct _Unwind_Context *context,
+      |                             ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/unwind.h:129:18: note: previous declaration is here
+  129 | extern uintptr_t _Unwind_GetIPInfo(struct _Unwind_Context *context,
+      |                  ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\UnwindLevel1.c:537:1: warning: redeclaration of '_Unwind_DeleteException' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  537 | _Unwind_DeleteException(_Unwind_Exception *exception_object) {
+      | ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/unwind_itanium.h:63:13: note: previous declaration is here
+   63 | extern void _Unwind_DeleteException(_Unwind_Exception *exception_object);
+      |             ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\UnwindLevel1.c:547:1: warning: redeclaration of '_Unwind_GetGR' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  547 | _Unwind_GetGR(struct _Unwind_Context *context, int index) {
+      | ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/unwind_itanium.h:66:18: note: previous declaration is here
+   66 | extern uintptr_t _Unwind_GetGR(struct _Unwind_Context *context, int index);
+      |                  ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\UnwindLevel1.c:557:24: warning: redeclaration of '_Unwind_SetGR' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  557 | _LIBUNWIND_EXPORT void _Unwind_SetGR(struct _Unwind_Context *context, int index,
+      |                        ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/unwind_itanium.h:67:13: note: previous declaration is here
+   67 | extern void _Unwind_SetGR(struct _Unwind_Context *context, int index,
+      |             ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\UnwindLevel1.c:567:29: warning: redeclaration of '_Unwind_GetIP' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  567 | _LIBUNWIND_EXPORT uintptr_t _Unwind_GetIP(struct _Unwind_Context *context) {
+      |                             ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/unwind_itanium.h:69:18: note: previous declaration is here
+   69 | extern uintptr_t _Unwind_GetIP(struct _Unwind_Context *context);
+      |                  ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\UnwindLevel1.c:579:24: warning: redeclaration of '_Unwind_SetIP' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  579 | _LIBUNWIND_EXPORT void _Unwind_SetIP(struct _Unwind_Context *context,
+      |                        ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/unwind_itanium.h:70:13: note: previous declaration is here
+   70 | extern void _Unwind_SetIP(struct _Unwind_Context *, uintptr_t new_value);
+      |             ^
+8 warnings generated.
+5 warnings generated.
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\libunwind.cpp:38:36: warning: redeclaration of 'unw_local_addr_space' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+   38 | _LIBUNWIND_EXPORT unw_addr_space_t unw_local_addr_space =
+      |                                    ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/libunwind.h:134:25: note: previous declaration is here
+  134 | extern unw_addr_space_t unw_local_addr_space;
+      |                         ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\Unwind-seh.cpp:59:1: warning: redeclaration of '_GCC_specific_handler' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+   59 | _GCC_specific_handler(PEXCEPTION_RECORD ms_exc, PVOID frame, PCONTEXT ms_ctx,
+      | ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/unwind.h:197:30: note: previous declaration is here
+  197 | extern EXCEPTION_DISPOSITION _GCC_specific_handler(EXCEPTION_RECORD *exc,
+      |                              ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\libunwind.cpp:95:41: warning: redeclaration of 'unw_init_local' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+   95 | _LIBUNWIND_WEAK_ALIAS(__unw_init_local, unw_init_local)
+      |                                         ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/libunwind.h:110:12: note: previous declaration is here
+  110 | extern int unw_init_local(unw_cursor_t *, unw_context_t *) LIBUNWIND_AVAIL;
+      |            ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\libunwind.cpp:110:38: warning: redeclaration of 'unw_get_reg' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  110 | _LIBUNWIND_WEAK_ALIAS(__unw_get_reg, unw_get_reg)
+      |                                      ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/libunwind.h:112:12: note: previous declaration is here
+  112 | extern int unw_get_reg(unw_cursor_t *, unw_regnum_t, unw_word_t *) LIBUNWIND_AVAIL;
+      |            ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\libunwind.cpp:142:38: warning: redeclaration of 'unw_set_reg' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  142 | _LIBUNWIND_WEAK_ALIAS(__unw_set_reg, unw_set_reg)
+      |                                      ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/libunwind.h:114:12: note: previous declaration is here
+  114 | extern int unw_set_reg(unw_cursor_t *, unw_regnum_t, unw_word_t) LIBUNWIND_AVAIL;
+      |            ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\Unwind-seh.cpp:352:1: warning: redeclaration of '_Unwind_RaiseException' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  352 | _Unwind_RaiseException(_Unwind_Exception *exception_object) {
+      | ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/unwind_itanium.h:60:5: note: previous declaration is here
+   60 |     _Unwind_RaiseException(_Unwind_Exception *exception_object);
+      |     ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\libunwind.cpp:157:40: warning: redeclaration of 'unw_get_fpreg' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  157 | _LIBUNWIND_WEAK_ALIAS(__unw_get_fpreg, unw_get_fpreg)
+      |                                        ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/libunwind.h:113:12: note: previous declaration is here
+  113 | extern int unw_get_fpreg(unw_cursor_t *, unw_regnum_t, unw_fpreg_t *) LIBUNWIND_AVAIL;
+      |            ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\libunwind.cpp:176:40: warning: redeclaration of 'unw_set_fpreg' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  176 | _LIBUNWIND_WEAK_ALIAS(__unw_set_fpreg, unw_set_fpreg)
+      |                                        ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/libunwind.h:115:12: note: previous declaration is here
+  115 | extern int unw_set_fpreg(unw_cursor_t *, unw_regnum_t, unw_fpreg_t)  LIBUNWIND_AVAIL;
+      |            ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\Unwind-seh.cpp:381:1: warning: redeclaration of '_Unwind_Resume' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  381 | _Unwind_Resume(_Unwind_Exception *exception_object) {
+      | ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/unwind_itanium.h:61:13: work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\libunwind.cpp:184:35: warning: redeclaration of 'unw_step' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  184 | _LIBUNWIND_WEAK_ALIAS(__unw_step, unw_step)
+      |                                   ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/libunwind.h:111:12: note: previous declaration is here
+  111 | extern int unw_step(unw_cursor_t *) LIBUNWIND_AVAIL;
+      |            ^
+note: previous declaration is here
+   61 | extern void _Unwind_Resume(_Unwind_Exception *exception_object);
+      |             ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\libunwind.cpp:206:44: warning: redeclaration of 'unw_get_proc_info' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  206 | _LIBUNWIND_WEAK_ALIAS(__unw_get_proc_info, unw_get_proc_info)
+      |                                            ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/libunwind.h:128:12: note: previous declaration is here
+  128 | extern int unw_get_proc_info(unw_cursor_t *, unw_proc_info_t *) LIBUNWIND_AVAIL;
+      |            ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\Unwind-seh.cppwork\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\libunwind.cpp:219:37: warning: redeclaration of 'unw_resume' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  219 | _LIBUNWIND_WEAK_ALIAS(__unw_resume, unw_resume)
+      |                                     ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/libunwind.h:116:12: note: previous declaration is here
+  116 | extern int unw_resume(unw_cursor_t *) LIBUNWIND_AVAIL;
+      |            ^
+:420:1: warning: redeclaration of '_Unwind_ForcedUnwind' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  420 | _Unwinwork\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\libunwind.cpp:232:44: warning: redeclaration of 'unw_get_proc_name' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  232 | _LIBUNWIND_WEAK_ALIAS(__unw_get_proc_name, unw_get_proc_name)
+      |                                            ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/libunwind.h:131:12: note: previous declaration is here
+d_ForcedUnwind(_Unwind_Exception *exception_object,
+      | ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/unwind.h:85:5: note: previous declaration is here
+   85 |     _Unwind_ForcedUnwind(_Unwind_Exception *exception_object,
+      |     ^
+  131 | extern int unw_get_proc_name(unw_cursor_t *, char *, size_t, unw_word_t *) LIBUNWIND_AVAIL;
+      |            ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\Unwind-seh.cpp:438:1: warning: redeclaration of '_Unwind_GetLanguageSpecificData' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  438 | _Unwind_GetLanguageSpecificData(struct _Unwind_Context *context) {
+      | ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/unwind.h:78:5: note: previous declaration is here
+   78 |     _Unwind_GetLanguageSpecificData(struct _Unwind_Context *context);
+      |     ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\libunwind.cpp:242:39: warning: redeclaration of 'unw_is_fpreg' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  242 | _LIBUNWIND_WEAK_ALIAS(__unw_is_fpreg, unw_is_fpreg)
+      |                                       ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/libunwind.h:129:12: note: previous declaration is here
+  129 | extern int unw_is_fpreg(unw_cursor_t *, unw_regnum_t) LIBUNWIND_AVAIL;
+      |            ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\Unwind-seh.cpp:450:1: warning: redeclaration of '_Unwind_GetRegionStart' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  450 | _Unwind_GetRegionStart(struct _Unwind_Context *context) {
+      | ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/unwind.h:76:18: note: previous declaration is here
+   76 | extern uintptr_t _Unwind_GetRegionStart(struct _Unwind_Context *context);
+      |                  ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\libunwind.cpp:252:38: warning: redeclaration of 'unw_regname' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  252 | _LIBUNWIND_WEAK_ALIAS(__unw_regname, unw_regname)
+      |                                      ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/libunwind.h:127:20: note: previous declaration is here
+  127 | extern const char *unw_regname(unw_cursor_t *, unw_regnum_t) LIBUNWIND_AVAIL;
+      |                    ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\libunwind.cpp:261:46: warning: redeclaration of 'unw_is_signal_frame' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  261 | _LIBUNWIND_WEAK_ALIAS(__unw_is_signal_frame, unw_is_signal_frame)
+      |                                              ^
+work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\include/libunwind.h:130:12: note: previous declaration is here
+  130 | extern int unw_is_signal_frame(unw_cursor_t *) LIBUNWIND_AVAIL;
+      |            ^
+13 warnings generated.
+6 warnings generated.
+src/driver_control.cpp:1:1: error: Unexpected
+tests/drive_diagnostics_test.cpp:1:1: error: Unexpected
+error: sub-compilation of mingw-w64 mingw32.lib failed
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\pseudo-reloc-list.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\_newmode.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\wildcard.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\charmax.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\fabsf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\nexttowardf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\tanl.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\sinl_internal.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\sinl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\scalbn.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\scalbnf.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\scalbnl.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\remquol.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\remainderl.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\nearbyintl.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\powl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\logl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\logbl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\log2l.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\log1pl.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\dll_argv.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\natstart.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\dllargv.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\crtexewin.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\gccmain.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\ucrtexewin.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\log10l.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\ldexpl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\ldexp.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\internal_logl.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\fucom.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\fmodl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\expm1l.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\ilogbl.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\expl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\floorl.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\cossin.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\exp2l.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\cosl_internal.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\cosl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\atan2l.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\copysignl.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\atanl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\asinl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\atanhl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\ceill.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\_chgsignl.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\asinhl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\acosl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\x86\acoshl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\truncl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\lroundl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\rintl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\lrintl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\roundl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\llroundl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\llrintl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\tgammal.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\fmaxl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\fminl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\fdiml.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\fmal.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\cbrtl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\gdiplus.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\erfl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\activeds-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\taskschd.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\portabledeviceguids.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\sapi.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\sensorsapi.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\locationapi.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\strmiids.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\wbemuuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\windowscodecs.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\wmcodecdspuuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ksuser.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\dxguid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\shell32.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\msxml6.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\amstrmid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\msxml2.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\dxerr9w.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\dxerr9.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\dxerr8w.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\mfuuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\delay-f.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\dxerr8.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\dmoguids.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\dloadhelper.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\bits.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\dinput_mouse2.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\dinput_joy2.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\dinput_mouse.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\dinput_joy.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\wspiapi\WspiapiFreeAddrInfo.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\wspiapi\WspiapiGetNameInfo.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\dinput_kbd.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\wspiapi\WspiapiLoad.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\wspiapi\WspiapiGetAddrInfo.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\wspiapi\WspiapiLegacyGetNameInfo.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\wspiapi\WspiapiLegacyFreeAddrInfo.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\wspiapi\WspiapiLegacyGetAddrInfo.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\wspiapi\WspiapiLookupNode.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\wspiapi\WspiapiClone.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\wspiapi\WspiapiQueryDNS.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\wspiapi\WspiapiNewAddrInfo.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\wspiapi\WspiapiParseV4Address.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\wspiapi\WspiapiStrdup.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ws2tcpip\gai_strerrorW.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ws2tcpip\gai_strerrorA.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ws2tcpip\in6_set_addr_unspecified.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ws2tcpip\in6_set_addr_loopback.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ws2tcpip\in6_is_addr_v4mapped.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ws2tcpip\in6_is_addr_v4compat.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ws2tcpip\in6_is_addr_sitelocal.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ws2tcpip\in6_is_addr_unspecified.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ws2tcpip\in6_is_addr_multicast.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ws2tcpip\in6_is_addr_mc_orglocal.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ws2tcpip\in6_is_addr_mc_sitelocal.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ws2tcpip\in6_is_addr_mc_nodelocal.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ws2tcpip\in6_is_addr_mc_global.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ws2tcpip\in6_is_addr_mc_linklocal.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ws2tcpip\in6_is_addr_loopback.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ws2tcpip\in6_is_addr_linklocal.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\wia-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ws2tcpip\in6addr_isloopback.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ws2tcpip\in6addr_setany.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ws2tcpip\in6addr_setloopback.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ws2tcpip\in6addr_isany.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ws2tcpip\in6_addr_equal.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\virtdisk-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\vds-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\usbiodef-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\usbcamdi-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\uianimation-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\powrprof-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\oleidl-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\power-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\oleacc-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\olectlid-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ws2_32.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ocidl-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\objsafe-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\oaidl-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\objidl-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ntddstor-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ntddvdeo-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ntddscsi-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ntddser-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ntddpar-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ntddmou-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ntddkbd-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\netcon-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\mshtml-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\windowscodecs.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\mshtmhst-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\msxml-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\mlang-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\hlink-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\extras-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\fwp-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\hlguids-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\exdisp-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\guid_nul.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\docobj-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\vss-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\devguid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ctxtcall-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\comcat-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\bth-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\atsmedia-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\cguid-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\ativscp-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\ucrt_vsprintf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\ucrt_vsscanf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\netcfg-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\ucrt_vsnprintf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\ucrt_vprintf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\ucrt_vscanf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\ucrt_vfscanf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\ucrt_sscanf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\ucrt_vfprintf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\ucrt_sprintf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\msctf-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\ucrt_scanf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\ucrt_printf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\ucrt_snprintf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\ucrt_fwprintf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\dxva-uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\ucrt_fprintf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\ucrt_fscanf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\ucrt__vsnwprintf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\ucrt__vsnprintf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\ucrt__vscprintf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\ucrt-access.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\ucrt__snwprintf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\_huge.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\vsscanf2.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\vswscanf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\wtoll.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\vwscanf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\vwscanf2.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\libsrc\uuid.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\vsscanf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\vswscanf2.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\vsnprintf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\vsnwprintf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\vscanf2.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\vscanf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\vfwscanf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\vfwscanf2.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\vfscanf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\vfscanf2.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\vasprintf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\ulltow.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\ulltoa.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\truncate.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\strtok_r.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\snwprintf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\snprintf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\scanf2-argcount-char.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\scanf2-argcount-wchar.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\scanf.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_wscanf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_vsprintf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_vsnprintfw.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_vsprintfw.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_vsnprintf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\__initenv.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_vprintfw.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_vprintf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_vfprintfw.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_vfprintf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_vasprintf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_swscanf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_sscanf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\ucrtbase_compat.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_sprintfw.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_sprintf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_wvfscanf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_snprintf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_snprintfw.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_scanf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_vfscanf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_printfw.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_printf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_fprintfw.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_fwscanf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\lltow.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_fscanf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_fprintf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\lseek64.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_asprintf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_pformat.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\lltoa.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\mingw_pformatw.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\ftello64.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\ftello.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\fsetpos64.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\fseeko32.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\fseeko64.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\fopen64.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\fgetpos64.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\_wfindnext64i32.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\asprintf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\_wstat.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\_wstat64i32.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\_wfindfirst64i32.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\_stat64i32.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\_ftime.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\_fstat64i32.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\_stat.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\_fstat.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\_Exit.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\_findnext64i32.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\_findfirst64i32.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\wmemset.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\wmempcpy.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\wmemcpy.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\wmemmove.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\winbs_ushort.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\wmemchr.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\wmemcmp.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\winbs_ulong.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\winbs_uint64.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\wctype.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\wctrans.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\stdio\ftruncate64.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\wcstold.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\wcstoumax.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\wcstoimax.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\wcsnlen.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\twalk.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\tdestroy.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\tsearch.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\tfind.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\tdelete.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\strnlen.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\mkstemp.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\mingw_matherr.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\mingw_wcstod.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\strsafe.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\wctob.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\wdirent.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\mingw_longjmp.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\mingw_getsp.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\mingw-aligned-malloc.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\mempcpy.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\wcstof.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\iswblank.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\isblank.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\fwide.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\mingw_wcstold.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\mingw_usleep.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\ftw64.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\ftw.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\sleep.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\ftruncate.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\feupdateenv.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\mingw_wcstof.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\fetestexcept.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\mingw_mbwc_convert.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\fesetround.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\fesetexceptflag.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\fesetenv.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\feraiseexcept.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\feholdexcept.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\fegetround.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\fegetexceptflag.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\fegetenv.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\feclearexcept.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\mingw-access.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\alarm.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\sqrtl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\getlogin.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\gettimeofday.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\tanhl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\signgam.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\getopt.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\sinhl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\signbitl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\signbitf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\signbit.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\powil.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\powi.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\powif.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\dirname.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\dirent.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\delay-n.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\nexttoward.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\delay-f.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\delayimp.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\misc\btowc.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\modfl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\ldexpf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\lgammal.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\nextafterl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\lgamma.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\isnanl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\isnanf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\lgammaf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\isnan.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\hypotl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\hypotf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\frexpf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\frexpl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\fpclassifyf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\fpclassifyl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\fpclassify.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\fp_constsl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\fp_consts.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\fp_constsf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\fabsl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\math\coshl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\gdtoa\ulp.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\gdtoa\sum.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\gdtoa\strtof.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\gdtoa\strtopx.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\gdtoa\strtodnrp.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\gdtoa\qnan.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\gdtoa\smisc.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\gdtoa\hd_init.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\gdtoa\hexnan.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\gdtoa\gmisc.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\gdtoa\strtodg.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\gdtoa\gethex.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\gdtoa\gdtoa.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\gdtoa\g_ffmt.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\gdtoa\g_xfmt.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\gdtoa\g_dfmt.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\gdtoa\arithchk.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\gdtoa\g__fmt.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\gdtoa\dmisc.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\gdtoa\dtoa.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\ctanl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\ctanf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\ctan.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\csqrtl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\csqrtf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\csqrt.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\csinl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\csinf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\csin.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\creall.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\crealf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\creal.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\cprojf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\cprojl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\cproj.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\cpowl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\gdtoa\misc.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\cpowf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\cpow.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\conjl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\conjf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\conj.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\clogf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\clogl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\clog10l.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\clog10f.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\clog10.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\clog.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\cimagl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\cimagf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\cimag.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\cexpl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\dllentry.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\dllmain.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\cexpf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\cexp.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\ccosl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\ccos.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\ccosf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\catanf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\catanl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\catan.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\casinl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\cargl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\casinf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\cargf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\casin.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\carg.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\cacosl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\cacosf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\cacos.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\cabsl.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\cabsf.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\cabs.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\complex\_cabs.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\cxa_thread_atexit.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\cxa_atexit.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\cfguard\mingw_cfguard_support.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\tlsmcrt.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\xtxtmode.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\mingw_helpers.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\xthdloc.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\CRT_fp10.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\usermatherr.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\cinitexe.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\merr.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\xncommod.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\tls_atexit.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\tlsmthread.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\tlsthrd.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\crt_handler.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\udll_argv.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\pseudo-reloc.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\udllargc.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\pesect.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\tlssup.c:1:1: note: Unexpected
+error: unable to build mingw-w64 CRT file crt2_o: SubCompilationFailed
+error: sub-compilation of mingw-w64 crt2.o failed
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libc\mingw\crt\crtexe.c:1:1: note: Unexpected
+error: sub-compilation of libunwind failed
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\Unwind_AIXExtras.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\Unwind-EHABI.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\UnwindRegistersSave.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\UnwindRegistersRestore.S:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\Unwind-wasm.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\UnwindLevel1.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\gcc_personality_v0.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\UnwindLevel1-gcc-ext.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\Unwind-sjlj.c:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\Unwind-seh.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libunwind\src\libunwind.cpp:1:1: note: Unexpected
+error: sub-compilation of libcxx failed
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/verbose_abort.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/variant.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/charconv.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/call_once.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/any.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/typeinfo.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/vector.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/bind.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/atomic.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/barrier.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/condition_variable.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/valarray.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/support/win32/support.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/algorithm.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/system_error.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/tzdb_list.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/chrono.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/ryu/f2s.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/tz.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/ryu/d2s.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/stdexcept.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/ryu/d2fixed.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/support/win32/locale_win32.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/shared_mutex.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/new_helpers.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/strstream.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/thread.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/string.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/new.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/optional.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/mutex_destructor.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/new_handler.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/regex.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/support/win32/thread_win32.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/random_shuffle.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/legacy_pointer_safety.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/random.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/ostream.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/mutex.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/memory_resource.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/print.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/memory.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/hash.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/ios.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/iostream.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/experimental/keep.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/functional.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/future.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/exception.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/condition_variable_destructor.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/ios.instantiations.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/filesystem/filesystem_error.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/fstream.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/error_category.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/filesystem/path.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/filesystem/filesystem_clock.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/locale.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/filesystem/operations.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/filesystem/directory_entry.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxx\src/filesystem/directory_iterator.cpp:1:1: note: Unexpected
+error: sub-compilation of libcxxabi failed
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxxabi\src/abort_message.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxxabi\src/cxa_aux_runtime.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxxabi\src/stdlib_new_delete.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxxabi\src/stdlib_typeinfo.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxxabi\src/cxa_vector.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxxabi\src/cxa_exception_storage.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxxabi\src/cxa_virtual.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxxabi\src/stdlib_exception.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxxabi\src/private_typeinfo.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxxabi\src/fallback_malloc.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxxabi\src/cxa_thread_atexit.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxxabi\src/cxa_handlers.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxxabi\src/stdlib_stdexcept.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxxabi\src/cxa_exception.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxxabi\src/cxa_guard.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxxabi\src/cxa_default_handlers.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxxabi\src/cxa_noexception.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxxabi\src/cxa_personality.cpp:1:1: note: Unexpected
+    work\diagnostics\host-toolchain\zig-windows-x86_64-0.13.0\lib\libcxxabi\src/cxa_demangle.cpp:1:1: note: Unexpected
+error: sub-compilation of compiler_rt failed
+    note: unable to write 'C:\Users\vadla\Downloads\2474V-LemLib-2E\work\diagnostics\zig-global-cache\b\5e99e0358ee8681173d12c463be45999\builtin.zig': Unexpected

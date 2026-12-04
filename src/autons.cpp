@@ -1,3 +1,4 @@
+#include "telemetry_queue.hpp"
 #include "pinnacle_authoring.hpp"
 #include "autons.hpp"
 #include "pinnacle_offline.hpp"
@@ -112,7 +113,7 @@ void pinnacle_v3() {
     constexpr Pose goal{-28.117f, 18.323f, 232.50f};
     constexpr Pose backoff{-25.665f, 19.691f, 232.95f};
     constexpr double clearance = 237.04;
-    std::printf("PINNACLE V3 PRELOAD + BACKOFF: unloaded only; clearance=237.04; release target=0; no matchloader\n");
+    telemetry::printf("PINNACLE V3 PRELOAD + BACKOFF: unloaded only; clearance=237.04; release target=0; no matchloader\n");
     runAutonomous({
         setStartPose(0, 0, 0),
         closeClaw(),
@@ -155,7 +156,7 @@ void pinnacle_calibration() {
     // Measured scoring endpoint confirmed by the driver; not a motion target.
     constexpr Pose release_anchor{-29.327f, 19.132f, 243.70f};
     constexpr double clearance = 237.04;
-    std::printf("PINNACLE CALIBRATION: V3 setback with raised-lift moveToPose 244.10; target shifted 3 inches forward; automatic claw release; no retreat\n");
+    telemetry::printf("PINNACLE CALIBRATION: V3 setback with raised-lift moveToPose 244.10; target shifted 3 inches forward; automatic claw release; no retreat\n");
     runAutonomous({
         setStartPose(0, 0, 0),
         closeClaw(),
@@ -185,8 +186,8 @@ void pinnacle_calibration() {
     });
     if(std::strcmp(robot::stop_reason(), "pinnacle commands complete")==0){
         const auto q=chassis.getPose();
-        std::printf("CALIBRATION ARRIVAL x=%.3f y=%.3f h=%.2f; see PINNACLE CLAW OPEN or CALIBRATION RELEASE SKIPPED; R2 before and after correction once ROUTE START appears\n",q.x,q.y,q.theta);
-    }else std::printf("CALIBRATION NOT READY reason=%s; do not adjust on this run\n",robot::stop_reason());
+        telemetry::printf("CALIBRATION ARRIVAL x=%.3f y=%.3f h=%.2f; see PINNACLE CLAW OPEN or CALIBRATION RELEASE SKIPPED; R2 before and after correction once ROUTE START appears\n",q.x,q.y,q.theta);
+    }else telemetry::printf("CALIBRATION NOT READY reason=%s; do not adjust on this run\n",robot::stop_reason());
 }
 
 void pinnacle_optimized() {
@@ -424,9 +425,9 @@ void powered_diagnostics() {
     constexpr auto test = trials[diagnostic_case <= 5 ? diagnostic_case : 0];
     constexpr int max_speed=test.kind==3?50:80;
     // Normal runtime authorization: no Pinnacle trace/current exception.
-    std::printf("QUALIFICATION %s EMPTY FIELD; lift home; A/disable stops; one test per run\n",test.name);
+    telemetry::printf("QUALIFICATION %s EMPTY FIELD; lift home; A/disable stops; one test per run\n",test.name);
     if(!robot::begin_autonomous(false)){
-        std::printf("QUAL BLOCK reason=%s\n",robot::stop_reason());return;
+        telemetry::printf("QUAL BLOCK reason=%s\n",robot::stop_reason());return;
     }
     chassis.setPose(0,0,0);
     const unsigned started=pros::millis();
@@ -439,7 +440,7 @@ void powered_diagnostics() {
         errno=0;const auto p5=pros::c::rotation_get_position(5);const int e5=errno;
         bool valid=!ei0&&!ei&&!e7&&!e5&&std::isfinite(imu0)&&std::isfinite(imu)&&
             std::isfinite(q.x)&&std::isfinite(q.y)&&std::isfinite(q.theta)&&p7!=PROS_ERR&&p5!=PROS_ERR;
-        std::printf("QUAL %s %s ms=%u x=%.3f y=%.3f h=%.2f imu_raw=%.3f imu_delta=%.3f p7_cdeg=%ld p5_cdeg=%ld cmdL=%d cmdR=%d valid=%d\n",
+        telemetry::printf("QUAL %s %s ms=%u x=%.3f y=%.3f h=%.2f imu_raw=%.3f imu_delta=%.3f p7_cdeg=%ld p5_cdeg=%ld cmdL=%d cmdR=%d valid=%d\n",
             test.name,phase,(unsigned)(pros::millis()-started),q.x,q.y,q.theta,imu,imu-imu0,(long)p7,(long)p5,robot::native_command(false),robot::native_command(true),(int)valid);
         for(int port:{6,4,3,2}){
             errno=0;const double rpm=pros::c::motor_get_actual_velocity(port);const int er=errno;
@@ -449,12 +450,12 @@ void powered_diagnostics() {
             errno=0;const auto faults=pros::c::motor_get_faults(port);const int ef=errno;
             const bool motor_valid=!(er||ev||ec||ep||ef)&&std::isfinite(rpm)&&std::isfinite(rev)&&ma>=0;
             valid=valid&&motor_valid;
-            std::printf("QUAL MOTOR %s ms=%u port=%d rpm=%.1f mv=%ld ma=%ld rev=%.4f faults=%lu valid=%d\n",
+            telemetry::printf("QUAL MOTOR %s ms=%u port=%d rpm=%.1f mv=%ld ma=%ld rev=%.4f faults=%lu valid=%d\n",
                 test.name,(unsigned)(pros::millis()-started),port,rpm,(long)mv,(long)ma,rev,(unsigned long)faults,(int)motor_valid);
         }
         return valid;
     };
-    std::printf("QUAL TARGET x=%.3f y=%.3f h=%.2f timeout=%d max=%g kind=%d\n",test.x,test.y,test.h,test.timeout,test.kind?max_speed:0.0f,test.kind);
+    telemetry::printf("QUAL TARGET x=%.3f y=%.3f h=%.2f timeout=%d max=%g kind=%d\n",test.x,test.y,test.h,test.timeout,test.kind?max_speed:0.0f,test.kind);
     bool ok=robot::autonomous_allowed()&&log("START");
     const char* result=ok?"completed":"preflight/telemetry";
     const unsigned motion_start=pros::millis();
@@ -483,10 +484,10 @@ void powered_diagnostics() {
     robot::finish_autonomous();
     const auto end=chassis.getPose();
     const bool valid_end=log("STOPPED");
-    std::printf("QUAL RESULT %s elapsed_ms=%u dx=%.3f dy=%.3f dh=%.2f xy_error=%.3f heading_error=%.2f completed=%d reason=%s\n",
+    telemetry::printf("QUAL RESULT %s elapsed_ms=%u dx=%.3f dy=%.3f dh=%.2f xy_error=%.3f heading_error=%.2f completed=%d reason=%s\n",
         test.name,elapsed,end.x-origin.x,end.y-origin.y,std::remainder(double(end.theta-origin.theta),360.0),
         std::hypot(end.x-test.x,end.y-test.y),std::remainder(double(test.h-end.theta),360.0),(int)(ok&&valid_end),valid_end?result:"invalid stopped telemetry");
-    std::printf("QUAL END: disable before approaching robot; measure physical endpoint; no further motion\n");
+    telemetry::printf("QUAL END: disable before approaching robot; measure physical endpoint; no further motion\n");
 }
 
 // One full revolution made from four bounded 90-degree native turns.
@@ -516,21 +517,21 @@ void offset_calibration() {
             // Bits 2 and 4 are reports of experienced faults; do not abort solely
             // on these reports. Runtime still enforces its current/temperature limits.
             if(ef||er||(flags&~6u)!=0u||!std::isfinite(rpm)){
-                std::printf("OFFSET BLOCK drive port=%d flags=%lu telemetry_errno=%d/%d\n",port,(unsigned long)flags,ef,er);
+                telemetry::printf("OFFSET BLOCK drive port=%d flags=%lu telemetry_errno=%d/%d\n",port,(unsigned long)flags,ef,er);
                 return false;
             }
             if(flags!=reported_flags[port]){
-                std::printf("OFFSET MOTOR WARNING port=%d flags=%lu; runtime current/temperature guards retained\n",port,(unsigned long)flags);
+                telemetry::printf("OFFSET MOTOR WARNING port=%d flags=%lu; runtime current/temperature guards retained\n",port,(unsigned long)flags);
                 reported_flags[port]=flags;
             }
             stopped=stopped&&std::abs(rpm)<=5.0;
         }
         return true;
     };
-    std::printf("OFFSET CALIBRATION %s; EMPTY FIELD; lift home; max=%d; A/disable stops\n",sign>0?"CW":"CCW",speed);
+    telemetry::printf("OFFSET CALIBRATION %s; EMPTY FIELD; lift home; max=%d; A/disable stops\n",sign>0?"CW":"CCW",speed);
     bool stopped=false;
-    if(!drive_health(stopped)||!stopped){std::printf("OFFSET BLOCK: drive telemetry/health and stationary check failed\n");return;}
-    if(!robot::begin_autonomous(false)){std::printf("OFFSET BLOCK: %s\n",robot::stop_reason());return;}
+    if(!drive_health(stopped)||!stopped){telemetry::printf("OFFSET BLOCK: drive telemetry/health and stationary check failed\n");return;}
+    if(!robot::begin_autonomous(false)){telemetry::printf("OFFSET BLOCK: %s\n",robot::stop_reason());return;}
     const unsigned start=pros::millis();
     chassis.setPose(0,0,0);
     const auto active=[&](){return robot::autonomous_allowed()&&pros::millis()-start<deadline;};
@@ -538,7 +539,7 @@ void offset_calibration() {
     bool ok=active()&&drive_health(stopped)&&stopped&&read(first);
     previous=first;last=first;
     const char* reason=ok?"complete":"preflight";
-    if(ok)std::printf("OFFSET START imu=%.3f p7=%ld p5=%ld x=%.3f y=%.3f\n",first.imu,first.p7,first.p5,first.x,first.y);
+    if(ok)telemetry::printf("OFFSET START imu=%.3f p7=%ld p5=%ld x=%.3f y=%.3f\n",first.imu,first.p7,first.p5,first.x,first.y);
     for(int i=1;i<=4&&ok;++i){
         if(!active()||!drive_health(stopped)||!stopped){ok=false;reason="stage preflight";break;}
         // AUTO chooses the short 90-degree path, including 270 -> 0.
@@ -551,7 +552,7 @@ void offset_calibration() {
         while(active()){
             if(!drive_health(stopped)||!read(last)){ok=false;reason="motion telemetry/fault";break;}
             const unsigned now=pros::millis();
-            if(now-sample>=250u){sample=now;std::printf("OFFSET SAMPLE stage=%d ms=%u imu=%.3f p7=%ld p5=%ld\n",i,now-start,last.imu-first.imu,last.p7,last.p5);}
+            if(now-sample>=250u){sample=now;telemetry::printf("OFFSET SAMPLE stage=%d ms=%u imu=%.3f p7=%ld p5=%ld\n",i,now-start,last.imu-first.imu,last.p7,last.p5);}
             if(now-t>=100u&&!chassis.isInMotion()){finished=true;break;}
             if(now-t>=static_cast<unsigned>(timeout)+150u){ok=false;reason="motion watchdog";break;}
             pros::delay(20);
@@ -574,7 +575,7 @@ void offset_calibration() {
         if(std::abs(total-sign*i*90.0)>6.0||std::abs(step-sign*90.0)>12.0){ok=false;reason="rotation outside expected range";break;}
         const double v=-(double(last.p7)-double(previous.p7))*pi*vertical_diameter/36000.0/radians;
         const double h=-(double(last.p5)-double(previous.p5))*pi*horizontal_diameter/36000.0/radians;
-        std::printf("OFFSET QUARTER stage=%d delta_deg=%.3f total_deg=%.3f p7_offset=%+.4f p5_offset=%+.4f x=%.3f y=%.3f\n",i,step,total,v,h,last.x,last.y);
+        telemetry::printf("OFFSET QUARTER stage=%d delta_deg=%.3f total_deg=%.3f p7_offset=%+.4f p5_offset=%+.4f x=%.3f y=%.3f\n",i,step,total,v,h,last.x,last.y);
         previous=last;
     }
     if(!active()){ok=false;reason="mode/owner/deadline";}
@@ -582,12 +583,12 @@ void offset_calibration() {
     const double dp7=double(last.p7)-double(first.p7),dp5=double(last.p5)-double(first.p5);
     robot::finish_autonomous();
     if(!ok||std::abs(angle-sign*360.0)>6.0){
-        std::printf("OFFSET INVALID reason=%s angle=%.3f; no recommendation\n",ok?"total rotation":reason,angle);return;
+        telemetry::printf("OFFSET INVALID reason=%s angle=%.3f; no recommendation\n",ok?"total rotation":reason,angle);return;
     }
     const double v=-dp7*pi*vertical_diameter/36000.0/(angle*pi/180.0);
     const double h=-dp5*pi*horizontal_diameter/36000.0/(angle*pi/180.0);
-    std::printf("OFFSET RESULT direction=%s angle_deg=%.3f p7_delta_cdeg=%.0f p5_delta_cdeg=%.0f p7_offset=%+.4f p5_offset=%+.4f elapsed_ms=%u\n",sign>0?"CW":"CCW",angle,dp7,dp5,v,h,(unsigned)(pros::millis()-start));
-    std::printf("OFFSET END: estimates only; disable before measuring physical center shift; compare both directions; no config changed\n");
+    telemetry::printf("OFFSET RESULT direction=%s angle_deg=%.3f p7_delta_cdeg=%.0f p5_delta_cdeg=%.0f p7_offset=%+.4f p5_offset=%+.4f elapsed_ms=%u\n",sign>0?"CW":"CCW",angle,dp7,dp5,v,h,(unsigned)(pros::millis()-start));
+    telemetry::printf("OFFSET END: estimates only; disable before measuring physical center shift; compare both directions; no config changed\n");
 }
 
 
@@ -613,44 +614,44 @@ void passive_offset_recorder(void*) {
         errno=0;r.p5=pros::c::rotation_get_position(5);const int e5=errno;
         return !e0&&!e7&&!e5&&std::isfinite(r.yaw)&&r.p7!=PROS_ERR&&r.p5!=PROS_ERR&&permitted();
     };
-    std::printf("PASSIVE OFFSET MODE: NO DRIVER OR AUTON MOTION DISPATCH. STANDALONE OR DISABLED. R2 start/end.\n");
+    telemetry::printf("PASSIVE OFFSET MODE: NO DRIVER OR AUTON MOTION DISPATCH. STANDALONE OR DISABLED. R2 start/end.\n");
     bool recording=false, previous=true, was_permitted=false;
     Raw first{};unsigned last=0, last_wait=0;
     for(;;){
         if(!permitted()){
-            if(recording)std::printf("PASSIVE INVALID: mode changed; discard trial\n");
-            if(pros::millis()-last_wait>=1000u){last_wait=pros::millis();std::printf("PASSIVE WAIT: competition enabled; use standalone or disabled mode\n");}
+            if(recording)telemetry::printf("PASSIVE INVALID: mode changed; discard trial\n");
+            if(pros::millis()-last_wait>=1000u){last_wait=pros::millis();telemetry::printf("PASSIVE WAIT: competition enabled; use standalone or disabled mode\n");}
             recording=false;previous=true;was_permitted=false;pros::delay(50);continue;
         }
-        if(!was_permitted){std::printf("PASSIVE READY: R2 at rest to start/end; wheel-only, stationary, or manual chassis rotation\n");was_permitted=true;}
+        if(!was_permitted){telemetry::printf("PASSIVE READY: R2 at rest to start/end; wheel-only, stationary, or manual chassis rotation\n");was_permitted=true;}
         errno=0;const int b=hw::controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2);
         const bool button_valid=!errno&&(b==0||b==1);
         const bool mark=button_valid&&b==1&&!previous;
         previous=!button_valid||b==1;
         Raw r{};
         if((recording||mark)&&(!button_valid||!read(r))){
-            if(recording||mark)std::printf("PASSIVE INVALID: sensor/controller/mode; discard trial\n");
+            if(recording||mark)telemetry::printf("PASSIVE INVALID: sensor/controller/mode; discard trial\n");
             recording=false;pros::delay(50);continue;
         }
         if(mark&&!recording){
             first=r;recording=true;last=pros::millis();
-            std::printf("PASSIVE START yaw=%.4f p7=%ld p5=%ld\n",r.yaw,r.p7,r.p5);
+            telemetry::printf("PASSIVE START yaw=%.4f p7=%ld p5=%ld\n",r.yaw,r.p7,r.p5);
         }else if(recording){
             const double a=r.yaw-first.yaw, p7=double(r.p7)-double(first.p7), p5=double(r.p5)-double(first.p5);
             if(mark){
                 recording=false;
-                std::printf("RAW RESULT imu_delta_deg=%.4f p7_start=%ld p7_end=%ld p7_delta_cdeg=%.0f p5_start=%ld p5_end=%ld p5_delta_cdeg=%.0f\n",a,first.p7,r.p7,p7,first.p5,r.p5,p5);
-                if(std::abs(a)<270.0||std::abs(a)>450.0){std::printf("RAW END: wheel/stationary trial recorded; no full-turn offset estimate\n");}
+                telemetry::printf("RAW RESULT imu_delta_deg=%.4f p7_start=%ld p7_end=%ld p7_delta_cdeg=%.0f p5_start=%ld p5_end=%ld p5_delta_cdeg=%.0f\n",a,first.p7,r.p7,p7,first.p5,r.p5,p5);
+                if(std::abs(a)<270.0||std::abs(a)>450.0){telemetry::printf("RAW END: wheel/stationary trial recorded; no full-turn offset estimate\n");}
                 else{
                     const double theta=a*pi/180.0;
                     const double v=-p7*pi*d7/36000.0/theta,h=-p5*pi*d5/36000.0/theta;
-                    std::printf("PASSIVE RESULT direction=%s angle_deg=%.3f p7_delta_cdeg=%.0f p5_delta_cdeg=%.0f p7_offset=%+.4f p5_offset=%+.4f\n",a>0?"CW":"CCW",a,p7,p5,v,h);
-                    std::printf("PASSIVE END: estimates only; check center displacement and repeat opposite direction; no config changed\n");
+                    telemetry::printf("PASSIVE RESULT direction=%s angle_deg=%.3f p7_delta_cdeg=%.0f p5_delta_cdeg=%.0f p7_offset=%+.4f p5_offset=%+.4f\n",a>0?"CW":"CCW",a,p7,p5,v,h);
+                    telemetry::printf("PASSIVE END: estimates only; check center displacement and repeat opposite direction; no config changed\n");
                 }
             }else if(pros::millis()-last>=100u){
                 last=pros::millis();
                 const auto q=chassis.getPose();
-                std::printf(
+                telemetry::printf(
                     "PASSIVE SAMPLE angle_deg=%.3f p7_delta_cdeg=%.0f p5_delta_cdeg=%.0f x=%.3f y=%.3f h=%.2f\n",
                     a,p7,p5,q.x,q.y,q.theta
                 );
@@ -668,9 +669,9 @@ bool scoring_calibration_mode() { return selected==Test::pinnacle_calibration ||
 bool pinnacle_optimization_mode() { return selected==Test::pinnacle_optimized || selected==Test::pinnacle_skills || selected==Test::pinnacle_second_score; }
 
 void run_selected() {
-    if constexpr(robot::pinnacle::config::calibration_only){std::printf("CAL ONLY: powered autonomous disabled\n");return;}
+    if constexpr(robot::pinnacle::config::calibration_only){telemetry::printf("CAL ONLY: powered autonomous disabled\n");return;}
     if(selected==Test::pinnacle_offline){robot::pinnacle::runConfigured();return;}
-    if(passive_offset_mode()){std::printf("PASSIVE ONLY: motion dispatch rejected\n");return;}
+    if(passive_offset_mode()){telemetry::printf("PASSIVE ONLY: motion dispatch rejected\n");return;}
     if(selected==Test::pinnacle_commands){pinnacle_commands();return;}
     if(selected==Test::pinnacle_v3){pinnacle_v3();return;}
     if(selected==Test::pinnacle_calibration){pinnacle_calibration();return;}
@@ -681,10 +682,10 @@ void run_selected() {
     if(selected==Test::pinnacle){pinnacle();return;}
     const bool low=selected==Test::low_power_short;
     if(low&&!supervised_low_power_acknowledged){
-        std::printf("AUTON BLOCK: supervised low-power approval absent\n");return;
+        telemetry::printf("AUTON BLOCK: supervised low-power approval absent\n");return;
     }
     // Normal tests have no artificial approval flag; actual health and mode checks remain.
-    if(!robot::begin_autonomous(low)){std::printf("AUTON BLOCK: %s\n",robot::stop_reason());return;}
+    if(!robot::begin_autonomous(low)){telemetry::printf("AUTON BLOCK: %s\n",robot::stop_reason());return;}
     chassis.setPose(0,0,0); // Physically align robot at the starting mark before Timed Run.
     switch(selected){
     case Test::straight24:straight24();break;

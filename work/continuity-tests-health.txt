@@ -1,0 +1,1 @@
+PASS actual runtime fault injection: locks, failed/partial motor writes, verified stop/recovery, heartbeat/A/controller/mode, quarantine, isolation, retained ledger/wrap

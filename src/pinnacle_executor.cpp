@@ -1,3 +1,4 @@
+#include "continuity.hpp"
 #include "pinnacle_offline.hpp"
 #include <algorithm>
 namespace robot::pinnacle {
@@ -24,12 +25,12 @@ auton::Result execute(const Plan& plan,Port& p){
   const Stage& s=plan.stages[i];p.stage(100+int(i));const unsigned started=p.now();
   p.configureStage(s);
   if(s.action==Action::navigate){
-   if(const auto error=navigate(s,plan,p,begun,navigation_state,after_score,scored,after_loader,loader)){failure=error;return {error,i};}
+   if(const auto error=navigate(s,plan,p,begun,navigation_state,after_score,scored,after_loader,loader)){if(has_scored)continuity::ledger.note(continuity::Code::second_cycle_abandoned,p.now(),continuity::Effect::local);failure=error;return {error,i};}
    continue;
   }
   bool dispatched=false,raised=false,seen_motion=false,done=false,stable_active=false;unsigned stable_at=0,claw_at=0;
   std::array<Range,3> dock_history{};unsigned dock_samples=0;bool dock_arrived=false;
-  auto fail=[&](const char* e){failure=e;return auton::Result{e,i};};
+  auto fail=[&](const char* e){if(has_scored)continuity::ledger.note(continuity::Code::second_cycle_abandoned,p.now(),continuity::Effect::local);failure=e;return auton::Result{e,i};};
   for(;;){
    if(!service())return fail("service/shared deadline");
    if(p.now()-started>=s.timeout)return fail("stage timeout");
@@ -65,7 +66,7 @@ auton::Result execute(const Plan& plan,Port& p){
       dispatched=true;claw_at=p.now();
      }
      done=p.now()-claw_at>=s.claw_dwell_ms;
-     if(done&&s.action==Action::score_open){after_score=true;has_scored=true;after_loader=false;scored=sample.pose;}
+     if(done&&s.action==Action::score_open){continuity::ledger.note(continuity::Code::first_score,p.now(),continuity::Effect::milestone);after_score=true;has_scored=true;after_loader=false;scored=sample.pose;}
     }break;
    case Action::wall_checkpoint:
     if(!stopped)return fail("wall checkpoint requires stationary drive");

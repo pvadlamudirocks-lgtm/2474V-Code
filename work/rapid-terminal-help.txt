@@ -1,0 +1,38 @@
+                                                                               
+ Usage: pros terminal [OPTIONS] [PORT]                                         
+                                                                               
+ Open a terminal to a serial port                                              
+ There are two possible backends for the terminal: "share" or "solo". In       
+ "share" mode, a server/bridge is created so that multiple PROS processes      
+ (such as another terminal or flash command) may communicate with the device.  
+ In the simpler solo mode, only one PROS process may communicate with the      
+ device. The default mode is "share", but "solo" may be preferred when "share" 
+ doesn't perform adequately.                                                   
+ Note: share backend is not yet implemented.                                   
+                                                                               
++- Options -------------------------------------------------------------------+
+| --debug                                            Enable debugging output  |
+| --verbose                                          Enable verbose output    |
+| --log                 -l  [DEBUG|INFO|WARNING|ERR  Logging level            |
+|                           OR|CRITICAL]                                      |
+| --logfile                 <PATH CHOICE>...         Log messages to a file   |
+| --backend                 [share|solo]             Backend port of the      |
+|                                                    terminal. See above for  |
+|                                                    details                  |
+| --raw                                              Don't process the data.  |
+| --hex                                              Display data as          |
+|                                                    hexadecimal values.      |
+|                                                    Unaffected by --raw      |
+| --ports                   INTEGER...               Specify 2 ports for the  |
+|                                                    "share" backend. The     |
+|                                                    default option           |
+|                                                    deterministically        |
+|                                                    selects ports based on   |
+|                                                    the serial port name     |
+| --banner/--no-banner                                                        |
+| --output                  TEXT                     Redirect terminal output |
+|                                                    to a file                |
+| --help                                             Show this message and    |
+|                                                    exit.                    |
++-----------------------------------------------------------------------------+
+

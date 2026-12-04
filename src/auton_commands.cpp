@@ -1,3 +1,4 @@
+#include "telemetry_queue.hpp"
 #include "auton_commands.hpp"
 #include <cmath>
 #include <cstdio>
@@ -178,7 +179,7 @@ Result execute(const Command* list,std::size_t count,Port& port){
     const bool calibration=list[count-1].kind==Kind::calibrationStop;
     const auto pose_check=[&](bool ok,const char* name,Pose target){
         if(ok)return;
-        if(calibration)std::printf("CALIBRATION POSE WARNING check=%s xy_error=%.3f heading_error=%.2f; continuing unloaded practice\n",name,std::hypot(sample.pose.x-target.x,sample.pose.y-target.y),angle(sample.pose,target));
+        if(calibration)telemetry::printf("CALIBRATION POSE WARNING check=%s xy_error=%.3f heading_error=%.2f; continuing unloaded practice\n",name,std::hypot(sample.pose.x-target.x,sample.pose.y-target.y),angle(sample.pose,target));
         else result.error=name;
     };
     const auto tick=[&](){
@@ -223,9 +224,9 @@ Result execute(const Command* list,std::size_t count,Port& port){
             if(calibration){
                 const float xy_error=std::hypot(sample.pose.x-c.target.x,sample.pose.y-c.target.y);
                 const float heading_error=angle(sample.pose,c.target);
-                if(c.kind==Kind::heading)std::printf("NATIVE MOTION RESULT stage=%d heading_error=%.2f (diagnostic only)\n",c.stage_id,heading_error);
-                else if(c.kind==Kind::pose)std::printf("NATIVE MOTION RESULT stage=%d xy_error=%.3f heading_error=%.2f (diagnostic only)\n",c.stage_id,xy_error,heading_error);
-                else std::printf("NATIVE MOTION RESULT stage=%d xy_error=%.3f (diagnostic only)\n",c.stage_id,xy_error);
+                if(c.kind==Kind::heading)telemetry::printf("NATIVE MOTION RESULT stage=%d heading_error=%.2f (diagnostic only)\n",c.stage_id,heading_error);
+                else if(c.kind==Kind::pose)telemetry::printf("NATIVE MOTION RESULT stage=%d xy_error=%.3f heading_error=%.2f (diagnostic only)\n",c.stage_id,xy_error,heading_error);
+                else telemetry::printf("NATIVE MOTION RESULT stage=%d xy_error=%.3f (diagnostic only)\n",c.stage_id,xy_error);
             }
             break;
         }
@@ -258,7 +259,7 @@ Result execute(const Command* list,std::size_t count,Port& port){
         case Kind::finalPosition:
             pose_check(position(sample.pose,c.target,1),"final position",c.target);
             if(!result.error&&angle(sample.pose,c.target)>4)port.headingWarning(angle(sample.pose,c.target));
-            if(calibration)std::printf("CALIBRATION FINAL HEADING target=%.2f actual=%.2f error=%.2f (before lowering)\n",c.target.heading,sample.pose.heading,angle(sample.pose,c.target));
+            if(calibration)telemetry::printf("CALIBRATION FINAL HEADING target=%.2f actual=%.2f error=%.2f (before lowering)\n",c.target.heading,sample.pose.heading,angle(sample.pose,c.target));
             final=c.target;
             break;
         case Kind::releaseHold:{
@@ -270,11 +271,11 @@ Result execute(const Command* list,std::size_t count,Port& port){
         case Kind::releaseCheck:case Kind::open:{
             if(c.kind==Kind::releaseCheck){
                 release_anchor=calibration?c.target:final;
-                if(calibration)std::printf("CALIBRATION RELEASE CHECK xy_error=%.3f heading_error=%.2f lift=%.2f settled=%d moving=%d\n",std::hypot(sample.pose.x-release_anchor.x,sample.pose.y-release_anchor.y),angle(sample.pose,release_anchor),sample.lift,(int)sample.settled,(int)sample.moving);
+                if(calibration)telemetry::printf("CALIBRATION RELEASE CHECK xy_error=%.3f heading_error=%.2f lift=%.2f settled=%d moving=%d\n",std::hypot(sample.pose.x-release_anchor.x,sample.pose.y-release_anchor.y),angle(sample.pose,release_anchor),sample.lift,(int)sample.settled,(int)sample.moving);
             }
             if(!sample.settled||std::abs(sample.lift)>4||sample.moving)result.error="final position or lift drift";
             else if(calibration&&(release_skipped||!position(sample.pose,release_anchor,1))){
-                if(!release_skipped)std::printf("CALIBRATION RELEASE SKIPPED xy_error=%.3f from measured scoring anchor; claw stays closed; driver handoff allowed\n",std::hypot(sample.pose.x-release_anchor.x,sample.pose.y-release_anchor.y));
+                if(!release_skipped)telemetry::printf("CALIBRATION RELEASE SKIPPED xy_error=%.3f from measured scoring anchor; claw stays closed; driver handoff allowed\n",std::hypot(sample.pose.x-release_anchor.x,sample.pose.y-release_anchor.y));
                 release_skipped=true;
             }
             else if(!position(sample.pose,release_anchor,1))result.error="final position or lift drift";

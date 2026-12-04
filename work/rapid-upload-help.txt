@@ -1,0 +1,52 @@
+                                                                               
+ Usage: pros upload [OPTIONS] [PATH] [PORT]                                    
+                                                                               
+ Upload a binary to a microcontroller.                                         
+ [PATH] may be a directory or file. If a directory, finds a PROS project root  
+ and uploads the binary for the correct target automatically. If a file, then  
+ the file is uploaded. Note that --target must be specified in this case.      
+ [PORT] may be any valid communication port file, such as COM1 or              
+ /dev/ttyACM0. If left blank, then a port is automatically detected based on   
+ the target (or as supplied by the PROS project)                               
+                                                                               
++- Options -------------------------------------------------------------------+
+| --target                     [v5|cortex]            Specify the target      |
+|                                                     microcontroller.        |
+|                                                     Overridden when a PROS  |
+|                                                     project is specified.   |
+| --project                    PATH                   PROS Project directory  |
+|                                                     or file                 |
+|                                                     [default: .]            |
+| --run-after/--no-run-�                              This option has been    |
+|                                                     deprecated. Its         |
+|                                                     replacement is          |
+|                                                     '--after'               |
+| --run-screen/--execute                              This option has been    |
+|                                                     deprecated. Its         |
+|                                                     replacement is          |
+|                                                     '--after'               |
+| --after                 -af  [run|screen|none]      Action to perform on    |
+|                                                     the brain after upload. |
+| --quirk                      INTEGER                                        |
+| --slot                       INTEGER RANGE          Program slot on the     |
+|                              [1<=x<=8]              GUI.                    |
+| --icon                       [pros|pizza|planet|al  Change Program's icon   |
+|                              ien|ufo|robot|clawbot  on the V5 Brain         |
+|                              |question|X|power]                             |
+| --compress-bin/--no-c�                              Compress the program    |
+|                                                     binary before           |
+|                                                     uploading.              |
+| --description                TEXT                   Change the description  |
+|                                                     displayed for the       |
+|                                                     program.                |
+| --name                       TEXT                   Change the name of the  |
+|                                                     program.                |
+| --debug                                             Enable debugging output |
+| --verbose                                           Enable verbose output   |
+| --log                   -l   [DEBUG|INFO|WARNING|E  Logging level           |
+|                              RROR|CRITICAL]                                 |
+| --logfile                    <PATH CHOICE>...       Log messages to a file  |
+| --help                                              Show this message and   |
+|                                                     exit.                   |
++-----------------------------------------------------------------------------+
+

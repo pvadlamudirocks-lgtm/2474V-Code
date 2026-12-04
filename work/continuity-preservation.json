@@ -1,0 +1,27 @@
+{
+  "backup": "C:\\Users\\vadla\\Downloads\\2474V-LemLib-2E\\backups\\continuity-audit-20261203-201251",
+  "protected": [
+    "src/chassis.cpp",
+    "src/driver_control.cpp",
+    "include/driver_heading_hold.hpp",
+    "include/robot_config.hpp",
+    "include/pinnacle_config.hpp",
+    "src/mechanisms.cpp",
+    "src/lift_control.cpp",
+    "src/autons.cpp",
+    "src/auton_commands.cpp",
+    "src/pinnacle_navigation.cpp",
+    "src/rapid_calibration.cpp",
+    "include/rapid_calibration.hpp",
+    "src/pinnacle_logger.cpp",
+    "src/pinnacle_menu.cpp",
+    "Makefile",
+    "common.mk",
+    "project.pros"
+  ],
+  "rapid_sha256": "D5E149021F94FC7FBA023FEF01F9346140AAA9217C4D0F6B3288EBD4FF1D1457",
+  "rapid_source_entries_matched": 801,
+  "changed_files": 31,
+  "backup_sha256": "9E47E2074C29799DDFBD9E8F84F0258B62F0236E0D26F0DC802BE3FCA9BAB314",
+  "verified_backup_entries": 928
+}

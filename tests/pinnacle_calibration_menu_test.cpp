@@ -1,4 +1,5 @@
 #include "pinnacle_logger.hpp"
+#include "rapid_calibration.hpp"
 #include "pinnacle_config.hpp"
 #include "pros/device.h"
 #include "pros/distance.h"
@@ -36,6 +37,13 @@ int main(){
  assert(!parser.pending());
  parse(":mode=");assert(parse("1\n",2).action==MenuAction::none);
  assert(parse(":menu\r\n").action==MenuAction::help);
+ assert(parse(":guided\n").action==MenuAction::guided);assert(parse(":free\n").action==MenuAction::free);
+ assert(parse(":undo\n").action==MenuAction::undo);assert(parse(":review\n").action==MenuAction::review);
+ assert(parse(":reset\n").action==MenuAction::reset);assert(parse(":raw=1\n").value==1);
+ assert(parse(":raw=0\n").action==MenuAction::raw);assert(parse(":guided\n",1,false).action==MenuAction::none);
+ rapid::post_ui_action(1,1);assert(rapid::take_ui_action(1)==1);assert(rapid::take_ui_action(1)==0);
+ rapid::post_ui_action(1,2);assert(rapid::take_ui_action(2)==0);assert(rapid::take_ui_action(1)==0);
+ rapid::post_ui_action(0,1);assert(rapid::take_ui_action(1)==0);
  assert(std::freopen("work/pinnacle/menu-test.log","w",stdout));
  auto tick=[&](unsigned t,bool mark=false,double y=0,unsigned session=1){clock_ms=t;calibrationTick(session,t,mark,0,{0,float(y),0},0,0);};
  tick(0);assert(calibrationMode()==Mode::off);

@@ -1,0 +1,2 @@
+PASS retired legacy LiveRecovery stays pass-through; no arming or motor ownership
+bench recovery tests PASS

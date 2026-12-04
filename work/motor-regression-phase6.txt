@@ -1,0 +1,5 @@
+PASS Phase 6E.1 preset, one-shot R2, unsafe press/release, strict faults, deadline/cancel/mode, between-side release, settle wraparound and read-only PID reconstruction
+native output guard: 150 scenarios/cap sweeps passed (56007 bounded output pairs)
+PASS: 65025 joystick pairs
+PASS: 65365 total assertions (includes 65,025 joystick cases)
+PASS: interlock authorization, heartbeat, wraparound, deadline, contention, zero retries

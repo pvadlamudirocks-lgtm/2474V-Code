@@ -1,0 +1,1 @@
+PASS pre-motor checkpoint backup SHA and protected V8, PID/geometry/driver math/mechanism speeds, qualification gates, calibration, library/firmware; changed source/evidence files=17

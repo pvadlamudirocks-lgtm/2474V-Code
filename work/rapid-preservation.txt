@@ -1,0 +1,15 @@
+C:\Users\vadla\Downloads\2474V-LemLib-2E\tools\verify_rapid_preservation.cjs:9
+for(const f of ['src/chassis.cpp','src/driver_control.cpp','src/driver_heading_hold.cpp','src/mechanisms.cpp','include/pinnacle_config.hpp']){const r=rows.find(r=>r.file===f);if(!r||r.status!=='BYTE_IDENTICAL')throw Error('Protected change '+f);}
+                                                                                                                                                                                                                  ^
+
+Error: Protected change src/driver_heading_hold.cpp
+    at Object.<anonymous> (C:\Users\vadla\Downloads\2474V-LemLib-2E\tools\verify_rapid_preservation.cjs:9:217)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.22.3

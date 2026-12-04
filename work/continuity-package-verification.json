@@ -1,0 +1,8 @@
+{
+  "archive": "C:\\Users\\vadla\\Documents\\Codex\\2026-11-25\\before-making-any-changes-verify-your\\outputs\\2474V_Match_Continuity_Audit_20261204-094407.zip",
+  "files": 1043,
+  "bytes": 84757430,
+  "sha256": "31BAE6AFC634A0C310DF748FD27207F26ADDE3343E0104F0108E69B12ABD9BFF",
+  "verified": true,
+  "excluded": "Git metadata; other historical recursive backups; compiler/cache; generated objects and test executables. Original rapid source ZIP, pre-audit continuity project ZIP and selected native binary variants included."
+}

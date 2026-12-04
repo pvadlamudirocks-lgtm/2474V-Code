@@ -1,0 +1,204 @@
+Cleaning project
+Compiled src/auton_commands.cpp [OK]
+Creating cold package with LemLib,libc,liblvgl,libm,libpros [OK]
+Stripping cold package  [DONE]
+Section sizes:
+   text	   data	    bss	  total	    hex	filename
+2.23MB  6.39KB  57.24MB  59.47MB 3b76fa6 bin/cold.package.elf
+Compiled src/driver_control.cpp [OK]
+Compiled src/chassis.cpp [OK]
+Compiled src/autons.cpp [OK]
+Compiled src/lift_control.cpp [OK]
+Compiled src/driver_pros_adapter.cpp [OK]
+Compiled src/mechanisms.cpp [OK]
+Compiled src/driver_runtime.cpp [OK]
+Compiled src/main.cpp [OK]
+Compiled src/motor_health.cpp [OK]
+Compiled src/mechanisms_pros_adapter.cpp [OK]
+Compiled src/optical_toggle.cpp [OK]
+Compiled src/pinnacle_executor.cpp [OK]
+Compiled src/pinnacle_menu.cpp [OK]
+Compiled src/pinnacle_logger.cpp [OK]
+Compiled src/motion_log.cpp [OK]
+Compiled src/pinnacle_navigation.cpp [OK]
+Compiled src/pinnacle_offline.cpp [OK]
+Compiled src/rapid_calibration.cpp [OK]
+ASSET bin/static/example.txt.o
+Creating cold package binary for VEX EDR V5 [DONE]
+Compiled src/telemetry_queue.cpp [OK]
+Compiled src/robot_runtime.cpp [WARNINGS]
+src/robot_runtime.cpp: In function 'bool {anonymous}::pinnacle_field_mode_ok()':
+src/robot_runtime.cpp:89:41: warning: narrowing conversion of 'pros::competition::is_connected()' from 'uint8_t' {aka 'unsigned char'} to 'bool' [-Wnarrowing]
+   89 |         {pros::competition::is_connected(),pros::competition::is_competition_switch(),pros::competition::is_field_control(),pros::competition::is_autonomous(),pros::competition::is_disabled()});
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+src/robot_runtime.cpp:89:84: warning: narrowing conversion of 'pros::competition::is_competition_switch()' from 'uint8_t' {aka 'unsigned char'} to 'bool' [-Wnarrowing]
+   89 |         {pros::competition::is_connected(),pros::competition::is_competition_switch(),pros::competition::is_field_control(),pros::competition::is_autonomous(),pros::competition::is_disabled()});
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+src/robot_runtime.cpp:89:122: warning: narrowing conversion of 'pros::competition::is_field_control()' from 'uint8_t' {aka 'unsigned char'} to 'bool' [-Wnarrowing]
+   89 |         {pros::competition::is_connected(),pros::competition::is_competition_switch(),pros::competition::is_field_control(),pros::competition::is_autonomous(),pros::competition::is_disabled()});
+      |                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+src/robot_runtime.cpp:89:157: warning: narrowing conversion of 'pros::competition::is_autonomous()' from 'uint8_t' {aka 'unsigned char'} to 'bool' [-Wnarrowing]
+   89 |         {pros::competition::is_connected(),pros::competition::is_competition_switch(),pros::competition::is_field_control(),pros::competition::is_autonomous(),pros::competition::is_disabled()});
+      |                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+src/robot_runtime.cpp:89:190: warning: narrowing conversion of 'pros::competition::is_disabled()' from 'uint8_t' {aka 'unsigned char'} to 'bool' [-Wnarrowing]
+   89 |         {pros::competition::is_connected(),pros::competition::is_competition_switch(),pros::competition::is_field_control(),pros::competition::is_autonomous(),pros::competition::is_disabled()});
+      |                                                                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+Adding timestamp [OK]
+Linking hot project with ./bin/cold.package.elf and LemLib,libc,liblvgl,libm,libpros [OK]
+Section sizes:
+   text	   data	    bss	  total	    hex	filename
+49.61KB  3.64KB  46.07MB  46.13MB 2e1ebad bin/hot.package.elf
+Creating bin/hot.package.bin for VEX EDR V5 [DONE]
+Cleaning project
+Compiled src/auton_commands.cpp [OK]
+Creating cold package with LemLib,libc,liblvgl,libm,libpros [OK]
+Stripping cold package  [DONE]
+Section sizes:
+Compiled src/driver_control.cpp [OK]
+   text	   data	    bss	  total	    hex	filename
+2.23MB  6.39KB  57.24MB  59.47MB 3b76fa6 bin/cold.package.elf
+Compiled src/autons.cpp [OK]
+Compiled src/chassis.cpp [OK]
+Compiled src/driver_pros_adapter.cpp [OK]
+Compiled src/lift_control.cpp [OK]
+Compiled src/mechanisms.cpp [OK]
+Compiled src/driver_runtime.cpp [OK]
+Compiled src/motor_health.cpp [OK]
+Compiled src/main.cpp [OK]
+Compiled src/mechanisms_pros_adapter.cpp [OK]
+Compiled src/optical_toggle.cpp [OK]
+Compiled src/pinnacle_executor.cpp [OK]
+Compiled src/pinnacle_menu.cpp [OK]
+Compiled src/pinnacle_logger.cpp [OK]
+Compiled src/motion_log.cpp [OK]
+Compiled src/pinnacle_navigation.cpp [OK]
+Compiled src/pinnacle_offline.cpp [OK]
+Compiled src/rapid_calibration.cpp [OK]
+ASSET bin/static/example.txt.o
+Creating cold package binary for VEX EDR V5 [DONE]
+Compiled src/telemetry_queue.cpp [OK]
+Compiled src/robot_runtime.cpp [WARNINGS]
+src/robot_runtime.cpp: In function 'bool {anonymous}::pinnacle_field_mode_ok()':
+src/robot_runtime.cpp:89:41: warning: narrowing conversion of 'pros::competition::is_connected()' from 'uint8_t' {aka 'unsigned char'} to 'bool' [-Wnarrowing]
+   89 |         {pros::competition::is_connected(),pros::competition::is_competition_switch(),pros::competition::is_field_control(),pros::competition::is_autonomous(),pros::competition::is_disabled()});
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+src/robot_runtime.cpp:89:84: warning: narrowing conversion of 'pros::competition::is_competition_switch()' from 'uint8_t' {aka 'unsigned char'} to 'bool' [-Wnarrowing]
+   89 |         {pros::competition::is_connected(),pros::competition::is_competition_switch(),pros::competition::is_field_control(),pros::competition::is_autonomous(),pros::competition::is_disabled()});
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+src/robot_runtime.cpp:89:122: warning: narrowing conversion of 'pros::competition::is_field_control()' from 'uint8_t' {aka 'unsigned char'} to 'bool' [-Wnarrowing]
+   89 |         {pros::competition::is_connected(),pros::competition::is_competition_switch(),pros::competition::is_field_control(),pros::competition::is_autonomous(),pros::competition::is_disabled()});
+      |                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+src/robot_runtime.cpp:89:157: warning: narrowing conversion of 'pros::competition::is_autonomous()' from 'uint8_t' {aka 'unsigned char'} to 'bool' [-Wnarrowing]
+   89 |         {pros::competition::is_connected(),pros::competition::is_competition_switch(),pros::competition::is_field_control(),pros::competition::is_autonomous(),pros::competition::is_disabled()});
+      |                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+src/robot_runtime.cpp:89:190: warning: narrowing conversion of 'pros::competition::is_disabled()' from 'uint8_t' {aka 'unsigned char'} to 'bool' [-Wnarrowing]
+   89 |         {pros::competition::is_connected(),pros::competition::is_competition_switch(),pros::competition::is_field_control(),pros::competition::is_autonomous(),pros::competition::is_disabled()});
+      |                                                                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+Adding timestamp [OK]
+Linking hot project with ./bin/cold.package.elf and LemLib,libc,liblvgl,libm,libpros [OK]
+Section sizes:
+   text	   data	    bss	  total	    hex	filename
+49.62KB  3.64KB  46.07MB  46.13MB 2e1ebb2 bin/hot.package.elf
+Creating bin/hot.package.bin for VEX EDR V5 [DONE]
+Cleaning project
+Compiled src/auton_commands.cpp [OK]
+Creating cold package with LemLib,libc,liblvgl,libm,libpros [OK]
+Compiled src/driver_control.cpp [OK]
+Stripping cold package  [DONE]
+Section sizes:
+   text	   data	    bss	  total	    hex	filename
+2.23MB  6.39KB  57.24MB  59.47MB 3b76fa6 bin/cold.package.elf
+Compiled src/autons.cpp [OK]
+Compiled src/chassis.cpp [OK]
+Compiled src/lift_control.cpp [OK]
+Compiled src/driver_pros_adapter.cpp [OK]
+Compiled src/mechanisms.cpp [OK]
+Compiled src/driver_runtime.cpp [OK]
+Compiled src/motor_health.cpp [OK]
+Compiled src/main.cpp [OK]
+Compiled src/optical_toggle.cpp [OK]
+Compiled src/mechanisms_pros_adapter.cpp [OK]
+Compiled src/pinnacle_executor.cpp [OK]
+Compiled src/pinnacle_menu.cpp [OK]
+Compiled src/pinnacle_logger.cpp [OK]
+Compiled src/motion_log.cpp [OK]
+Compiled src/pinnacle_navigation.cpp [OK]
+Compiled src/pinnacle_offline.cpp [OK]
+Compiled src/rapid_calibration.cpp [OK]
+ASSET bin/static/example.txt.o
+Creating cold package binary for VEX EDR V5 [DONE]
+Compiled src/telemetry_queue.cpp [OK]
+Compiled src/robot_runtime.cpp [WARNINGS]
+src/robot_runtime.cpp: In function 'bool {anonymous}::pinnacle_field_mode_ok()':
+src/robot_runtime.cpp:89:41: warning: narrowing conversion of 'pros::competition::is_connected()' from 'uint8_t' {aka 'unsigned char'} to 'bool' [-Wnarrowing]
+   89 |         {pros::competition::is_connected(),pros::competition::is_competition_switch(),pros::competition::is_field_control(),pros::competition::is_autonomous(),pros::competition::is_disabled()});
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+src/robot_runtime.cpp:89:84: warning: narrowing conversion of 'pros::competition::is_competition_switch()' from 'uint8_t' {aka 'unsigned char'} to 'bool' [-Wnarrowing]
+   89 |         {pros::competition::is_connected(),pros::competition::is_competition_switch(),pros::competition::is_field_control(),pros::competition::is_autonomous(),pros::competition::is_disabled()});
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+src/robot_runtime.cpp:89:122: warning: narrowing conversion of 'pros::competition::is_field_control()' from 'uint8_t' {aka 'unsigned char'} to 'bool' [-Wnarrowing]
+   89 |         {pros::competition::is_connected(),pros::competition::is_competition_switch(),pros::competition::is_field_control(),pros::competition::is_autonomous(),pros::competition::is_disabled()});
+      |                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+src/robot_runtime.cpp:89:157: warning: narrowing conversion of 'pros::competition::is_autonomous()' from 'uint8_t' {aka 'unsigned char'} to 'bool' [-Wnarrowing]
+   89 |         {pros::competition::is_connected(),pros::competition::is_competition_switch(),pros::competition::is_field_control(),pros::competition::is_autonomous(),pros::competition::is_disabled()});
+      |                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+src/robot_runtime.cpp:89:190: warning: narrowing conversion of 'pros::competition::is_disabled()' from 'uint8_t' {aka 'unsigned char'} to 'bool' [-Wnarrowing]
+   89 |         {pros::competition::is_connected(),pros::competition::is_competition_switch(),pros::competition::is_field_control(),pros::competition::is_autonomous(),pros::competition::is_disabled()});
+      |                                                                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+Adding timestamp [OK]
+Linking hot project with ./bin/cold.package.elf and LemLib,libc,liblvgl,libm,libpros [OK]
+Section sizes:
+   text	   data	    bss	  total	    hex	filename
+60.90KB  3.64KB  46.07MB  46.14MB 2e21922 bin/hot.package.elf
+Creating bin/hot.package.bin for VEX EDR V5 [DONE]
+Cleaning project
+Compiled src/auton_commands.cpp [OK]
+Creating cold package with LemLib,libc,liblvgl,libm,libpros [OK]
+Stripping cold package  [DONE]
+Section sizes:
+Compiled src/driver_control.cpp [OK]
+   text	   data	    bss	  total	    hex	filename
+2.23MB  6.39KB  57.24MB  59.47MB 3b76fa6 bin/cold.package.elf
+Compiled src/chassis.cpp [OK]
+Compiled src/autons.cpp [OK]
+Compiled src/driver_pros_adapter.cpp [OK]
+Compiled src/lift_control.cpp [OK]
+Compiled src/mechanisms.cpp [OK]
+Compiled src/driver_runtime.cpp [OK]
+Compiled src/motor_health.cpp [OK]
+Compiled src/main.cpp [OK]
+Compiled src/optical_toggle.cpp [OK]
+Compiled src/mechanisms_pros_adapter.cpp [OK]
+Compiled src/pinnacle_menu.cpp [OK]
+Compiled src/pinnacle_executor.cpp [OK]
+Compiled src/pinnacle_logger.cpp [OK]
+Compiled src/motion_log.cpp [OK]
+Compiled src/pinnacle_navigation.cpp [OK]
+Compiled src/pinnacle_offline.cpp [OK]
+Compiled src/rapid_calibration.cpp [OK]
+ASSET bin/static/example.txt.o
+Creating cold package binary for VEX EDR V5 [DONE]
+Compiled src/telemetry_queue.cpp [OK]
+Compiled src/robot_runtime.cpp [WARNINGS]
+src/robot_runtime.cpp: In function 'bool {anonymous}::pinnacle_field_mode_ok()':
+src/robot_runtime.cpp:89:41: warning: narrowing conversion of 'pros::competition::is_connected()' from 'uint8_t' {aka 'unsigned char'} to 'bool' [-Wnarrowing]
+   89 |         {pros::competition::is_connected(),pros::competition::is_competition_switch(),pros::competition::is_field_control(),pros::competition::is_autonomous(),pros::competition::is_disabled()});
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+src/robot_runtime.cpp:89:84: warning: narrowing conversion of 'pros::competition::is_competition_switch()' from 'uint8_t' {aka 'unsigned char'} to 'bool' [-Wnarrowing]
+   89 |         {pros::competition::is_connected(),pros::competition::is_competition_switch(),pros::competition::is_field_control(),pros::competition::is_autonomous(),pros::competition::is_disabled()});
+      |                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+src/robot_runtime.cpp:89:122: warning: narrowing conversion of 'pros::competition::is_field_control()' from 'uint8_t' {aka 'unsigned char'} to 'bool' [-Wnarrowing]
+   89 |         {pros::competition::is_connected(),pros::competition::is_competition_switch(),pros::competition::is_field_control(),pros::competition::is_autonomous(),pros::competition::is_disabled()});
+      |                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+src/robot_runtime.cpp:89:157: warning: narrowing conversion of 'pros::competition::is_autonomous()' from 'uint8_t' {aka 'unsigned char'} to 'bool' [-Wnarrowing]
+   89 |         {pros::competition::is_connected(),pros::competition::is_competition_switch(),pros::competition::is_field_control(),pros::competition::is_autonomous(),pros::competition::is_disabled()});
+      |                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+src/robot_runtime.cpp:89:190: warning: narrowing conversion of 'pros::competition::is_disabled()' from 'uint8_t' {aka 'unsigned char'} to 'bool' [-Wnarrowing]
+   89 |         {pros::competition::is_connected(),pros::competition::is_competition_switch(),pros::competition::is_field_control(),pros::competition::is_autonomous(),pros::competition::is_disabled()});
+      |                                                                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+Adding timestamp [OK]
+Linking hot project with ./bin/cold.package.elf and LemLib,libc,liblvgl,libm,libpros [OK]
+Section sizes:
+   text	   data	    bss	  total	    hex	filename
+60.85KB  3.64KB  46.07MB  46.14MB 2e2189e bin/hot.package.elf
+Creating bin/hot.package.bin for VEX EDR V5 [DONE]

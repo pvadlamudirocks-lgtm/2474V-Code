@@ -1,3 +1,5 @@
+#include "continuity.hpp"
+#include "telemetry_queue.hpp"
 #include "main.h"
 #include "robot_runtime.hpp"
 #include "autons.hpp"
@@ -31,12 +33,12 @@ void competition_service(void*){
                         if(autons::scoring_calibration_mode()){
                             timed_calibration_attempted=true;
                             timed_calibration_complete=false;
-                            std::printf("CALIBRATION TIMED RUN: unloaded practice; autonomous approach starts now\n");
+                            telemetry::printf("CALIBRATION TIMED RUN: unloaded practice; autonomous approach starts now\n");
                             autons::run_selected();
                             timed_calibration_complete=std::strcmp(robot::stop_reason(),"pinnacle commands complete")==0;
                             if(timed_calibration_complete)
-                                std::printf("CALIBRATION WAIT DRIVER: keep sticks neutral; wait for driver period and ROUTE START; do not restart\n");
-                            else std::printf("CALIBRATION TIMED RUN FAILED: %s\n",robot::stop_reason());
+                                telemetry::printf("CALIBRATION WAIT DRIVER: keep sticks neutral; wait for driver period and ROUTE START; do not restart\n");
+                            else telemetry::printf("CALIBRATION TIMED RUN FAILED: %s\n",robot::stop_reason());
                         }else autons::run_selected();
                     }
                     break;
@@ -44,14 +46,14 @@ void competition_service(void*){
                     if(!pros::competition::is_disabled()&&!pros::competition::is_autonomous()){
                         if(autons::scoring_calibration_mode()&&timed_calibration_attempted){
                             if(timed_calibration_complete){
-                                std::printf("CALIBRATION HANDOFF: neutral sticks; wait ROUTE START, then R2 before/after correction\n");
+                                telemetry::printf("CALIBRATION HANDOFF: neutral sticks; wait ROUTE START, then R2 before/after correction\n");
                                 robot::run_driver();
                             }else {
-                                std::printf("CALIBRATION WARNING: timed calibration did not complete; normal driver entry, route sample not qualified\n");
+                                telemetry::printf("CALIBRATION WARNING: timed calibration did not complete; normal driver entry, route sample not qualified\n");
                                 robot::run_driver();
                             }
                         }else {
-                            std::printf("NORMAL DRIVER START: no calibration trigger required\n");
+                            telemetry::printf("NORMAL DRIVER START: no calibration trigger required\n");
                             robot::run_driver();
                         }
                     }
@@ -68,10 +70,10 @@ void initialize(){
     if(autons::passive_offset_mode()){
         // No competition service, so neither driver nor auton acquires outputs.
         if(std::strcmp(robot::stop_reason(),"ready")==0&&robot::sensors_healthy())autons::start_passive_offset_recorder();
-        else std::printf("PASSIVE BLOCK: startup not ready\n");
+        else telemetry::printf("PASSIVE BLOCK: startup not ready\n");
         return;
     }
-    static pros::Task service(competition_service,nullptr,"competition service");(void)service;
+    static pros::Task service(competition_service,nullptr,"competition service");if(!static_cast<pros::task_t>(service)){robot::continuity::ledger.note(robot::continuity::Code::task_competition,pros::millis(),robot::continuity::Effect::global);robot::disable_robot();}
 }
 void competition_initialize(){}
 void disabled(){post(Mode::disabled);}

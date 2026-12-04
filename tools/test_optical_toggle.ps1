@@ -12,7 +12,7 @@ foreach($alliance in @(0,1,2)){
 if($LASTEXITCODE){throw 'Mechanism compile failed'}
 & .\work\pinnacle\optical-mechanism.exe
 if($LASTEXITCODE){throw 'Mechanism test failed'}
-& $cc -std=c++20 -Iinclude tests/optical_adapter_test.cpp src/optical_toggle.cpp -o work/pinnacle/optical-adapter.exe
+& $cc -std=c++20 -Iinclude tests/optical_adapter_test.cpp src/optical_toggle.cpp tests/telemetry_host_stub.cpp -o work/pinnacle/optical-adapter.exe
 if($LASTEXITCODE){throw 'Adapter compile failed'}
 & .\work\pinnacle\optical-adapter.exe
 if($LASTEXITCODE){throw 'Adapter test failed'}

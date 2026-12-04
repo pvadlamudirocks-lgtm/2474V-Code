@@ -1,0 +1,10 @@
+PASS actual runtime fault injection: locks, failed/partial motor writes, verified stop/recovery, heartbeat/A/controller/mode, quarantine, isolation, retained ledger/wrap
+tests/continuity_autonomous_test.cpp: In function 'int main()':
+tests/continuity_autonomous_test.cpp:12:72: error: 'struct robot::pinnacle::Dock' has no member named 'enabled'
+   12 |  ss=stages();p=plan(ss);auto& d=ss[10];d.action=Action::dock;d.docking.enabled=true;
+      |                                                                        ^~~~~~~
+In file included from tests/continuity_autonomous_test.cpp:3:
+tests/pinnacle_offline_test.cpp: In function 'int preserved_pinnacle_fixture_entry()':
+tests/pinnacle_offline_test.cpp:123:1: warning: control reaches end of non-void function [-Wreturn-type]
+  123 | }
+      | ^

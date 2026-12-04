@@ -1,0 +1,2 @@
+Assertion failed: l.arm()==L::Arm::armed, file work/diagnostics/live_recovery_test.cpp, line 10
+EXIT=3; obsolete expectation: active_enabled is false in unchanged e042 header
