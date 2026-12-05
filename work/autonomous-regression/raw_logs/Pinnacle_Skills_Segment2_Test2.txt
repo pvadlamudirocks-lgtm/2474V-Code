@@ -1,0 +1,332 @@
+Established terminal connection
+
+
+
+         [1;33m_+=+_[0m
+     [1;33m .-`  .  `-. [0m         8888888b.  8888888b.   .d88888b.   .d8888b.
+  [1;33m _+`     "     `+_ [0m      888   Y88b 888   Y88b d88P" "Y88b d88P  Y88b
+  [1;33m\\\sssssssssssss///[0m      888    888 888    888 888     888 Y88b.
+     [1;33m.ss\  [37m*[33m  /ss.[0m         888   d88P 888   d88P 888     888  "Y888b.
+ [1;33m.+bm[0m  [1;33m.s[37m  *  [33ms.[0m  [1;33mmd+.[0m     8888888P"  8888888P"  888     888     "Y88b.
+[1;33m.hMMMMs[0m [1;33m.[37m  *  [33m.[0m [1;33msMMMMh.[0m    888        888 T88b   888     888       "888
+ [1;33m`\hMMMb[0m [1;33m\[37m | [33m/[0m [1;33mdMMMh:[0m      888        888  T88b  Y88b. .d88P Y88b  d88P
+   [1;33m-SNMNo[0m  [1;33m-[0m  [1;33moNMNs-[0m       888        888   T88b  "Y88888P"   "Y8888P"
+     [1;33m`+dMh\./dMd/[0m
+        [1;33m`:yNy:`[0m                      [1;33mPowered by PROS for VEX V5[0m
+           [1;33m"[0m                Copyright (c) Purdue University ACM SIGBots
+Version:[1m        4.2.1[0m     Platform:  [1mV1.1.5 (b18)[0m     Uptime:[1m    0.000 s[0m
+Compiled:   [1mNov 28 2026 21:06:55[0m     Directory:  [1m                      [0m
+
+
+2474V BOOT: keep stationary; lift physically at verified home
+READY 2474V: stock LemLib odometry; P16 homed once; driver unchanged; autonomous uses src/autons.cpp
+CALIBRATION TIMED RUN: unloaded practice; autonomous approach starts now
+RECORDED PRELOAD: initial lift, Alliance Goal release and first retreat ONLY; unloaded trial
+SKILLS MODE status=6 connected=1 autonomous=1 disabled=0 standalone=0
+SKILLS PRACTICE: deadline=60000; UNLOADED ONLY; pickup 0.00 substituted for unqualified -55.55
+LIFT MOTOR port=13 faults=0 current_ma=0 temp_c=35.0
+LIFT WARNING: baseline P14 H-bridge flag; 6000 mV cap
+LIFT MOTOR port=14 faults=2 current_ma=0 temp_c=35.0
+LIFT MOTOR port=15 faults=0 current_ma=0 temp_c=35.0
+DRIVE NATIVE CURRENT port=6 limit_ma=2500 draw_ma=0
+DRIVE NATIVE CURRENT port=4 limit_ma=2500 draw_ma=0
+MOTOR WARNING port=3 faults=2
+DRIVE NATIVE CURRENT port=3 limit_ma=2500 draw_ma=0
+MOTOR WARNING port=2 faults=2
+DRIVE NATIVE CURRENT port=2 limit_ma=2500 draw_ma=0
+PINNACLE COMMANDS: UNLOADED OPEN FIELD ONLY; no goal/preload; final heading warning only; A/disable stops
+LIFT TEST START clearance=authored score=0.00 cap_mv=6000 kp=80.00 ki=500.00 tolerance=4.00 settle_ms=200
+PINNACLE POSE ms=0 stage=-1 x=0.000 y=-0.000 h=-0.00 lift=0.00 target=0.00 settled=0 mv=0 drive_l=0 drive_r=0
+PINNACLE STAGE 15 ms=0
+RECORDED TOGGLE START cmd=127 duration=395
+PINNACLE POSE ms=50 stage=15 x=0.000 y=-0.000 h=-0.00 lift=0.00 target=0.00 settled=0 mv=0 drive_l=0 drive_r=0
+PINNACLE POSE ms=100 stage=15 x=-0.001 y=0.000 h=0.02 lift=0.00 target=0.00 settled=0 mv=0 drive_l=0 drive_r=0
+PINNACLE POSE ms=150 stage=15 x=0.000 y=-0.000 h=-0.00 lift=0.00 target=0.00 settled=0 mv=0 drive_l=0 drive_r=0
+PINNACLE POSE ms=200 stage=15 x=-0.000 y=0.000 h=0.01 lift=0.00 target=0.00 settled=1 mv=0 drive_l=0 drive_r=0
+PINNACLE POSE ms=250 stage=15 x=-0.000 y=0.000 h=0.02 lift=0.00 target=0.00 settled=1 mv=0 drive_l=0 drive_r=0
+PINNACLE POSE ms=300 stage=15 x=-0.000 y=0.000 h=0.02 lift=0.00 target=0.00 settled=1 mv=0 drive_l=0 drive_r=0
+PINNACLE POSE ms=350 stage=15 x=-0.001 y=0.000 h=0.02 lift=0.00 target=0.00 settled=1 mv=0 drive_l=0 drive_r=0
+PINNACLE POSE ms=400 stage=15 x=-0.001 y=0.000 h=0.03 lift=0.00 target=0.00 settled=1 mv=0 drive_l=0 drive_r=0
+RECORDED TOGGLE STOP
+PINNACLE STAGE 11 ms=400
+RECORDED LIFT TARGET 280.81
+PINNACLE RAISE
+PINNACLE POSE ms=450 stage=11 x=-0.000 y=0.000 h=0.02 lift=0.00 target=280.81 settled=0 mv=6000 drive_l=0 drive_r=0
+PINNACLE POSE ms=500 stage=11 x=-0.000 y=0.000 h=0.01 lift=20.92 target=280.81 settled=0 mv=6000 drive_l=0 drive_r=0
+PINNACLE POSE ms=550 stage=11 x=-0.002 y=0.000 h=0.02 lift=37.09 target=280.81 settled=0 mv=6000 drive_l=0 drive_r=0
+PINNACLE POSE ms=600 stage=11 x=-0.001 y=-0.000 h=-0.00 lift=61.00 target=280.81 settled=0 mv=6000 drive_l=0 drive_r=0
+PINNACLE POSE ms=650 stage=11 x=-0.002 y=0.003 h=-0.04 lift=78.22 target=280.81 settled=0 mv=6000 drive_l=0 drive_r=0
+PINNACLE POSE ms=700 stage=11 x=-0.002 y=-0.000 h=-0.02 lift=103.89 target=280.81 settled=0 mv=6000 drive_l=0 drive_r=0
+PINNACLE POSE ms=750 stage=11 x=-0.003 y=-0.000 h=-0.00 lift=120.32 target=280.81 settled=0 mv=6000 drive_l=0 drive_r=0
+PINNACLE POSE ms=800 stage=11 x=-0.003 y=-0.000 h=-0.00 lift=145.19 target=280.81 settled=0 mv=6000 drive_l=0 drive_r=0
+PINNACLE POSE ms=850 stage=11 x=-0.005 y=0.000 h=0.01 lift=162.07 target=280.81 settled=0 mv=6000 drive_l=0 drive_r=0
+PINNACLE POSE ms=900 stage=11 x=-0.005 y=0.000 h=0.02 lift=185.80 target=280.81 settled=0 mv=6000 drive_l=0 drive_r=0
+PINNACLE POSE ms=950 stage=11 x=-0.005 y=0.000 h=0.02 lift=202.50 target=280.81 settled=0 mv=6000 drive_l=0 drive_r=0
+PINNACLE POSE ms=1000 stage=11 x=-0.005 y=0.000 h=0.01 lift=225.88 target=280.81 settled=0 mv=5294 drive_l=0 drive_r=0
+PINNACLE POSE ms=1050 stage=11 x=-0.005 y=0.000 h=0.02 lift=239.24 target=280.81 settled=0 mv=5401 drive_l=0 drive_r=0
+PINNACLE POSE ms=1100 stage=11 x=-0.005 y=0.000 h=0.02 lift=259.63 target=280.81 settled=0 mv=4500 drive_l=0 drive_r=0
+PINNACLE POSE ms=1150 stage=11 x=-0.005 y=0.000 h=0.01 lift=275.10 target=280.81 settled=0 mv=3595 drive_l=0 drive_r=0
+PINNACLE POSE ms=1200 stage=11 x=-0.005 y=0.000 h=0.03 lift=280.46 target=280.81 settled=0 mv=28 drive_l=0 drive_r=0
+PINNACLE POSE ms=1250 stage=11 x=-0.005 y=0.000 h=0.03 lift=280.99 target=280.81 settled=0 mv=-14 drive_l=0 drive_r=0
+PINNACLE POSE ms=1300 stage=11 x=-0.005 y=0.000 h=0.03 lift=281.34 target=280.81 settled=0 mv=-42 drive_l=0 drive_r=0
+PINNACLE POSE ms=1350 stage=11 x=-0.005 y=0.000 h=0.04 lift=280.81 target=280.81 settled=0 mv=0 drive_l=0 drive_r=0
+PINNACLE STAGE 4 ms=1370
+PINNACLE FEEDBACK ms=1390 stage=4 p7_cdeg=0 p5_cdeg=26 rpm6=19.4 rpm4=16.8 rpm3=18.4 rpm2=14.0
+PINNACLE POSE ms=1400 stage=4 x=-0.005 y=0.003 h=0.03 lift=280.72 target=280.81 settled=1 mv=7 drive_l=35 drive_r=35
+PINNACLE POSE ms=1450 stage=4 x=-0.006 y=0.000 h=0.01 lift=280.55 target=280.81 settled=1 mv=20 drive_l=35 drive_r=35
+PINNACLE POSE ms=1500 stage=4 x=-0.005 y=0.184 h=-0.06 lift=280.46 target=280.81 settled=1 mv=28 drive_l=35 drive_r=35
+PINNACLE POSE ms=1550 stage=4 x=-0.006 y=0.386 h=-0.03 lift=280.46 target=280.81 settled=1 mv=28 drive_l=35 drive_r=35
+PINNACLE FEEDBACK ms=1590 stage=4 p7_cdeg=3876 p5_cdeg=35 rpm6=72.0 rpm4=69.4 rpm3=73.6 rpm2=71.4
+PINNACLE POSE ms=1600 stage=4 x=-0.006 y=0.814 h=-0.02 lift=280.46 target=280.81 settled=1 mv=28 drive_l=35 drive_r=35
+PINNACLE POSE ms=1650 stage=4 x=-0.007 y=1.144 h=0.03 lift=280.46 target=280.81 settled=1 mv=28 drive_l=35 drive_r=35
+PINNACLE POSE ms=1700 stage=4 x=-0.007 y=1.731 h=0.02 lift=280.46 target=280.81 settled=1 mv=28 drive_l=35 drive_r=35
+PINNACLE POSE ms=1750 stage=4 x=-0.006 y=2.113 h=-0.02 lift=280.46 target=280.81 settled=1 mv=28 drive_l=26 drive_r=26
+PINNACLE FEEDBACK ms=1790 stage=4 p7_cdeg=14766 p5_cdeg=35 rpm6=84.6 rpm4=86.0 rpm3=90.0 rpm2=90.2
+PINNACLE POSE ms=1800 stage=4 x=-0.006 y=2.714 h=-0.04 lift=280.46 target=280.81 settled=1 mv=28 drive_l=19 drive_r=19
+PINNACLE POSE ms=1850 stage=4 x=-0.006 y=3.082 h=-0.03 lift=280.46 target=280.81 settled=1 mv=28 drive_l=4 drive_r=4
+PINNACLE POSE ms=1900 stage=4 x=0.001 y=3.503 h=-0.00 lift=280.46 target=280.81 settled=1 mv=28 drive_l=-2 drive_r=-2
+PINNACLE POSE ms=1950 stage=4 x=0.009 y=3.754 h=-0.03 lift=280.46 target=280.81 settled=1 mv=28 drive_l=-13 drive_r=-13
+PINNACLE FEEDBACK ms=1990 stage=4 p7_cdeg=22184 p5_cdeg=-62 rpm6=24.2 rpm4=5.4 rpm3=14.6 rpm2=18.8
+PINNACLE POSE ms=2000 stage=4 x=0.013 y=3.793 h=-0.12 lift=280.46 target=280.81 settled=1 mv=28 drive_l=-13 drive_r=-13
+PINNACLE POSE ms=2050 stage=4 x=0.011 y=3.794 h=-0.04 lift=280.46 target=280.81 settled=1 mv=28 drive_l=-13 drive_r=-13
+PINNACLE POSE ms=2100 stage=4 x=0.012 y=3.794 h=-0.10 lift=280.46 target=280.81 settled=1 mv=28 drive_l=-14 drive_r=-14
+PINNACLE POSE ms=2150 stage=4 x=0.012 y=3.764 h=-0.07 lift=280.37 target=280.81 settled=1 mv=35 drive_l=-13 drive_r=-13
+PINNACLE FEEDBACK ms=2190 stage=4 p7_cdeg=21762 p5_cdeg=-62 rpm6=-11.2 rpm4=-11.8 rpm3=-13.6 rpm2=-14.6
+PINNACLE POSE ms=2200 stage=4 x=0.010 y=3.706 h=0.01 lift=280.37 target=280.81 settled=1 mv=35 drive_l=-13 drive_r=-13
+PINNACLE POSE ms=2250 stage=4 x=0.009 y=3.681 h=0.03 lift=280.37 target=280.81 settled=1 mv=35 drive_l=-12 drive_r=-12
+PINNACLE POSE ms=2300 stage=4 x=0.009 y=3.642 h=0.04 lift=280.37 target=280.81 settled=1 mv=35 drive_l=-12 drive_r=-12
+PINNACLE DRIVE EXIT stage=4 elapsed_ms=940 x=0.009 y=3.642 h=0.04
+PINNACLE STAGE 5 ms=2310
+PINNACLE POSE ms=2350 stage=5 x=0.006 y=3.620 h=0.16 lift=280.37 target=280.81 settled=1 mv=35 drive_l=45 drive_r=-45
+PINNACLE FEEDBACK ms=2390 stage=5 p7_cdeg=20734 p5_cdeg=-79 rpm6=33.6 rpm4=28.2 rpm3=-36.4 rpm2=-39.8
+PINNACLE POSE ms=2400 stage=5 x=-0.027 y=3.528 h=1.63 lift=280.37 target=280.81 settled=1 mv=35 drive_l=45 drive_r=-45
+PINNACLE POSE ms=2450 stage=5 x=-0.005 y=3.507 h=4.23 lift=280.37 target=280.81 settled=1 mv=35 drive_l=45 drive_r=-45
+PINNACLE POSE ms=2500 stage=5 x=0.012 y=3.439 h=7.65 lift=280.37 target=280.81 settled=1 mv=35 drive_l=45 drive_r=-45
+PINNACLE POSE ms=2550 stage=5 x=0.059 y=3.396 h=11.63 lift=280.37 target=280.81 settled=1 mv=35 drive_l=45 drive_r=-45
+PINNACLE FEEDBACK ms=2590 stage=5 p7_cdeg=19020 p5_cdeg=-2707 rpm6=77.6 rpm4=75.2 rpm3=-92.4 rpm2=-92.6
+PINNACLE POSE ms=2600 stage=5 x=0.063 y=3.349 h=15.93 lift=280.37 target=280.81 settled=1 mv=35 drive_l=45 drive_r=-45
+PINNACLE POSE ms=2650 stage=5 x=0.168 y=3.309 h=20.53 lift=280.37 target=280.81 settled=1 mv=35 drive_l=45 drive_r=-45
+PINNACLE POSE ms=2700 stage=5 x=0.188 y=3.264 h=25.22 lift=280.37 target=280.81 settled=1 mv=35 drive_l=45 drive_r=-45
+PINNACLE POSE ms=2750 stage=5 x=0.301 y=3.206 h=30.10 lift=280.37 target=280.81 settled=1 mv=35 drive_l=45 drive_r=-45
+PINNACLE FEEDBACK ms=2790 stage=5 p7_cdeg=17728 p5_cdeg=-7154 rpm6=97.6 rpm4=96.6 rpm3=-100.0 rpm2=-98.2
+PINNACLE POSE ms=2800 stage=5 x=0.330 y=3.183 h=35.27 lift=280.37 target=280.81 settled=1 mv=35 drive_l=45 drive_r=-45
+PINNACLE POSE ms=2850 stage=5 x=0.445 y=3.105 h=39.51 lift=280.37 target=280.81 settled=1 mv=35 drive_l=45 drive_r=-45
+PINNACLE POSE ms=2900 stage=5 x=0.481 y=3.082 h=45.01 lift=280.37 target=280.81 settled=1 mv=35 drive_l=45 drive_r=-45
+PINNACLE POSE ms=2950 stage=5 x=0.525 y=3.065 h=50.58 lift=280.37 target=280.81 settled=1 mv=35 drive_l=34 drive_r=-34
+PINNACLE FEEDBACK ms=2990 stage=5 p7_cdeg=16849 p5_cdeg=-11558 rpm6=84.8 rpm4=82.0 rpm3=-89.8 rpm2=-89.8
+PINNACLE POSE ms=3000 stage=5 x=0.561 y=3.033 h=56.05 lift=280.37 target=280.81 settled=1 mv=35 drive_l=15 drive_r=-15
+PINNACLE POSE ms=3050 stage=5 x=0.599 y=3.013 h=60.01 lift=280.37 target=280.81 settled=1 mv=35 drive_l=3 drive_r=-3
+PINNACLE POSE ms=3100 stage=5 x=0.612 y=3.002 h=62.09 lift=280.37 target=280.81 settled=1 mv=35 drive_l=0 drive_r=0
+PINNACLE POSE ms=3150 stage=5 x=0.603 y=2.991 h=62.18 lift=280.37 target=280.81 settled=1 mv=35 drive_l=1 drive_r=-1
+PINNACLE FEEDBACK ms=3190 stage=5 p7_cdeg=16620 p5_cdeg=-12736 rpm6=-0.0 rpm4=16.4 rpm3=-31.4 rpm2=-10.6
+PINNACLE POSE ms=3200 stage=5 x=0.604 y=2.986 h=61.96 lift=280.37 target=280.81 settled=1 mv=35 drive_l=2 drive_r=-2
+PINNACLE DRIVE EXIT stage=5 elapsed_ms=930 x=0.604 y=2.986 h=61.96
+PINNACLE STAGE 9 ms=3240
+PINNACLE POSE ms=3260 stage=9 x=0.604 y=2.985 h=61.97 lift=280.37 target=280.81 settled=1 mv=35 drive_l=6 drive_r=5
+PINNACLE POSE ms=3310 stage=9 x=0.604 y=2.985 h=61.97 lift=280.37 target=280.81 settled=1 mv=35 drive_l=22 drive_r=19
+PINNACLE POSE ms=3360 stage=9 x=0.604 y=2.987 h=62.05 lift=280.37 target=280.81 settled=1 mv=35 drive_l=36 drive_r=35
+PINNACLE FEEDBACK ms=3390 stage=9 p7_cdeg=16620 p5_cdeg=-12744 rpm6=41.0 rpm4=38.2 rpm3=47.4 rpm2=44.2
+PINNACLE POSE ms=3410 stage=9 x=0.654 y=3.007 h=61.81 lift=280.37 target=280.81 settled=1 mv=35 drive_l=45 drive_r=41
+PINNACLE POSE ms=3460 stage=9 x=0.900 y=3.115 h=61.69 lift=280.37 target=280.81 settled=1 mv=35 drive_l=45 drive_r=42
+PINNACLE POSE ms=3510 stage=9 x=1.417 y=3.333 h=61.64 lift=280.37 target=280.81 settled=1 mv=35 drive_l=44 drive_r=42
+PINNACLE POSE ms=3560 stage=9 x=1.841 y=3.497 h=61.71 lift=280.37 target=280.81 settled=1 mv=35 drive_l=42 drive_r=45
+PINNACLE FEEDBACK ms=3590 stage=9 p7_cdeg=27255 p5_cdeg=-13737 rpm6=127.2 rpm4=124.8 rpm3=136.4 rpm2=133.8
+PINNACLE POSE ms=3610 stage=9 x=2.543 y=3.793 h=61.72 lift=280.37 target=280.81 settled=1 mv=35 drive_l=44 drive_r=45
+PINNACLE POSE ms=3660 stage=9 x=3.100 y=4.048 h=61.65 lift=280.37 target=280.81 settled=1 mv=35 drive_l=41 drive_r=45
+PINNACLE POSE ms=3710 stage=9 x=3.903 y=4.389 h=61.55 lift=280.37 target=280.81 settled=1 mv=35 drive_l=40 drive_r=45
+PINNACLE POSE ms=3760 stage=9 x=4.522 y=4.659 h=61.37 lift=280.37 target=280.81 settled=1 mv=35 drive_l=36 drive_r=45
+PINNACLE FEEDBACK ms=3790 stage=9 p7_cdeg=45132 p5_cdeg=-15056 rpm6=141.8 rpm4=144.8 rpm3=156.6 rpm2=159.2
+PINNACLE POSE ms=3810 stage=9 x=5.400 y=5.069 h=61.10 lift=280.37 target=280.81 settled=1 mv=35 drive_l=39 drive_r=45
+PINNACLE POSE ms=3860 stage=9 x=5.991 y=5.340 h=60.72 lift=280.37 target=280.81 settled=1 mv=35 drive_l=35 drive_r=44
+PINNACLE POSE ms=3910 stage=9 x=6.848 y=5.746 h=60.27 lift=280.37 target=280.81 settled=1 mv=35 drive_l=39 drive_r=45
+PINNACLE POSE ms=3960 stage=9 x=7.444 y=6.032 h=59.90 lift=280.37 target=280.81 settled=1 mv=35 drive_l=45 drive_r=45
+PINNACLE FEEDBACK ms=3990 stage=9 p7_cdeg=64240 p5_cdeg=-16172 rpm6=157.4 rpm4=156.0 rpm3=168.8 rpm2=172.8
+PINNACLE POSE ms=4010 stage=9 x=8.355 y=6.496 h=59.64 lift=280.37 target=280.81 settled=1 mv=35 drive_l=45 drive_r=45
+PINNACLE POSE ms=4060 stage=9 x=8.972 y=6.796 h=59.60 lift=280.37 target=280.81 settled=1 mv=35 drive_l=45 drive_r=45
+PINNACLE POSE ms=4110 stage=9 x=9.922 y=7.264 h=59.58 lift=280.37 target=280.81 settled=1 mv=35 drive_l=45 drive_r=45
+PINNACLE POSE ms=4160 stage=9 x=10.564 y=7.574 h=59.59 lift=280.37 target=280.81 settled=1 mv=35 drive_l=45 drive_r=45
+PINNACLE FEEDBACK ms=4190 stage=9 p7_cdeg=84990 p5_cdeg=-17640 rpm6=163.2 rpm4=167.0 rpm3=173.4 rpm2=176.6
+PINNACLE POSE ms=4210 stage=9 x=11.514 y=8.059 h=59.56 lift=280.37 target=280.81 settled=1 mv=35 drive_l=45 drive_r=45
+PINNACLE POSE ms=4260 stage=9 x=12.145 y=8.407 h=59.46 lift=280.37 target=280.81 settled=1 mv=35 drive_l=45 drive_r=45
+PINNACLE POSE ms=4310 stage=9 x=13.089 y=8.929 h=59.30 lift=280.37 target=280.81 settled=1 mv=35 drive_l=34 drive_r=34
+PINNACLE POSE ms=4360 stage=9 x=13.675 y=9.270 h=59.15 lift=280.37 target=280.81 settled=1 mv=35 drive_l=7 drive_r=7
+PINNACLE FEEDBACK ms=4390 stage=9 p7_cdeg=105047 p5_cdeg=-18150 rpm6=63.8 rpm4=58.6 rpm3=59.8 rpm2=68.8
+PINNACLE POSE ms=4410 stage=9 x=14.452 y=9.704 h=59.16 lift=280.37 target=280.81 settled=1 mv=35 drive_l=-5 drive_r=-5
+PINNACLE POSE ms=4460 stage=9 x=14.633 y=9.776 h=58.90 lift=280.37 target=280.81 settled=1 mv=35 drive_l=-17 drive_r=-17
+PINNACLE POSE ms=4510 stage=9 x=14.584 y=9.710 h=58.93 lift=279.84 target=280.81 settled=1 mv=77 drive_l=-17 drive_r=-17
+PINNACLE POSE ms=4560 stage=9 x=14.529 y=9.678 h=59.10 lift=279.84 target=280.81 settled=1 mv=77 drive_l=-14 drive_r=-14
+PINNACLE FEEDBACK ms=4590 stage=9 p7_cdeg=105917 p5_cdeg=-18501 rpm6=-37.2 rpm4=-34.8 rpm3=-34.4 rpm2=-33.8
+PINNACLE POSE ms=4610 stage=9 x=14.313 y=9.547 h=59.02 lift=279.67 target=280.81 settled=1 mv=91 drive_l=-11 drive_r=-11
+PINNACLE POSE ms=4660 stage=9 x=14.230 y=9.501 h=59.17 lift=279.67 target=280.81 settled=1 mv=91 drive_l=-6 drive_r=-6
+PINNACLE POSE ms=4710 stage=9 x=14.198 y=9.486 h=59.32 lift=279.67 target=280.81 settled=1 mv=91 drive_l=-6 drive_r=-6
+PINNACLE DRIVE EXIT stage=9 elapsed_ms=1500 x=14.199 y=9.486 h=59.29
+RECORDED GOAL RESULT xy_error=0.601 heading_error=3.22
+PINNACLE STAGE 2 ms=4740
+RECORDED LIFT TARGET 117.60
+PINNACLE RAISE
+PINNACLE POSE ms=4760 stage=2 x=14.199 y=9.485 h=59.28 lift=279.67 target=117.60 settled=0 mv=-6000 drive_l=0 drive_r=0
+PINNACLE POSE ms=4810 stage=2 x=14.199 y=9.485 h=59.28 lift=263.06 target=117.60 settled=0 mv=-6000 drive_l=0 drive_r=0
+PINNACLE POSE ms=4860 stage=2 x=14.199 y=9.486 h=59.30 lift=236.95 target=117.60 settled=0 mv=-6000 drive_l=0 drive_r=0
+PINNACLE POSE ms=4910 stage=2 x=14.199 y=9.485 h=59.26 lift=196.00 target=117.60 settled=0 mv=-6000 drive_l=0 drive_r=0
+PINNACLE POSE ms=4960 stage=2 x=14.199 y=9.486 h=59.29 lift=167.61 target=117.60 settled=0 mv=-5140 drive_l=0 drive_r=0
+PINNACLE POSE ms=5010 stage=2 x=14.198 y=9.486 h=59.31 lift=127.70 target=117.60 settled=0 mv=-2585 drive_l=0 drive_r=0
+PINNACLE POSE ms=5060 stage=2 x=14.199 y=9.485 h=59.31 lift=110.57 target=117.60 settled=0 mv=632 drive_l=0 drive_r=0
+PINNACLE POSE ms=5110 stage=2 x=14.199 y=9.484 h=59.30 lift=106.52 target=117.60 settled=0 mv=1227 drive_l=0 drive_r=0
+PINNACLE POSE ms=5160 stage=2 x=14.199 y=9.486 h=59.34 lift=106.52 target=117.60 settled=0 mv=1504 drive_l=0 drive_r=0
+PINNACLE POSE ms=5210 stage=2 x=14.199 y=9.485 h=59.34 lift=106.52 target=117.60 settled=0 mv=1781 drive_l=0 drive_r=0
+PINNACLE POSE ms=5260 stage=2 x=14.199 y=9.485 h=59.33 lift=106.87 target=117.60 settled=0 mv=2026 drive_l=0 drive_r=0
+PINNACLE POSE ms=5310 stage=2 x=14.199 y=9.485 h=59.33 lift=109.07 target=117.60 settled=0 mv=2087 drive_l=0 drive_r=0
+PINNACLE POSE ms=5360 stage=2 x=14.199 y=9.485 h=59.33 lift=110.83 target=117.60 settled=0 mv=2133 drive_l=0 drive_r=0
+PINNACLE POSE ms=5410 stage=2 x=14.199 y=9.485 h=59.33 lift=112.94 target=117.60 settled=0 mv=2100 drive_l=0 drive_r=0
+PINNACLE POSE ms=5460 stage=2 x=14.199 y=9.485 h=59.33 lift=113.82 target=117.60 settled=0 mv=302 drive_l=0 drive_r=0
+PINNACLE POSE ms=5510 stage=2 x=14.199 y=9.486 h=59.34 lift=114.43 target=117.60 settled=0 mv=253 drive_l=0 drive_r=0
+PINNACLE POSE ms=5560 stage=2 x=14.199 y=9.485 h=59.33 lift=114.43 target=117.60 settled=0 mv=253 drive_l=0 drive_r=0
+PINNACLE POSE ms=5610 stage=2 x=14.199 y=9.485 h=59.33 lift=114.43 target=117.60 settled=0 mv=253 drive_l=0 drive_r=0
+PINNACLE STAGE 3 ms=5650
+PINNACLE POSE ms=5660 stage=3 x=14.199 y=9.485 h=59.33 lift=114.43 target=117.60 settled=1 mv=253 drive_l=0 drive_r=0
+PINNACLE POSE ms=5710 stage=3 x=14.199 y=9.485 h=59.33 lift=114.43 target=117.60 settled=1 mv=253 drive_l=0 drive_r=0
+PINNACLE POSE ms=5760 stage=3 x=14.199 y=9.485 h=59.33 lift=114.43 target=117.60 settled=1 mv=253 drive_l=0 drive_r=0
+PINNACLE POSE ms=5810 stage=3 x=14.199 y=9.485 h=59.33 lift=114.43 target=117.60 settled=1 mv=253 drive_l=0 drive_r=0
+RECORDED PRELOAD CLAW OPEN ms=5850 lift=114.43
+PINNACLE POSE ms=5860 stage=3 x=14.199 y=9.485 h=59.33 lift=114.43 target=117.60 settled=1 mv=253 drive_l=0 drive_r=0
+PINNACLE POSE ms=5910 stage=3 x=14.199 y=9.485 h=59.33 lift=114.43 target=117.60 settled=1 mv=253 drive_l=0 drive_r=0
+PINNACLE POSE ms=5960 stage=3 x=14.199 y=9.485 h=59.32 lift=114.43 target=117.60 settled=1 mv=253 drive_l=0 drive_r=0
+PINNACLE POSE ms=6010 stage=3 x=14.199 y=9.485 h=59.33 lift=114.43 target=117.60 settled=1 mv=253 drive_l=0 drive_r=0
+PINNACLE STAGE 13 ms=6050
+PINNACLE POSE ms=6070 stage=13 x=14.199 y=9.485 h=59.33 lift=114.43 target=117.60 settled=1 mv=253 drive_l=29 drive_r=-40
+PINNACLE FEEDBACK ms=6070 stage=13 p7_cdeg=104731 p5_cdeg=-18510 rpm6=52.6 rpm4=10.0 rpm3=-0.0 rpm2=-23.8
+PINNACLE POSE ms=6120 stage=13 x=14.195 y=9.494 h=59.75 lift=114.43 target=117.60 settled=1 mv=253 drive_l=12 drive_r=-40
+PINNACLE POSE ms=6170 stage=13 x=14.102 y=9.468 h=60.72 lift=114.43 target=117.60 settled=1 mv=253 drive_l=2 drive_r=-40
+PINNACLE POSE ms=6220 stage=13 x=14.016 y=9.450 h=61.78 lift=114.43 target=117.60 settled=1 mv=253 drive_l=-1 drive_r=-40
+PINNACLE POSE ms=6270 stage=13 x=13.912 y=9.420 h=62.68 lift=114.43 target=117.60 settled=1 mv=253 drive_l=-3 drive_r=-40
+PINNACLE FEEDBACK ms=6270 stage=13 p7_cdeg=102903 p5_cdeg=-18510 rpm6=-10.2 rpm4=-18.6 rpm3=-47.0 rpm2=-49.6
+PINNACLE POSE ms=6320 stage=13 x=13.776 y=9.377 h=63.64 lift=114.43 target=117.60 settled=1 mv=253 drive_l=-4 drive_r=-40
+PINNACLE POSE ms=6370 stage=13 x=13.562 y=9.303 h=64.76 lift=114.43 target=117.60 settled=1 mv=253 drive_l=-8 drive_r=-40
+PINNACLE POSE ms=6420 stage=13 x=13.434 y=9.268 h=66.03 lift=114.43 target=117.60 settled=1 mv=253 drive_l=-10 drive_r=-40
+PINNACLE POSE ms=6470 stage=13 x=13.216 y=9.193 h=67.28 lift=114.43 target=117.60 settled=1 mv=253 drive_l=-15 drive_r=-40
+PINNACLE FEEDBACK ms=6470 stage=13 p7_cdeg=98420 p5_cdeg=-18633 rpm6=-56.6 rpm4=-62.2 rpm3=-63.2 rpm2=-65.8
+PINNACLE POSE ms=6520 stage=13 x=13.059 y=9.146 h=68.06 lift=114.43 target=117.60 settled=1 mv=253 drive_l=-16 drive_r=-40
+PINNACLE POSE ms=6570 stage=13 x=12.801 y=9.049 h=68.30 lift=114.43 target=117.60 settled=1 mv=253 drive_l=-17 drive_r=-40
+PINNACLE POSE ms=6620 stage=13 x=12.583 y=8.973 h=68.71 lift=114.43 target=117.60 settled=1 mv=253 drive_l=-40 drive_r=-40
+PINNACLE POSE ms=6670 stage=13 x=12.240 y=8.848 h=68.94 lift=114.43 target=117.60 settled=1 mv=253 drive_l=-40 drive_r=-40
+PINNACLE FEEDBACK ms=6670 stage=13 p7_cdeg=92285 p5_cdeg=-18642 rpm6=-77.2 rpm4=-73.6 rpm3=-75.2 rpm2=-72.2
+PINNACLE POSE ms=6720 stage=13 x=11.899 y=8.755 h=69.06 lift=114.43 target=117.60 settled=1 mv=253 drive_l=-40 drive_r=-40
+PINNACLE POSE ms=6770 stage=13 x=11.291 y=8.597 h=69.25 lift=114.43 target=117.60 settled=1 mv=253 drive_l=-40 drive_r=-40
+PINNACLE POSE ms=6820 stage=13 x=10.920 y=8.497 h=69.34 lift=114.43 target=117.60 settled=1 mv=253 drive_l=-40 drive_r=-40
+PINNACLE POSE ms=6870 stage=13 x=10.155 y=8.311 h=69.43 lift=114.43 target=117.60 settled=1 mv=253 drive_l=-40 drive_r=-40
+PINNACLE FEEDBACK ms=6870 stage=13 p7_cdeg=79735 p5_cdeg=-17350 rpm6=-115.2 rpm4=-119.8 rpm3=-126.6 rpm2=-123.2
+PINNACLE POSE ms=6920 stage=13 x=9.622 y=8.166 h=69.62 lift=114.43 target=117.60 settled=1 mv=253 drive_l=-40 drive_r=-40
+PINNACLE POSE ms=6970 stage=13 x=8.810 y=7.946 h=69.85 lift=114.43 target=117.60 settled=1 mv=253 drive_l=-40 drive_r=-40
+PINNACLE POSE ms=7020 stage=13 x=8.289 y=7.800 h=70.00 lift=114.43 target=117.60 settled=1 mv=253 drive_l=-40 drive_r=-40
+PINNACLE POSE ms=7070 stage=13 x=7.470 y=7.572 h=70.09 lift=114.43 target=117.60 settled=1 mv=253 drive_l=-40 drive_r=-40
+PINNACLE FEEDBACK ms=7070 stage=13 p7_cdeg=63466 p5_cdeg=-16111 rpm6=-134.0 rpm4=-128.8 rpm3=-133.6 rpm2=-134.6
+PINNACLE POSE ms=7120 stage=13 x=6.934 y=7.417 h=70.18 lift=114.43 target=117.60 settled=1 mv=253 drive_l=-35 drive_r=-35
+PINNACLE POSE ms=7170 stage=13 x=6.111 y=7.172 h=70.31 lift=114.43 target=117.60 settled=1 mv=253 drive_l=-27 drive_r=-27
+PINNACLE POSE ms=7220 stage=13 x=5.618 y=7.014 h=70.48 lift=114.43 target=117.60 settled=1 mv=253 drive_l=-5 drive_r=-5
+PINNACLE POSE ms=7270 stage=13 x=4.982 y=6.807 h=70.58 lift=114.43 target=117.60 settled=1 mv=253 drive_l=5 drive_r=5
+PINNACLE FEEDBACK ms=7270 stage=13 p7_cdeg=48226 p5_cdeg=-15504 rpm6=-33.0 rpm4=-31.2 rpm3=-29.0 rpm2=-31.2
+PINNACLE POSE ms=7320 stage=13 x=4.785 y=6.746 h=70.51 lift=114.08 target=117.60 settled=1 mv=281 drive_l=16 drive_r=16
+PINNACLE POSE ms=7370 stage=13 x=4.740 y=6.749 h=70.48 lift=114.43 target=117.60 settled=1 mv=253 drive_l=16 drive_r=16
+PINNACLE POSE ms=7420 stage=13 x=4.740 y=6.748 h=70.46 lift=114.43 target=117.60 settled=1 mv=253 drive_l=17 drive_r=17
+PINNACLE POSE ms=7470 stage=13 x=4.834 y=6.779 h=70.38 lift=114.43 target=117.60 settled=1 mv=253 drive_l=16 drive_r=16
+PINNACLE FEEDBACK ms=7470 stage=13 p7_cdeg=47365 p5_cdeg=-15346 rpm6=23.2 rpm4=22.8 rpm3=25.4 rpm2=25.0
+PINNACLE POSE ms=7520 stage=13 x=4.914 y=6.804 h=70.22 lift=114.43 target=117.60 settled=1 mv=253 drive_l=15 drive_r=15
+PINNACLE POSE ms=7570 stage=13 x=4.962 y=6.817 h=70.06 lift=114.43 target=117.60 settled=1 mv=253 drive_l=13 drive_r=13
+PINNACLE POSE ms=7620 stage=13 x=5.005 y=6.831 h=70.00 lift=114.43 target=117.60 settled=1 mv=253 drive_l=12 drive_r=12
+PINNACLE POSE ms=7670 stage=13 x=5.010 y=6.833 h=69.99 lift=114.43 target=117.60 settled=1 mv=253 drive_l=12 drive_r=12
+PINNACLE FEEDBACK ms=7670 stage=13 p7_cdeg=48463 p5_cdeg=-15346 rpm6=12.4 rpm4=15.4 rpm3=20.0 rpm2=19.0
+PINNACLE DRIVE EXIT stage=13 elapsed_ms=1640 x=5.010 y=6.833 h=69.99
+PINNACLE STAGE 14 ms=7690
+RECORDED PRELOAD COMPLETE x=5.010 y=6.833 h=69.99 lift=114.43; physical scoring unverified
+STACK START: UNLOADED ONLY, odometry unchanged
+STACK CHECK preload retreat clearance xy=0.404 heading=4.51
+PINNACLE STAGE 20 ms=7690
+RECORDED LIFT TARGET 0.00
+PINNACLE LOWER to 0.00; open claw after settle
+PINNACLE POSE ms=7720 stage=20 x=5.010 y=6.835 h=69.99 lift=114.43 target=0.00 settled=0 mv=-6000 drive_l=0 drive_r=0
+PINNACLE POSE ms=7770 stage=20 x=5.010 y=6.835 h=70.00 lift=98.52 target=0.00 settled=0 mv=-6000 drive_l=0 drive_r=0
+PINNACLE POSE ms=7820 stage=20 x=5.010 y=6.835 h=70.00 lift=61.43 target=0.00 settled=0 mv=-1500 drive_l=0 drive_r=0
+PINNACLE POSE ms=7870 stage=20 x=5.010 y=6.835 h=70.02 lift=36.30 target=0.00 settled=0 mv=-1207 drive_l=0 drive_r=0
+PINNACLE POSE ms=7920 stage=20 x=5.010 y=6.834 h=69.98 lift=21.62 target=0.00 settled=0 mv=-840 drive_l=0 drive_r=0
+PINNACLE POSE ms=7970 stage=20 x=5.013 y=6.836 h=70.01 lift=16.61 target=0.00 settled=0 mv=-715 drive_l=0 drive_r=0
+PINNACLE POSE ms=8020 stage=20 x=5.013 y=6.836 h=70.00 lift=11.51 target=0.00 settled=0 mv=-600 drive_l=0 drive_r=0
+PINNACLE POSE ms=8070 stage=20 x=5.013 y=6.836 h=70.02 lift=8.52 target=0.00 settled=0 mv=-600 drive_l=0 drive_r=0
+PINNACLE POSE ms=8120 stage=20 x=5.013 y=6.836 h=70.00 lift=4.66 target=0.00 settled=0 mv=-395 drive_l=0 drive_r=0
+PINNACLE POSE ms=8170 stage=20 x=5.013 y=6.836 h=70.01 lift=2.64 target=0.00 settled=0 mv=-211 drive_l=0 drive_r=0
+PINNACLE POSE ms=8220 stage=20 x=5.013 y=6.836 h=70.00 lift=1.76 target=0.00 settled=0 mv=0 drive_l=0 drive_r=0
+PINNACLE POSE ms=8270 stage=20 x=5.012 y=6.838 h=70.02 lift=1.76 target=0.00 settled=0 mv=0 drive_l=0 drive_r=0
+PINNACLE POSE ms=8320 stage=20 x=5.012 y=6.837 h=70.00 lift=1.76 target=0.00 settled=0 mv=0 drive_l=0 drive_r=0
+PINNACLE STAGE 21 ms=8340
+PINNACLE FEEDBACK ms=8360 stage=21 p7_cdeg=48481 p5_cdeg=-15328 rpm6=9.4 rpm4=6.8 rpm3=-0.0 rpm2=9.4
+PINNACLE POSE ms=8370 stage=21 x=5.012 y=6.838 h=70.02 lift=1.76 target=0.00 settled=1 mv=0 drive_l=30 drive_r=30
+PINNACLE POSE ms=8420 stage=21 x=5.075 y=6.858 h=69.90 lift=1.76 target=0.00 settled=1 mv=0 drive_l=30 drive_r=30
+PINNACLE POSE ms=8470 stage=21 x=5.188 y=6.896 h=69.75 lift=1.76 target=0.00 settled=1 mv=0 drive_l=30 drive_r=30
+PINNACLE POSE ms=8520 stage=21 x=5.428 y=6.981 h=69.63 lift=1.67 target=0.00 settled=1 mv=0 drive_l=30 drive_r=30
+PINNACLE FEEDBACK ms=8560 stage=21 p7_cdeg=52374 p5_cdeg=-15328 rpm6=58.8 rpm4=55.2 rpm3=59.0 rpm2=59.8
+PINNACLE POSE ms=8570 stage=21 x=5.636 y=7.058 h=69.61 lift=1.67 target=0.00 settled=1 mv=0 drive_l=30 drive_r=30
+PINNACLE POSE ms=8620 stage=21 x=5.970 y=7.179 h=69.49 lift=1.67 target=0.00 settled=1 mv=0 drive_l=30 drive_r=30
+PINNACLE POSE ms=8670 stage=21 x=6.219 y=7.270 h=69.37 lift=1.67 target=0.00 settled=1 mv=0 drive_l=30 drive_r=30
+PINNACLE POSE ms=8720 stage=21 x=6.681 y=7.444 h=69.37 lift=1.67 target=0.00 settled=1 mv=0 drive_l=30 drive_r=30
+PINNACLE FEEDBACK ms=8760 stage=21 p7_cdeg=60917 p5_cdeg=-15328 rpm6=82.6 rpm4=83.4 rpm3=83.6 rpm2=88.0
+PINNACLE POSE ms=8770 stage=21 x=7.004 y=7.560 h=69.27 lift=1.67 target=0.00 settled=1 mv=0 drive_l=30 drive_r=30
+PINNACLE POSE ms=8820 stage=21 x=7.536 y=7.754 h=69.26 lift=1.67 target=0.00 settled=1 mv=0 drive_l=30 drive_r=30
+PINNACLE POSE ms=8870 stage=21 x=7.864 y=7.851 h=69.21 lift=1.67 target=0.00 settled=1 mv=0 drive_l=28 drive_r=28
+PINNACLE POSE ms=8920 stage=21 x=8.416 y=8.038 h=69.21 lift=1.67 target=0.00 settled=1 mv=0 drive_l=22 drive_r=22
+PINNACLE FEEDBACK ms=8960 stage=21 p7_cdeg=71552 p5_cdeg=-15768 rpm6=64.8 rpm4=70.8 rpm3=74.8 rpm2=75.0
+PINNACLE POSE ms=8970 stage=21 x=8.734 y=8.123 h=69.21 lift=1.67 target=0.00 settled=1 mv=0 drive_l=8 drive_r=8
+PINNACLE POSE ms=9020 stage=21 x=9.118 y=8.241 h=69.22 lift=1.67 target=0.00 settled=1 mv=0 drive_l=3 drive_r=3
+PINNACLE POSE ms=9070 stage=21 x=9.334 y=8.289 h=69.17 lift=1.67 target=0.00 settled=1 mv=0 drive_l=-8 drive_r=-8
+PINNACLE DRIVE EXIT stage=21 elapsed_ms=770 x=9.479 y=8.332 h=69.21
+PINNACLE STAGE 22 ms=9110
+PINNACLE POSE ms=9130 stage=22 x=9.500 y=8.340 h=69.23 lift=1.67 target=0.00 settled=1 mv=0 drive_l=40 drive_r=-40
+PINNACLE FEEDBACK ms=9160 stage=22 p7_cdeg=76210 p5_cdeg=-16242 rpm6=167.4 rpm4=156.2 rpm3=-29.6 rpm2=-34.0
+PINNACLE POSE ms=9180 stage=22 x=9.508 y=8.352 h=69.88 lift=1.49 target=0.00 settled=1 mv=0 drive_l=40 drive_r=-40
+PINNACLE POSE ms=9230 stage=22 x=9.523 y=8.349 h=71.70 lift=1.49 target=0.00 settled=1 mv=0 drive_l=40 drive_r=-40
+PINNACLE POSE ms=9280 stage=22 x=9.513 y=8.267 h=74.23 lift=1.49 target=0.00 settled=1 mv=0 drive_l=40 drive_r=-40
+PINNACLE POSE ms=9330 stage=22 x=9.503 y=8.220 h=77.35 lift=1.49 target=0.00 settled=1 mv=0 drive_l=40 drive_r=-40
+PINNACLE FEEDBACK ms=9360 stage=22 p7_cdeg=75208 p5_cdeg=-18879 rpm6=58.0 rpm4=58.8 rpm3=-77.6 rpm2=-75.6
+PINNACLE POSE ms=9380 stage=22 x=9.461 y=8.068 h=80.67 lift=1.49 target=0.00 settled=1 mv=0 drive_l=40 drive_r=-40
+PINNACLE POSE ms=9430 stage=22 x=9.425 y=8.056 h=84.12 lift=1.49 target=0.00 settled=1 mv=0 drive_l=40 drive_r=-40
+PINNACLE POSE ms=9480 stage=22 x=9.349 y=7.900 h=87.71 lift=1.49 target=0.00 settled=1 mv=0 drive_l=40 drive_r=-40
+PINNACLE POSE ms=9530 stage=22 x=9.303 y=7.844 h=91.34 lift=1.49 target=0.00 settled=1 mv=0 drive_l=40 drive_r=-40
+PINNACLE FEEDBACK ms=9560 stage=22 p7_cdeg=73037 p5_cdeg=-22878 rpm6=50.6 rpm4=48.6 rpm3=-77.6 rpm2=-78.0
+PINNACLE POSE ms=9580 stage=22 x=9.210 y=7.697 h=94.87 lift=1.49 target=0.00 settled=1 mv=0 drive_l=40 drive_r=-40
+PINNACLE POSE ms=9630 stage=22 x=9.144 y=7.641 h=98.35 lift=1.49 target=0.00 settled=1 mv=0 drive_l=40 drive_r=-40
+PINNACLE POSE ms=9680 stage=22 x=9.055 y=7.497 h=101.88 lift=1.49 target=0.00 settled=1 mv=0 drive_l=40 drive_r=-40
+PINNACLE POSE ms=9730 stage=22 x=8.990 y=7.434 h=105.49 lift=1.49 target=0.00 settled=1 mv=0 drive_l=40 drive_r=-40
+PINNACLE FEEDBACK ms=9760 stage=22 p7_cdeg=70787 p5_cdeg=-27448 rpm6=51.8 rpm4=56.0 rpm3=-85.2 rpm2=-83.4
+PINNACLE POSE ms=9780 stage=22 x=8.855 y=7.291 h=109.10 lift=1.49 target=0.00 settled=1 mv=0 drive_l=40 drive_r=-40
+PINNACLE POSE ms=9830 stage=22 x=8.804 y=7.264 h=112.71 lift=1.49 target=0.00 settled=1 mv=0 drive_l=31 drive_r=-31
+PINNACLE POSE ms=9880 stage=22 x=8.652 y=7.074 h=115.80 lift=1.49 target=0.00 settled=1 mv=0 drive_l=21 drive_r=-21
+PINNACLE POSE ms=9930 stage=22 x=8.574 y=6.999 h=117.73 lift=1.49 target=0.00 settled=1 mv=0 drive_l=16 drive_r=-16
+PINNACLE FEEDBACK ms=9960 stage=22 p7_cdeg=69056 p5_cdeg=-31931 rpm6=16.0 rpm4=17.6 rpm3=-30.0 rpm2=-30.6
+PINNACLE POSE ms=9980 stage=22 x=8.463 y=6.940 h=118.57 lift=1.49 target=0.00 settled=1 mv=0 drive_l=16 drive_r=-16
+PINNACLE POSE ms=10030 stage=22 x=8.423 y=6.949 h=119.01 lift=1.49 target=0.00 settled=1 mv=0 drive_l=13 drive_r=-13
+PINNACLE POSE ms=10080 stage=22 x=8.415 y=6.951 h=119.13 lift=1.49 target=0.00 settled=1 mv=0 drive_l=13 drive_r=-13
+PINNACLE POSE ms=10130 stage=22 x=8.415 y=6.951 h=119.13 lift=1.49 target=0.00 settled=1 mv=0 drive_l=13 drive_r=-13
+PINNACLE FEEDBACK ms=10160 stage=22 p7_cdeg=68590 p5_cdeg=-32247 rpm6=-0.0 rpm4=0.0 rpm3=-9.8 rpm2=-11.8
+PINNACLE POSE ms=10180 stage=22 x=8.416 y=6.952 h=119.14 lift=1.49 target=0.00 settled=1 mv=0 drive_l=13 drive_r=-13
+PINNACLE POSE ms=10230 stage=22 x=8.416 y=6.952 h=119.13 lift=1.49 target=0.00 settled=1 mv=0 drive_l=13 drive_r=-13
+PINNACLE POSE ms=10280 stage=22 x=8.416 y=6.952 h=119.14 lift=1.49 target=0.00 settled=1 mv=0 drive_l=13 drive_r=-13
+PINNACLE POSE ms=10330 stage=22 x=8.416 y=6.952 h=119.14 lift=1.49 target=0.00 settled=1 mv=0 drive_l=13 drive_r=-13
+PINNACLE FEEDBACK ms=10360 stage=22 p7_cdeg=68590 p5_cdeg=-32247 rpm6=-0.0 rpm4=0.0 rpm3=-0.0 rpm2=0.0
+PINNACLE POSE ms=10380 stage=22 x=8.416 y=6.952 h=119.13 lift=1.49 target=0.00 settled=1 mv=0 drive_l=13 drive_r=-13
+PINNACLE POSE ms=10430 stage=22 x=8.416 y=6.952 h=119.14 lift=1.49 target=0.00 settled=1 mv=0 drive_l=13 drive_r=-13
+PINNACLE POSE ms=10480 stage=22 x=8.416 y=6.952 h=119.14 lift=1.49 target=0.00 settled=1 mv=0 drive_l=13 drive_r=-13
+PINNACLE POSE ms=10530 stage=22 x=8.416 y=6.952 h=119.14 lift=1.49 target=0.00 settled=1 mv=0 drive_l=13 drive_r=-13
+PINNACLE FEEDBACK ms=10560 stage=22 p7_cdeg=68590 p5_cdeg=-32247 rpm6=-0.0 rpm4=0.0 rpm3=-0.0 rpm2=0.0
+PINNACLE POSE ms=10580 stage=22 x=8.416 y=6.952 h=119.14 lift=1.49 target=0.00 settled=1 mv=0 drive_l=13 drive_r=-13
+PINNACLE POSE ms=10630 stage=22 x=8.416 y=6.952 h=119.14 lift=1.49 target=0.00 settled=1 mv=0 drive_l=13 drive_r=-13
+PINNACLE POSE ms=10680 stage=22 x=8.416 y=6.952 h=119.14 lift=1.49 target=0.00 settled=1 mv=0 drive_l=13 drive_r=-13
+PINNACLE POSE ms=10730 stage=22 x=8.416 y=6.952 h=119.14 lift=1.49 target=0.00 settled=1 mv=0 drive_l=13 drive_r=-13
+PINNACLE FEEDBACK ms=10760 stage=22 p7_cdeg=68590 p5_cdeg=-32247 rpm6=-0.0 rpm4=0.0 rpm3=-0.0 rpm2=0.0
+PINNACLE POSE ms=10780 stage=22 x=8.416 y=6.952 h=119.14 lift=1.49 target=0.00 settled=1 mv=0 drive_l=13 drive_r=-13
+PINNACLE POSE ms=10830 stage=22 x=8.416 y=6.952 h=119.14 lift=1.49 target=0.00 settled=1 mv=0 drive_l=13 drive_r=-13
+PINNACLE POSE ms=10880 stage=22 x=8.416 y=6.952 h=119.14 lift=1.49 target=0.00 settled=1 mv=0 drive_l=13 drive_r=-13
+PINNACLE DRIVE EXIT stage=22 elapsed_ms=1810 x=8.416 y=6.952 h=119.14
+STACK CHECK stack open alignment xy=4.128 heading=3.91
+PINNACLE STOP DETAIL stage=22 route_reason=stack open alignment runtime_reason=pinnacle commands running elapsed_ms=10920
+PINNACLE TRACE STOPPED warnings=0 lift_available=1 reason=stack open alignment (not scoring qualification)
+CALIBRATION TIMED RUN FAILED: stack open alignment
+WARNING - pros.serial.terminal.terminal:reader - Connection to COM3 broken - pros-cli version:3.5.6
+WARNING - pros.serial.terminal.terminal:stop - Stopping terminal - pros-cli version:3.5.6

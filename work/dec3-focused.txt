@@ -1,0 +1,10 @@
+PASS Pinnacle offline checks=138 (synthetic fixtures, no physical qualification)
+pinnacle_offline PASSED
+PASS Pinnacle navigation checks=32 (scripted feedback only)
+pinnacle_navigation PASSED
+logger-1 PASSED
+logger-9 PASSED
+calibration-menu PASSED
+PASS: 65025 joystick pairs
+PASS: 65365 total assertions (includes 65,025 joystick cases)
+driver PASSED

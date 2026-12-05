@@ -1,0 +1,24 @@
+{
+  "backup_entries_verified": 1101,
+  "changed_production_files": [
+    "include/autons.hpp",
+    "src/autons.cpp",
+    "src/main.cpp",
+    "src/robot_runtime.cpp"
+  ],
+  "unchanged_protected_scope": "Every other backed-up src/include/firmware file",
+  "ez_reference_comparison_count": 423,
+  "ez_reference_differences_from_older_Dec4_snapshot": [
+    "src\\main.cpp",
+    "src\\pose_recorder.cpp",
+    "src\\subsystems.cpp",
+    "include\\lift_calibration.hpp",
+    "include\\pose_recorder.hpp",
+    "include\\subsystems.hpp"
+  ],
+  "compiled_source_hashes_verified": 643,
+  "compiled_binaries_verified": 3,
+  "slot": 3,
+  "program": "2474V",
+  "uploaded": false
+}

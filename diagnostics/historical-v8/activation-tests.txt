@@ -1,0 +1,2 @@
+PASS exact V8 runtime hash and archived autonomous selection/call chain
+PASS actual historical main/selector: initialize does not run route; genuine autonomous callback dispatches combined V8; driver/disabled veto; no callback fallback; original early-request loss reproduced

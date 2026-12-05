@@ -1,0 +1,1 @@
+PASS Pinnacle offline checks=144 (synthetic fixtures, no physical qualification)

@@ -1,0 +1,7 @@
+{
+  "controller.c": "https://raw.githubusercontent.com/purduesigbots/pros/4.2.1/src/devices/controller.c",
+  "system_daemon.c": "https://raw.githubusercontent.com/purduesigbots/pros/4.2.1/src/system/system_daemon.c",
+  "v5_wireless_port.py": "https://raw.githubusercontent.com/purduesigbots/pros-cli/3.5.6/pros/serial/ports/v5_wireless_port.py",
+  "terminal.py": "https://raw.githubusercontent.com/purduesigbots/pros-cli/3.5.6/pros/cli/terminal.py",
+  "v5_device.py": "https://raw.githubusercontent.com/purduesigbots/pros-cli/3.5.6/pros/serial/devices/vex/v5_device.py"
+}

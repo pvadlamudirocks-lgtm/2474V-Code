@@ -1,0 +1,42 @@
+diff --git a/work/pinnacle/baseline/src/autons.cpp b/src/autons.cpp
+index cb570ed..144917a 100644
+--- a/work/pinnacle/baseline/src/autons.cpp
++++ b/src/autons.cpp
+@@ -1,4 +1,5 @@
+-#include "autons.hpp"
++#include "autons.hpp"
++#include "pinnacle_offline.hpp"
+ #include "auton_commands.hpp"
+ #include "recorded_preload.hpp"
+ #include "chassis.hpp"
+@@ -17,7 +18,7 @@ namespace autons {
+ // SELECT A TEST HERE. Ordinary pros make; no commissioning build flags.
+ enum class Test { straight24, straight48, short_move, reverse24, turn90, turn_minus90,
+                   turn180, small_turn, wraparound, diagonal, boomerang, reverse_boomerang,
+-                  swing, chaining, return_to_origin, low_power_short, pinnacle, pinnacle_commands, lift_timing, powered_diagnostics, pinnacle_v3, pinnacle_calibration, pinnacle_optimized, pinnacle_skills, pinnacle_second_score, lift_drive_overlap };
++                  swing, chaining, return_to_origin, low_power_short, pinnacle, pinnacle_commands, lift_timing, powered_diagnostics, pinnacle_v3, pinnacle_calibration, pinnacle_optimized, pinnacle_skills, pinnacle_second_score, lift_drive_overlap, pinnacle_offline };
+ 
+ 
+ // Default stays on the physically tested rollback. A build flag selects the new
+@@ -49,8 +50,10 @@ constexpr Test selected = Test::pinnacle_optimized;
+ constexpr Test selected = Test::pinnacle_skills;
+ #elif VALKYRIE_AUTON_COMMAND_INTERFACE == 7
+ constexpr Test selected = Test::pinnacle_second_score;
++#elif VALKYRIE_AUTON_COMMAND_INTERFACE == 8
++constexpr Test selected = Test::pinnacle_offline; // default-denied until physical qualification
+ #else
+-#error VALKYRIE_AUTON_COMMAND_INTERFACE must be 0 through 7
++#error VALKYRIE_AUTON_COMMAND_INTERFACE must be 0 through 8
+ #endif
+ 
+ // NEW COMMAND INTERFACE. Keep Test::pinnacle selected until supervised testing.
+@@ -660,7 +663,8 @@ void start_passive_offset_recorder(){
+ bool scoring_calibration_mode() { return selected==Test::pinnacle_calibration || selected==Test::pinnacle_optimized || selected==Test::pinnacle_skills || selected==Test::pinnacle_second_score; }
+ bool pinnacle_optimization_mode() { return selected==Test::pinnacle_optimized || selected==Test::pinnacle_skills || selected==Test::pinnacle_second_score; }
+ 
+-void run_selected() {
++void run_selected() {
++    if(selected==Test::pinnacle_offline){robot::pinnacle::runConfigured();return;}
+     if(passive_offset_mode()){std::printf("PASSIVE ONLY: motion dispatch rejected\n");return;}
+     if(selected==Test::pinnacle_commands){pinnacle_commands();return;}
+     if(selected==Test::pinnacle_v3){pinnacle_v3();return;}

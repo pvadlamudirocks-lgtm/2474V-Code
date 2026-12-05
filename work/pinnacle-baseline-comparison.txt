@@ -1,0 +1,8 @@
+Assertion failed: o.velocity&&o.value==-180, file tests/lift_control_test.cpp, line 8
+Assertion failed: f.lift.value==-180&&f.tog==-127&&f.open, file tests/mechanisms_test.cpp, line 14
+Assertion failed: c.timeout==ts[i]&&c.stage_id==ids[i], file tests/auton_commands_test.cpp, line 75
+Assertion failed: actual.left==expected.left&&actual.right==expected.right&&actual.active==expected.active, file tests/drive_diagnostics_test.cpp, line 23
+lift BASELINE_EXIT=3
+mechanisms BASELINE_EXIT=3
+commands BASELINE_EXIT=3
+diagnostics BASELINE_EXIT=3

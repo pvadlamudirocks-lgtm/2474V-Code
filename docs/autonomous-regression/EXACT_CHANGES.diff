@@ -1,0 +1,95 @@
+diff --git a/work/autonomous-regression/baseline/src/main.cpp b/src/main.cpp
+index 0ca10b2..7526032 100644
+--- a/work/autonomous-regression/baseline/src/main.cpp
++++ b/src/main.cpp
+@@ -31,7 +31,7 @@ void competition_service(void*){
+         // Do not synthesize autonomous from a driver or disabled state.
+         const bool live_auton=pros::competition::is_autonomous();
+         const bool live_disabled=pros::competition::is_disabled();
+-        if(!live_auton)auton_serviced=false;
++        if(live_disabled||!live_auton)auton_serviced=false; // a disabled interval ends the enabled autonomous period
+         const unsigned pending=request.load();
+         if(live_auton&&!live_disabled&&!auton_serviced &&
+            (pending==seen||static_cast<Mode>(pending&3u)!=Mode::autonomous)){
+@@ -105,7 +105,7 @@ void competition_service(void*){
+ }
+ void initialize(){
+     robot::initialize_robot();
+-    telemetry::printf("MODE DISPATCH TRACE V1: status=%u; pending request retained until live mode matches\n",(unsigned)pros::competition::get_status());
++    telemetry::printf("AUTON EXEC V2: status=%u; live autonomous required; disabled ends period; school field/no-homing entry\n",(unsigned)pros::competition::get_status());
+     if(autons::passive_offset_mode()){
+         // No competition service, so neither driver nor auton acquires outputs.
+         if(std::strcmp(robot::stop_reason(),"ready")==0&&robot::sensors_healthy())autons::start_passive_offset_recorder();
+diff --git a/work/autonomous-regression/baseline/src/autons.cpp b/src/autons.cpp
+index 2b98434..f9be1d1 100644
+--- a/work/autonomous-regression/baseline/src/autons.cpp
++++ b/src/autons.cpp
+@@ -667,6 +667,8 @@ void start_passive_offset_recorder(){
+     static pros::Task task(passive_offset_recorder,nullptr,"passive offsets");(void)task;
+ }
+ 
++bool school_preload_mode() { return selected==Test::school_preload; }
++
+ bool scoring_calibration_mode() { return selected==Test::pinnacle_calibration || selected==Test::pinnacle_optimized || selected==Test::pinnacle_skills || selected==Test::pinnacle_second_score; }
+ bool pinnacle_optimization_mode() { return selected==Test::pinnacle_optimized || selected==Test::pinnacle_skills || selected==Test::pinnacle_second_score; }
+ 
+diff --git a/work/autonomous-regression/baseline/src/robot_runtime.cpp b/src/robot_runtime.cpp
+index ab6b450..6932553 100644
+--- a/work/autonomous-regression/baseline/src/robot_runtime.cpp
++++ b/src/robot_runtime.cpp
+@@ -27,7 +27,7 @@
+ #include <algorithm>
+ #include <cstring>
+ #include <unistd.h>
+-namespace autons { bool pinnacle_optimization_mode(); }
++namespace autons { bool pinnacle_optimization_mode(); bool school_preload_mode(); }
+ namespace {
+ enum class Owner{none,driver,autonomous,lift_test};
+ std::atomic<Owner> owner{Owner::none};
+@@ -799,7 +799,7 @@ bool prepare_new_autonomous_period(){
+     revoke("new autonomous transition",false);drain_native();
+     if(stop_pending||!auton_mode()||!emergency_clear())return false;
+     low_power=false;
+-    if(!sensors_healthy()||!native_health(true,false,false))return false;
++    if(!sensors_healthy()||!native_health(true,false,autons::school_preload_mode()))return false; // school adopts the existing P16 reference, not a near-zero home
+     {Lock mechanism(mechanism_mutex);if(!mechanism){lock_timeout("mechanism_mutex");return false;}
+         const bool l=mechanism_hw.write_lift({}),t=mechanism_hw.write_toggle(0);
+         if(!l||!t||!mechanism_hw.healthy()||!std::isfinite(mechanism_hw.lift_position()))return false;
+@@ -858,12 +858,13 @@ static void run_lift_timing_test_impl(const PinnacleRoute* selected_route, bool
+         return;
+     }
+     const double clearance=combined?route.lift_clearance_deg:stationary_preload?preload_clearance:287.84, score=school_preload?preload_score:combined?0.0:stationary_preload?preload_score:80.77;
+-    // Diagnostic only: actual autonomous mode, no field control, no standalone calibration.
+-    const auto test_mode_ok=[&](){return auton_mode()&&(!(stationary_preload||school_preload)||(!pros::competition::is_field_control()&&!standalone_calibration.load()));};
++    // The selected school preload supports real Timed Run and official field autonomous.
++    // The stationary diagnostic stays non-field; neither path may emulate autonomous from driver.
++    const auto test_mode_ok=[&](){return auton_mode()&&(!(stationary_preload||school_preload)||(!standalone_calibration.load()&&(school_preload||!pros::competition::is_field_control())));};
+     if(stationary_preload&&(!test_mode_ok()||combined||!std::isfinite(clearance)||!std::isfinite(score)||score<config::lower_stop_deg||clearance<=score||clearance>330.0)){
+         telemetry::printf("PRELOAD STATIONARY BLOCK: mode or targets; supervised non-field test only\n");return;
+     }
+-    if(school_preload&&(!test_mode_ok()||!combined||!std::isfinite(score)||score<config::lower_stop_deg||score>=clearance||clearance>330.0)){telemetry::printf("SCHOOL PRELOAD BLOCK: mode/targets; non-field test only\n");return;}
++    if(school_preload&&(!test_mode_ok()||!combined||!std::isfinite(score)||score<config::lower_stop_deg||score>=clearance||clearance>330.0)){telemetry::printf("SCHOOL PRELOAD BLOCK: real autonomous mode/targets required\n");return;}
+     const double upper_guard=school_preload?340.0:combined?400.0:340.0; // bounded test envelope, NOT a full travel limit
+     int cap_mv=6000; // reduced-voltage limit if P14 has the known baseline flag
+     constexpr double diagnostic_tolerance_deg=4.0;
+@@ -909,7 +910,7 @@ static void run_lift_timing_test_impl(const PinnacleRoute* selected_route, bool
+         }
+         return true;
+     };
+-    if(school_preload)telemetry::printf("SCHOOL PRELOAD V9: supervised empty-claw test, no homing, measured route\n");
++    if(school_preload)telemetry::printf("SCHOOL PRELOAD EXEC V2: normal autonomous, no homing, school route requires physical validation\n");
+     else if(combined)telemetry::printf("PINNACLE V8 READABLE ROUTE (UNCHANGED DEFAULTS): EMPTY OPEN FIELD ONLY, no goal or preload; final heading warning only; lower to 0.00 then open claw; position and lift checks; A/disable stops.\n");
+     else if(stationary_preload)telemetry::printf("PRELOAD STATIONARY V9: EMPTY LIFT FIRST; same physical startup zero; no homing; drive stays zero; close, raise, lower, open. A/disable stops. Not field-qualified.\n");
+     else telemetry::printf("LIFT TEST V9: AUTO START. OVERCURRENT FLAG LOGGED; SUPERVISED LOAD GUARDS RETAINED. No Y. Empty lift, home, clear 0..340 P16 deg. Disable or A to abort. No drive/claw.\n");
+diff --git a/work/autonomous-regression/baseline/include/autons.hpp b/include/autons.hpp
+index f122ecb..ab1dacb 100644
+--- a/work/autonomous-regression/baseline/include/autons.hpp
++++ b/include/autons.hpp
+@@ -1,6 +1,7 @@
+ #pragma once
+ namespace autons {
+ void run_selected();
++bool school_preload_mode();
+ bool passive_offset_mode();
+ void start_passive_offset_recorder();
+ }

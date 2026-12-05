@@ -1,0 +1,180 @@
+Established terminal connection
+
+
+
+         [1;33m_+=+_[0m
+     [1;33m .-`  .  `-. [0m         8888888b.  8888888b.   .d88888b.   .d8888b.
+  [1;33m _+`     "     `+_ [0m      888   Y88b 888   Y88b d88P" "Y88b d88P  Y88b
+  [1;33m\\\sssssssssssss///[0m      888    888 888    888 888     888 Y88b.
+     [1;33m.ss\  [37m*[33m  /ss.[0m         888   d88P 888   d88P 888     888  "Y888b.
+ [1;33m.+bm[0m  [1;33m.s[37m  *  [33ms.[0m  [1;33mmd+.[0m     8888888P"  8888888P"  888     888     "Y88b.
+[1;33m.hMMMMs[0m [1;33m.[37m  *  [33m.[0m [1;33msMMMMh.[0m    888        888 T88b   888     888       "888
+ [1;33m`\hMMMb[0m [1;33m\[37m | [33m/[0m [1;33mdMMMh:[0m      888        888  T88b  Y88b. .d88P Y88b  d88P
+   [1;33m-SNMNo[0m  [1;33m-[0m  [1;33moNMNs-[0m       888        888   T88b  "Y88888P"   "Y8888P"
+     [1;33m`+dMh\./dMd/[0m
+        [1;33m`:yNy:`[0m                      [1;33mPowered by PROS for VEX V5[0m
+           [1;33m"[0m                Copyright (c) Purdue University ACM SIGBots
+Version:[1m        4.2.1[0m     Platform:  [1mV1.1.5 (b18)[0m     Uptime:[1m    0.000 s[0m
+Compiled:   [1mNov 30 2026 21:55:42[0m     Directory:  [1m                      [0m
+
+
+2474V BOOT: keep stationary; lift physically at verified home
+READY 2474V: stock LemLib odometry; P16 homed once; driver unchanged; autonomous uses src/autons.cpp
+PASSIVE OFFSET MODE: NO DRIVER OR AUTON MOTION DISPATCH. STANDALONE OR DISABLED. R2 start/end.
+PASSIVE READY: R2 at rest to start/end; wheel-only, stationary, or manual chassis rotation
+PASSIVE START yaw=-0.0023 p7=0 p5=0
+PASSIVE SAMPLE angle_deg=0.001 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.00
+PASSIVE SAMPLE angle_deg=0.001 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.00
+PASSIVE SAMPLE angle_deg=0.001 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.00
+PASSIVE SAMPLE angle_deg=0.001 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.00
+PASSIVE SAMPLE angle_deg=0.002 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.00
+PASSIVE SAMPLE angle_deg=0.002 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.00
+PASSIVE SAMPLE angle_deg=0.000 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.00
+PASSIVE SAMPLE angle_deg=0.001 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.00
+PASSIVE SAMPLE angle_deg=-0.001 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.00
+PASSIVE SAMPLE angle_deg=0.002 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.00
+PASSIVE SAMPLE angle_deg=0.000 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.01
+PASSIVE SAMPLE angle_deg=0.001 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.00
+PASSIVE SAMPLE angle_deg=0.000 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.00
+PASSIVE SAMPLE angle_deg=-0.000 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.00
+PASSIVE SAMPLE angle_deg=0.001 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.00
+PASSIVE SAMPLE angle_deg=0.003 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.00
+PASSIVE SAMPLE angle_deg=0.003 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.00
+PASSIVE SAMPLE angle_deg=0.001 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.00
+PASSIVE SAMPLE angle_deg=0.001 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.00
+PASSIVE SAMPLE angle_deg=0.001 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.00
+PASSIVE SAMPLE angle_deg=0.001 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.00
+PASSIVE SAMPLE angle_deg=0.001 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.00
+PASSIVE SAMPLE angle_deg=0.002 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.00
+PASSIVE SAMPLE angle_deg=-0.001 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.00
+PASSIVE SAMPLE angle_deg=-0.002 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.00
+PASSIVE SAMPLE angle_deg=0.011 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.01
+PASSIVE SAMPLE angle_deg=0.015 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.01
+PASSIVE SAMPLE angle_deg=0.013 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.01
+PASSIVE SAMPLE angle_deg=0.017 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.000 y=0.000 h=0.02
+PASSIVE SAMPLE angle_deg=0.080 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.002 y=0.001 h=0.07
+PASSIVE SAMPLE angle_deg=0.118 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.003 y=0.001 h=0.12
+PASSIVE SAMPLE angle_deg=0.177 p7_delta_cdeg=0 p5_delta_cdeg=0 x=-0.004 y=0.002 h=0.17
+PASSIVE SAMPLE angle_deg=0.240 p7_delta_cdeg=-8 p5_delta_cdeg=0 x=-0.006 y=0.001 h=0.24
+PASSIVE SAMPLE angle_deg=0.277 p7_delta_cdeg=-8 p5_delta_cdeg=0 x=-0.006 y=0.001 h=0.27
+PASSIVE SAMPLE angle_deg=0.338 p7_delta_cdeg=-8 p5_delta_cdeg=0 x=-0.008 y=0.002 h=0.33
+PASSIVE SAMPLE angle_deg=0.407 p7_delta_cdeg=-8 p5_delta_cdeg=0 x=-0.009 y=0.002 h=0.40
+PASSIVE SAMPLE angle_deg=0.520 p7_delta_cdeg=-8 p5_delta_cdeg=0 x=-0.012 y=0.003 h=0.51
+PASSIVE SAMPLE angle_deg=0.626 p7_delta_cdeg=-8 p5_delta_cdeg=0 x=-0.015 y=0.004 h=0.62
+PASSIVE SAMPLE angle_deg=0.705 p7_delta_cdeg=-8 p5_delta_cdeg=0 x=-0.017 y=0.005 h=0.69
+PASSIVE SAMPLE angle_deg=0.801 p7_delta_cdeg=-8 p5_delta_cdeg=0 x=-0.019 y=0.006 h=0.80
+PASSIVE SAMPLE angle_deg=0.806 p7_delta_cdeg=-8 p5_delta_cdeg=0 x=-0.019 y=0.006 h=0.81
+PASSIVE SAMPLE angle_deg=0.823 p7_delta_cdeg=-8 p5_delta_cdeg=0 x=-0.020 y=0.006 h=0.83
+PASSIVE SAMPLE angle_deg=0.883 p7_delta_cdeg=-8 p5_delta_cdeg=0 x=-0.021 y=0.006 h=0.87
+PASSIVE SAMPLE angle_deg=1.056 p7_delta_cdeg=-8 p5_delta_cdeg=-26 x=-0.020 y=0.008 h=1.03
+PASSIVE SAMPLE angle_deg=1.220 p7_delta_cdeg=-8 p5_delta_cdeg=-167 x=0.000 y=0.009 h=1.21
+PASSIVE SAMPLE angle_deg=1.264 p7_delta_cdeg=-8 p5_delta_cdeg=-202 x=0.005 y=0.009 h=1.26
+PASSIVE SAMPLE angle_deg=1.369 p7_delta_cdeg=-8 p5_delta_cdeg=-281 x=0.014 y=0.010 h=1.36
+PASSIVE SAMPLE angle_deg=1.474 p7_delta_cdeg=-8 p5_delta_cdeg=-387 x=0.029 y=0.011 h=1.47
+PASSIVE SAMPLE angle_deg=1.489 p7_delta_cdeg=-8 p5_delta_cdeg=-387 x=0.032 y=0.011 h=1.49
+PASSIVE SAMPLE angle_deg=1.531 p7_delta_cdeg=-8 p5_delta_cdeg=-404 x=0.034 y=0.011 h=1.53
+PASSIVE SAMPLE angle_deg=1.612 p7_delta_cdeg=-8 p5_delta_cdeg=-448 x=0.037 y=0.011 h=1.60
+PASSIVE SAMPLE angle_deg=1.862 p7_delta_cdeg=-8 p5_delta_cdeg=-624 x=0.059 y=0.013 h=1.84
+PASSIVE SAMPLE angle_deg=2.263 p7_delta_cdeg=-8 p5_delta_cdeg=-870 x=0.095 y=0.015 h=2.24
+PASSIVE SAMPLE angle_deg=2.294 p7_delta_cdeg=0 p5_delta_cdeg=-888 x=0.100 y=0.017 h=2.29
+PASSIVE SAMPLE angle_deg=2.276 p7_delta_cdeg=0 p5_delta_cdeg=-888 x=0.101 y=0.017 h=2.28
+PASSIVE SAMPLE angle_deg=2.272 p7_delta_cdeg=0 p5_delta_cdeg=-888 x=0.101 y=0.017 h=2.27
+PASSIVE SAMPLE angle_deg=2.203 p7_delta_cdeg=0 p5_delta_cdeg=-888 x=0.102 y=0.016 h=2.22
+PASSIVE SAMPLE angle_deg=2.076 p7_delta_cdeg=0 p5_delta_cdeg=-888 x=0.105 y=0.015 h=2.09
+PASSIVE SAMPLE angle_deg=1.988 p7_delta_cdeg=0 p5_delta_cdeg=-888 x=0.108 y=0.014 h=1.99
+PASSIVE SAMPLE angle_deg=1.982 p7_delta_cdeg=0 p5_delta_cdeg=-888 x=0.108 y=0.014 h=1.98
+PASSIVE SAMPLE angle_deg=1.991 p7_delta_cdeg=0 p5_delta_cdeg=-888 x=0.107 y=0.014 h=1.99
+PASSIVE SAMPLE angle_deg=2.030 p7_delta_cdeg=-8 p5_delta_cdeg=-888 x=0.107 y=0.013 h=2.02
+PASSIVE SAMPLE angle_deg=2.097 p7_delta_cdeg=-167 p5_delta_cdeg=-888 x=0.104 y=-0.014 h=2.09
+PASSIVE SAMPLE angle_deg=2.142 p7_delta_cdeg=-325 p5_delta_cdeg=-888 x=0.102 y=-0.040 h=2.14
+PASSIVE SAMPLE angle_deg=2.178 p7_delta_cdeg=-518 p5_delta_cdeg=-888 x=0.100 y=-0.073 h=2.18
+PASSIVE SAMPLE angle_deg=2.178 p7_delta_cdeg=-606 p5_delta_cdeg=-888 x=0.099 y=-0.088 h=2.18
+PASSIVE SAMPLE angle_deg=2.285 p7_delta_cdeg=-711 p5_delta_cdeg=-888 x=0.097 y=-0.105 h=2.26
+PASSIVE SAMPLE angle_deg=2.468 p7_delta_cdeg=-993 p5_delta_cdeg=-888 x=0.090 y=-0.151 h=2.45
+PASSIVE SAMPLE angle_deg=2.539 p7_delta_cdeg=-1256 p5_delta_cdeg=-888 x=0.086 y=-0.195 h=2.53
+PASSIVE SAMPLE angle_deg=2.575 p7_delta_cdeg=-1450 p5_delta_cdeg=-888 x=0.084 y=-0.222 h=2.57
+PASSIVE SAMPLE angle_deg=2.700 p7_delta_cdeg=-1678 p5_delta_cdeg=-888 x=0.079 y=-0.260 h=2.69
+PASSIVE SAMPLE angle_deg=2.881 p7_delta_cdeg=-1907 p5_delta_cdeg=-888 x=0.073 y=-0.297 h=2.87
+PASSIVE SAMPLE angle_deg=2.940 p7_delta_cdeg=-2179 p5_delta_cdeg=-888 x=0.069 y=-0.340 h=2.95
+PASSIVE SAMPLE angle_deg=2.885 p7_delta_cdeg=-2496 p5_delta_cdeg=-888 x=0.068 y=-0.391 h=2.90
+PASSIVE SAMPLE angle_deg=2.826 p7_delta_cdeg=-2918 p5_delta_cdeg=-896 x=0.066 y=-0.464 h=2.84
+PASSIVE SAMPLE angle_deg=2.833 p7_delta_cdeg=-3471 p5_delta_cdeg=-896 x=0.063 y=-0.545 h=2.83
+PASSIVE SAMPLE angle_deg=2.917 p7_delta_cdeg=-4130 p5_delta_cdeg=-896 x=0.056 y=-0.657 h=2.92
+PASSIVE SAMPLE angle_deg=2.946 p7_delta_cdeg=-4904 p5_delta_cdeg=-896 x=0.048 y=-0.787 h=2.96
+PASSIVE SAMPLE angle_deg=2.887 p7_delta_cdeg=-5792 p5_delta_cdeg=-896 x=0.042 y=-0.935 h=2.89
+PASSIVE SAMPLE angle_deg=2.812 p7_delta_cdeg=-6837 p5_delta_cdeg=-896 x=0.035 y=-1.108 h=2.82
+PASSIVE SAMPLE angle_deg=2.823 p7_delta_cdeg=-8244 p5_delta_cdeg=-896 x=0.024 y=-1.334 h=2.82
+PASSIVE SAMPLE angle_deg=2.864 p7_delta_cdeg=-10010 p5_delta_cdeg=-896 x=0.008 y=-1.621 h=2.87
+PASSIVE SAMPLE angle_deg=2.779 p7_delta_cdeg=-12269 p5_delta_cdeg=-896 x=-0.008 y=-1.992 h=2.80
+PASSIVE SAMPLE angle_deg=2.629 p7_delta_cdeg=-14897 p5_delta_cdeg=-896 x=-0.026 y=-2.430 h=2.65
+PASSIVE SAMPLE angle_deg=2.549 p7_delta_cdeg=-17745 p5_delta_cdeg=-861 x=-0.051 y=-2.912 h=2.54
+PASSIVE SAMPLE angle_deg=2.706 p7_delta_cdeg=-20601 p5_delta_cdeg=-861 x=-0.076 y=-3.397 h=2.67
+PASSIVE SAMPLE angle_deg=2.695 p7_delta_cdeg=-23396 p5_delta_cdeg=-817 x=-0.103 y=-3.899 h=2.78
+PASSIVE SAMPLE angle_deg=2.130 p7_delta_cdeg=-25259 p5_delta_cdeg=-431 x=-0.167 y=-4.252 h=2.18
+PASSIVE SAMPLE angle_deg=1.957 p7_delta_cdeg=-25760 p5_delta_cdeg=-325 x=-0.197 y=-4.377 h=1.95
+PASSIVE SAMPLE angle_deg=2.173 p7_delta_cdeg=-25971 p5_delta_cdeg=-325 x=-0.203 y=-4.411 h=2.17
+PASSIVE SAMPLE angle_deg=2.328 p7_delta_cdeg=-26033 p5_delta_cdeg=-325 x=-0.206 y=-4.415 h=2.29
+PASSIVE SAMPLE angle_deg=3.075 p7_delta_cdeg=-26991 p5_delta_cdeg=-325 x=-0.228 y=-4.523 h=2.97
+PASSIVE SAMPLE angle_deg=3.528 p7_delta_cdeg=-29170 p5_delta_cdeg=-325 x=-0.263 y=-4.888 h=3.56
+PASSIVE SAMPLE angle_deg=3.063 p7_delta_cdeg=-31341 p5_delta_cdeg=-325 x=-0.273 y=-5.243 h=3.10
+PASSIVE SAMPLE angle_deg=2.909 p7_delta_cdeg=-33583 p5_delta_cdeg=-325 x=-0.289 y=-5.626 h=2.92
+PASSIVE SAMPLE angle_deg=2.925 p7_delta_cdeg=-35428 p5_delta_cdeg=-325 x=-0.305 y=-5.959 h=2.92
+PASSIVE SAMPLE angle_deg=3.194 p7_delta_cdeg=-37212 p5_delta_cdeg=-325 x=-0.327 y=-6.258 h=3.17
+PASSIVE SAMPLE angle_deg=3.280 p7_delta_cdeg=-39383 p5_delta_cdeg=-325 x=-0.350 y=-6.604 h=3.29
+PASSIVE SAMPLE angle_deg=3.203 p7_delta_cdeg=-42767 p5_delta_cdeg=-325 x=-0.378 y=-7.135 h=3.20
+PASSIVE SAMPLE angle_deg=3.098 p7_delta_cdeg=-47100 p5_delta_cdeg=-325 x=-0.416 y=-7.859 h=3.11
+PASSIVE SAMPLE angle_deg=2.850 p7_delta_cdeg=-51996 p5_delta_cdeg=-325 x=-0.453 y=-8.665 h=2.90
+PASSIVE SAMPLE angle_deg=2.493 p7_delta_cdeg=-57067 p5_delta_cdeg=-325 x=-0.486 y=-9.548 h=2.52
+PASSIVE SAMPLE angle_deg=2.389 p7_delta_cdeg=-61883 p5_delta_cdeg=-325 x=-0.518 y=-10.369 h=2.39
+PASSIVE SAMPLE angle_deg=2.221 p7_delta_cdeg=-66436 p5_delta_cdeg=-325 x=-0.547 y=-11.181 h=2.22
+PASSIVE SAMPLE angle_deg=2.164 p7_delta_cdeg=-70998 p5_delta_cdeg=-325 x=-0.576 y=-11.949 h=2.18
+PASSIVE SAMPLE angle_deg=1.973 p7_delta_cdeg=-75172 p5_delta_cdeg=-325 x=-0.598 y=-12.669 h=1.99
+PASSIVE SAMPLE angle_deg=1.740 p7_delta_cdeg=-79198 p5_delta_cdeg=-325 x=-0.615 y=-13.355 h=1.77
+PASSIVE SAMPLE angle_deg=1.550 p7_delta_cdeg=-83434 p5_delta_cdeg=-325 x=-0.631 y=-14.082 h=1.56
+PASSIVE SAMPLE angle_deg=1.381 p7_delta_cdeg=-87750 p5_delta_cdeg=-325 x=-0.646 y=-14.807 h=1.41
+PASSIVE SAMPLE angle_deg=1.241 p7_delta_cdeg=-92381 p5_delta_cdeg=-325 x=-0.661 y=-15.605 h=1.25
+PASSIVE SAMPLE angle_deg=1.311 p7_delta_cdeg=-96653 p5_delta_cdeg=-325 x=-0.679 y=-16.350 h=1.31
+PASSIVE SAMPLE angle_deg=1.356 p7_delta_cdeg=-100907 p5_delta_cdeg=-325 x=-0.696 y=-17.075 h=1.34
+PASSIVE SAMPLE angle_deg=1.415 p7_delta_cdeg=-104879 p5_delta_cdeg=-325 x=-0.714 y=-17.751 h=1.41
+PASSIVE SAMPLE angle_deg=1.365 p7_delta_cdeg=-109010 p5_delta_cdeg=-325 x=-0.731 y=-18.464 h=1.37
+PASSIVE SAMPLE angle_deg=1.468 p7_delta_cdeg=-112798 p5_delta_cdeg=-325 x=-0.749 y=-19.124 h=1.46
+PASSIVE SAMPLE angle_deg=1.498 p7_delta_cdeg=-116657 p5_delta_cdeg=-325 x=-0.767 y=-19.783 h=1.49
+PASSIVE SAMPLE angle_deg=1.486 p7_delta_cdeg=-120260 p5_delta_cdeg=-325 x=-0.784 y=-20.408 h=1.50
+PASSIVE SAMPLE angle_deg=1.416 p7_delta_cdeg=-123767 p5_delta_cdeg=-325 x=-0.797 y=-21.003 h=1.41
+PASSIVE SAMPLE angle_deg=1.372 p7_delta_cdeg=-126448 p5_delta_cdeg=-325 x=-0.810 y=-21.582 h=1.38
+PASSIVE SAMPLE angle_deg=1.331 p7_delta_cdeg=-129375 p5_delta_cdeg=-325 x=-0.821 y=-22.082 h=1.34
+PASSIVE SAMPLE angle_deg=1.302 p7_delta_cdeg=-131853 p5_delta_cdeg=-325 x=-0.830 y=-22.506 h=1.30
+PASSIVE SAMPLE angle_deg=1.357 p7_delta_cdeg=-134094 p5_delta_cdeg=-325 x=-0.840 y=-22.888 h=1.35
+PASSIVE SAMPLE angle_deg=1.402 p7_delta_cdeg=-135764 p5_delta_cdeg=-325 x=-0.848 y=-23.173 h=1.40
+PASSIVE SAMPLE angle_deg=1.478 p7_delta_cdeg=-137188 p5_delta_cdeg=-325 x=-0.855 y=-23.416 h=1.47
+PASSIVE SAMPLE angle_deg=1.592 p7_delta_cdeg=-138462 p5_delta_cdeg=-325 x=-0.864 y=-23.632 h=1.59
+PASSIVE SAMPLE angle_deg=1.620 p7_delta_cdeg=-139658 p5_delta_cdeg=-325 x=-0.871 y=-23.836 h=1.63
+PASSIVE SAMPLE angle_deg=1.556 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.870 y=-23.876 h=1.57
+PASSIVE SAMPLE angle_deg=1.379 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.866 y=-23.877 h=1.40
+PASSIVE SAMPLE angle_deg=1.372 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.866 y=-23.878 h=1.38
+PASSIVE SAMPLE angle_deg=1.381 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.866 y=-23.878 h=1.38
+PASSIVE SAMPLE angle_deg=1.370 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.866 y=-23.878 h=1.37
+PASSIVE SAMPLE angle_deg=1.352 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.865 y=-23.878 h=1.36
+PASSIVE SAMPLE angle_deg=1.319 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.864 y=-23.878 h=1.33
+PASSIVE SAMPLE angle_deg=1.285 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.864 y=-23.878 h=1.29
+PASSIVE SAMPLE angle_deg=1.263 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.863 y=-23.879 h=1.27
+PASSIVE SAMPLE angle_deg=1.273 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.863 y=-23.879 h=1.28
+PASSIVE SAMPLE angle_deg=1.268 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.863 y=-23.879 h=1.27
+PASSIVE SAMPLE angle_deg=1.271 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.863 y=-23.879 h=1.27
+PASSIVE SAMPLE angle_deg=1.298 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.864 y=-23.878 h=1.30
+PASSIVE SAMPLE angle_deg=1.304 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.864 y=-23.878 h=1.31
+PASSIVE SAMPLE angle_deg=1.312 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.864 y=-23.878 h=1.31
+PASSIVE SAMPLE angle_deg=1.314 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.864 y=-23.878 h=1.31
+PASSIVE SAMPLE angle_deg=1.313 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.864 y=-23.878 h=1.31
+PASSIVE SAMPLE angle_deg=1.317 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.864 y=-23.878 h=1.32
+PASSIVE SAMPLE angle_deg=1.317 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.864 y=-23.878 h=1.32
+PASSIVE SAMPLE angle_deg=1.317 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.864 y=-23.878 h=1.32
+PASSIVE SAMPLE angle_deg=1.317 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.864 y=-23.878 h=1.32
+PASSIVE SAMPLE angle_deg=1.314 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.864 y=-23.878 h=1.31
+PASSIVE SAMPLE angle_deg=1.309 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.864 y=-23.878 h=1.31
+PASSIVE SAMPLE angle_deg=1.311 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.864 y=-23.878 h=1.31
+PASSIVE SAMPLE angle_deg=1.326 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.864 y=-23.878 h=1.33
+PASSIVE SAMPLE angle_deg=1.336 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.865 y=-23.878 h=1.34
+PASSIVE SAMPLE angle_deg=1.336 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.865 y=-23.878 h=1.34
+PASSIVE SAMPLE angle_deg=1.333 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.865 y=-23.878 h=1.34
+PASSIVE SAMPLE angle_deg=1.332 p7_delta_cdeg=-139886 p5_delta_cdeg=-325 x=-0.865 y=-23.878 h=1.34

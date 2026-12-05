@@ -1,0 +1,5 @@
+PASS automatic Toggle classification, manual priority, rearm, faults, deadlines and autonomous veto for Red/Blue
+PASS automatic Toggle classification, manual priority, rearm, faults, deadlines and autonomous veto for Red/Blue
+PASS automatic Toggle classification, manual priority, rearm, faults, deadlines and autonomous veto for Red/Blue
+PASS exclusive driver auto/manual priority and unchanged 395ms autonomous Toggle without Optical dependency
+PASS Optical API spacing, P18 raw non-actuating diagnostics, absence continuity and zero autonomous sensor calls

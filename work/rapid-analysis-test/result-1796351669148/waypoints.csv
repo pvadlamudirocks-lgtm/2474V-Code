@@ -1,0 +1,5 @@
+source,source_log_sha256,name,ms,x,y,h,lift,claw_command,stationary,accepted,undone,raw_valid,usable,reason,p5_cdeg,p7_cdeg,p16_cdeg,imu_deg,rpm6,rpm4,rpm3,rpm2,raw_errors,rpm_errors
+"1:1:1","36bbd4ddb630fdaa1893183c613aae93f88953466c635bc548963fbf81399c2d","goal_base","100","0","0","359","42","0","true","true","false","true","true","accepted","0","0","4200","0","0","0","0","0","0/0/0/0","0/0/0/0"
+"1:1:2","36bbd4ddb630fdaa1893183c613aae93f88953466c635bc548963fbf81399c2d","preload_score_pose","200","0","-3","1","42","0","true","true","true","true","false","accepted","0","0","4200","0","0","0","0","0","0/0/0/0","0/0/0/0"
+"1:1:3","36bbd4ddb630fdaa1893183c613aae93f88953466c635bc548963fbf81399c2d","safe_lower","300","0","0","0","42","0","true","true","false","false","false","accepted","0","0","4200","0","0","0","0","0","0/1/0/0","0/0/0/0"
+"1:1:4","36bbd4ddb630fdaa1893183c613aae93f88953466c635bc548963fbf81399c2d","safe_turn","400","0","0","0","42","0","true","true","false","false","false","accepted","","","","","","","","","",""

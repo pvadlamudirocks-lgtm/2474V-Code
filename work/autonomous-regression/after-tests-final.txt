@@ -1,0 +1,3 @@
+PASS actual main dispatch: Timed Run/switch/field, disabled, driver veto, live signal fallback, duplicate/stale callbacks, retained AUTON disable, entry rejection, callback and driver transition
+PASS actual autonomous entry/mode predicate: official field and Timed Run, no driver/disabled override, school nonzero P16 reference, zero/sensor/emergency guards and no homing adoption
+AUTON_TEST_EXIT=0

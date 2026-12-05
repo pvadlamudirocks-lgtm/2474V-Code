@@ -1,0 +1,97 @@
+Established terminal connection
+
+
+
+         [1;33m_+=+_[0m
+     [1;33m .-`  .  `-. [0m         8888888b.  8888888b.   .d88888b.   .d8888b.
+  [1;33m _+`     "     `+_ [0m      888   Y88b 888   Y88b d88P" "Y88b d88P  Y88b
+  [1;33m\\\sssssssssssss///[0m      888    888 888    888 888     888 Y88b.
+     [1;33m.ss\  [37m*[33m  /ss.[0m         888   d88P 888   d88P 888     888  "Y888b.
+ [1;33m.+bm[0m  [1;33m.s[37m  *  [33ms.[0m  [1;33mmd+.[0m     8888888P"  8888888P"  888     888     "Y88b.
+[1;33m.hMMMMs[0m [1;33m.[37m  *  [33m.[0m [1;33msMMMMh.[0m    888        888 T88b   888     888       "888
+ [1;33m`\hMMMb[0m [1;33m\[37m | [33m/[0m [1;33mdMMMh:[0m      888        888  T88b  Y88b. .d88P Y88b  d88P
+   [1;33m-SNMNo[0m  [1;33m-[0m  [1;33moNMNs-[0m       888        888   T88b  "Y88888P"   "Y8888P"
+     [1;33m`+dMh\./dMd/[0m
+        [1;33m`:yNy:`[0m                      [1;33mPowered by PROS for VEX V5[0m
+           [1;33m"[0m                Copyright (c) Purdue University ACM SIGBots
+Version:[1m        4.2.1[0m     Platform:  [1mV1.1.5 (b18)[0m     Uptime:[1m    0.000 s[0m
+Compiled:   [1mDec  1 2026 01:53:14[0m     Directory:  [1m                      [0m
+
+
+2474V BOOT: keep stationary; lift physically at verified home
+READY 2474V: drive=1 odom=1 mechanisms=1; autonomous uses src/autons.cpp
+QUALIFICATION FORWARD24 EMPTY FIELD; lift home; A/disable stops; one test per run
+DRIVE NATIVE CURRENT port=6 limit_ma=2500 draw_ma=0
+DRIVE NATIVE CURRENT port=4 limit_ma=2500 draw_ma=0
+MOTOR WARNING port=3 faults=2
+DRIVE NATIVE CURRENT port=3 limit_ma=2500 draw_ma=0
+MOTOR WARNING port=2 faults=2
+DRIVE NATIVE CURRENT port=2 limit_ma=2500 draw_ma=0
+QUAL TARGET x=0.000 y=24.000 h=0.00 timeout=4000 max=50 kind=1
+QUAL FORWARD24 START ms=0 x=0.000 y=0.000 h=0.00 imu_raw=0.001 imu_delta=0.000 p7_cdeg=0 p5_cdeg=0 cmdL=0 cmdR=0 valid=1
+QUAL MOTOR FORWARD24 ms=0 port=6 rpm=0.0 mv=6 ma=0 rev=2.9533 faults=0 valid=1
+QUAL MOTOR FORWARD24 ms=0 port=4 rpm=0.0 mv=0 ma=0 rev=-2.9533 faults=0 valid=1
+QUAL MOTOR FORWARD24 ms=0 port=3 rpm=0.0 mv=0 ma=0 rev=0.0000 faults=2 valid=1
+QUAL MOTOR FORWARD24 ms=0 port=2 rpm=0.0 mv=6 ma=0 rev=0.0000 faults=2 valid=1
+QUAL FORWARD24 SAMPLE ms=250 x=0.005 y=0.530 h=-0.16 imu_raw=-0.161 imu_delta=-0.162 p7_cdeg=3120 p5_cdeg=0 cmdL=50 cmdR=48 valid=1
+QUAL MOTOR FORWARD24 ms=250 port=6 rpm=-99.2 mv=-4503 ma=1127 rev=2.7867 faults=0 valid=1
+QUAL MOTOR FORWARD24 ms=250 port=4 rpm=97.0 mv=4484 ma=1193 rev=-2.7900 faults=0 valid=1
+QUAL MOTOR FORWARD24 ms=250 port=3 rpm=-95.8 mv=-4300 ma=1196 rev=-0.1633 faults=2 valid=1
+QUAL MOTOR FORWARD24 ms=250 port=2 rpm=97.2 mv=4281 ma=996 rev=0.1667 faults=2 valid=1
+QUAL FORWARD24 SAMPLE ms=500 x=0.003 y=4.340 h=-0.12 imu_raw=-0.119 imu_delta=-0.121 p7_cdeg=25409 p5_cdeg=-52 cmdL=50 cmdR=49 valid=1
+QUAL MOTOR FORWARD24 ms=500 port=6 rpm=-177.8 mv=-4540 ma=639 rev=2.1900 faults=0 valid=1
+QUAL MOTOR FORWARD24 ms=500 port=4 rpm=175.4 mv=4528 ma=658 rev=-2.1767 faults=0 valid=1
+QUAL MOTOR FORWARD24 ms=500 port=3 rpm=-171.4 mv=-4472 ma=621 rev=-0.7733 faults=2 valid=1
+QUAL MOTOR FORWARD24 ms=500 port=2 rpm=169.8 mv=4435 ma=455 rev=0.7733 faults=2 valid=1
+QUAL FORWARD24 SAMPLE ms=750 x=0.021 y=8.992 h=-0.28 imu_raw=-0.275 imu_delta=-0.276 p7_cdeg=52647 p5_cdeg=-184 cmdL=49 cmdR=48 valid=1
+QUAL MOTOR FORWARD24 ms=750 port=6 rpm=-185.4 mv=-4540 ma=509 rev=1.4233 faults=0 valid=1
+QUAL MOTOR FORWARD24 ms=750 port=4 rpm=193.6 mv=4534 ma=549 rev=-1.4167 faults=0 valid=1
+QUAL MOTOR FORWARD24 ms=750 port=3 rpm=-189.4 mv=-4361 ma=489 rev=-1.5567 faults=2 valid=1
+QUAL MOTOR FORWARD24 ms=750 port=2 rpm=191.4 mv=4386 ma=339 rev=1.5500 faults=2 valid=1
+QUAL FORWARD24 SAMPLE ms=1000 x=0.036 y=14.326 h=-0.23 imu_raw=-0.232 imu_delta=-0.233 p7_cdeg=83848 p5_cdeg=-413 cmdL=50 cmdR=49 valid=1
+QUAL MOTOR FORWARD24 ms=1000 port=6 rpm=-194.6 mv=-4503 ma=463 rev=0.6133 faults=0 valid=1
+QUAL MOTOR FORWARD24 ms=1000 port=4 rpm=199.8 mv=4528 ma=508 rev=-0.6033 faults=0 valid=1
+QUAL MOTOR FORWARD24 ms=1000 port=3 rpm=-194.8 mv=-4558 ma=560 rev=-2.3500 faults=2 valid=1
+QUAL MOTOR FORWARD24 ms=1000 port=2 rpm=206.2 mv=4534 ma=387 rev=2.3600 faults=2 valid=1
+QUAL FORWARD24 SAMPLE ms=1250 x=0.011 y=19.269 h=-0.53 imu_raw=-0.532 imu_delta=-0.533 p7_cdeg=112808 p5_cdeg=-465 cmdL=50 cmdR=50 valid=1
+QUAL MOTOR FORWARD24 ms=1250 port=6 rpm=-195.4 mv=-4540 ma=477 rev=-0.2000 faults=0 valid=1
+QUAL MOTOR FORWARD24 ms=1250 port=4 rpm=188.6 mv=4528 ma=529 rev=0.1900 faults=0 valid=1
+QUAL MOTOR FORWARD24 ms=1250 port=3 rpm=-194.0 mv=-4614 ma=528 rev=-3.1800 faults=2 valid=1
+QUAL MOTOR FORWARD24 ms=1250 port=2 rpm=193.2 mv=4583 ma=385 rev=3.1833 faults=2 valid=1
+QUAL FORWARD24 SAMPLE ms=1500 x=0.016 y=24.475 h=-0.00 imu_raw=-0.003 imu_delta=-0.004 p7_cdeg=143200 p5_cdeg=-720 cmdL=-2 cmdR=-2 valid=1
+QUAL MOTOR FORWARD24 ms=1500 port=6 rpm=-56.4 mv=154 ma=83 rev=-0.9100 faults=0 valid=1
+QUAL MOTOR FORWARD24 ms=1500 port=4 rpm=51.0 mv=-166 ma=152 rev=0.9133 faults=0 valid=1
+QUAL MOTOR FORWARD24 ms=1500 port=3 rpm=-47.6 mv=154 ma=76 rev=-3.8833 faults=2 valid=1
+QUAL MOTOR FORWARD24 ms=1500 port=2 rpm=76.2 mv=-142 ma=29 rev=3.8800 faults=2 valid=1
+QUAL FORWARD24 SAMPLE ms=1750 x=0.061 y=24.704 h=0.03 imu_raw=0.036 imu_delta=0.034 p7_cdeg=144536 p5_cdeg=-975 cmdL=-20 cmdR=-20 valid=1
+QUAL MOTOR FORWARD24 ms=1750 port=6 rpm=33.2 mv=2088 ma=529 rev=-0.8700 faults=0 valid=1
+QUAL MOTOR FORWARD24 ms=1750 port=4 rpm=-35.0 mv=-2082 ma=672 rev=0.8800 faults=0 valid=1
+QUAL MOTOR FORWARD24 ms=1750 port=3 rpm=38.2 mv=2101 ma=533 rev=-3.8367 faults=2 valid=1
+QUAL MOTOR FORWARD24 ms=1750 port=2 rpm=-40.2 mv=-2113 ma=363 rev=3.8300 faults=2 valid=1
+QUAL FORWARD24 EXIT ms=1970 x=0.048 y=24.224 h=0.14 imu_raw=0.138 imu_delta=0.137 p7_cdeg=141715 p5_cdeg=-931 cmdL=0 cmdR=0 valid=1
+QUAL MOTOR FORWARD24 ms=1970 port=6 rpm=12.6 mv=936 ma=332 rev=-0.8067 faults=0 valid=1
+QUAL MOTOR FORWARD24 ms=1970 port=4 rpm=-11.2 mv=-918 ma=555 rev=0.8167 faults=0 valid=1
+QUAL MOTOR FORWARD24 ms=1970 port=3 rpm=14.2 mv=930 ma=411 rev=-3.7700 faults=2 valid=1
+QUAL MOTOR FORWARD24 ms=1970 port=2 rpm=-10.4 mv=-936 ma=200 rev=3.7633 faults=2 valid=1
+QUAL FORWARD24 STOPPED ms=1990 x=0.048 y=24.224 h=0.14 imu_raw=0.138 imu_delta=0.137 p7_cdeg=141715 p5_cdeg=-931 cmdL=0 cmdR=0 valid=1
+QUAL MOTOR FORWARD24 ms=1990 port=6 rpm=12.6 mv=86 ma=221 rev=-0.8067 faults=0 valid=1
+QUAL MOTOR FORWARD24 ms=1990 port=4 rpm=-3.2 mv=-49 ma=380 rev=0.8200 faults=0 valid=1
+QUAL MOTOR FORWARD24 ms=1990 port=3 rpm=12.2 mv=86 ma=266 rev=-3.7700 faults=2 valid=1
+QUAL MOTOR FORWARD24 ms=1990 port=2 rpm=-3.8 mv=-86 ma=149 rev=3.7667 faults=2 valid=1
+QUAL RESULT FORWARD24 elapsed_ms=1970 dx=0.048 dy=24.224 dh=0.14 xy_error=0.229 heading_error=-0.14 completed=1 reason=completed
+QUAL END: disable before approaching robot; measure physical endpoint; no further motion
+NORMAL DRIVER START: no calibration trigger required
+ROUTE START units=inches,degrees clock_ms=17357
+ROUTE KEYBOARD READY: Space or R2 marks a waypoint; tap Space at least 1.1s apart
+ROUTE SAMPLE id=0 ms=0 valid=1 x=0.048 y=24.224 h=0.14 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE MARK SOURCE=SPACE id=1
+ROUTE WAYPOINT id=1 ms=20 valid=1 x=0.048 y=24.224 h=0.14 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=1 ms=120 valid=1 x=0.048 y=24.224 h=0.14 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=1 ms=220 valid=1 x=0.048 y=24.224 h=0.14 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=1 ms=320 valid=1 x=0.048 y=24.224 h=0.14 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=1 ms=420 valid=1 x=0.048 y=24.224 h=0.14 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=1 ms=520 valid=1 x=0.048 y=24.224 h=0.14 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=1 ms=620 valid=1 x=0.048 y=24.224 h=0.14 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=1 ms=720 valid=1 x=0.048 y=24.224 h=0.14 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=1 ms=820 valid=1 x=0.048 y=24.224 h=0.14 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=1 ms=920 valid=1 x=0.048 y=24.224 h=0.14 lift=0.00 claw=CLOSED toggle_cmd=0

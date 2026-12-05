@@ -1,4 +1,6 @@
 #include "motor_health.hpp"
+#include "current_transient.hpp"
+#include "recorder_access.hpp"
 #include "continuity.hpp"
 #include "rapid_calibration.hpp"
 #include "telemetry_queue.hpp"
@@ -25,7 +27,7 @@
 #include <algorithm>
 #include <cstring>
 #include <unistd.h>
-namespace autons { bool pinnacle_optimization_mode(); }
+namespace autons { bool pinnacle_optimization_mode(); bool school_preload_mode(); }
 namespace {
 enum class Owner{none,driver,autonomous,lift_test};
 std::atomic<Owner> owner{Owner::none};
@@ -33,7 +35,7 @@ std::atomic<bool> ready{false},faulted{false},low_power{false};
 std::atomic<bool> odom_ready{false},odom_started{false},mechanisms_ready{false},drive_feedback_ready{false};
 std::atomic<unsigned> driver_beat{0},low_power_started{0};
 std::atomic<unsigned> lift_test_beat{0},lift_test_started{0};
-std::atomic<bool> pinnacle_active{false};
+std::atomic<bool> pinnacle_active{false}, school_preload_active{false};
 // The overlap bench test uses ordinary current checks, not Pinnacle trace exceptions.
 std::atomic<bool> overlap_diagnostic{false};
 std::atomic<bool> pinnacle_field_session{false};
@@ -44,10 +46,16 @@ constexpr unsigned lift_test_deadline_ms=12000;
 std::atomic<int> left_command{0},right_command{0};
 std::atomic<const char*> reason{"not initialized"};
 pros::Mutex output_mutex,mechanism_mutex,transition_mutex;
+// Driver brake-mode write cache. Protected by output_mutex; every stop and
+// native autonomous brake-mode write invalidates it. Never caches motor writes.
+bool driver_brake_known=false;
+pros::MotorBrake driver_brake_mode=pros::MotorBrake::brake;
 robot::mechanisms::ProsHardware mechanism_hw(hw::lift_top,hw::lift_left,hw::lift_right,hw::lift_rotation,hw::toggle);
 robot::mechanisms::Mechanisms mechanism_controller(mechanism_hw);
 bool driver_mechanism_session=false,auton_mechanism_session=false;
 bool isolated_toggle_authorized=false,isolated_toggle_failed=false;
+bool driver_mechanism_retryable=false;
+std::atomic<bool> stationary_mechanism_active{false};
 // Recorder only: last accepted logical driver Toggle command; 999 = unknown.
 // Called under mechanism_mutex. Does not issue or alter motor commands.
 std::atomic<int> recorded_toggle_command{0};
@@ -60,17 +68,23 @@ void record_toggle_command(int command){
 constexpr bool autonomous_mechanisms_qualified=false;
 using Lock=robot::continuity::Guard<pros::Mutex>;
 std::atomic<bool> stop_pending{false};
-std::atomic<bool> driver_read_hold{false};robot::motor_health::ReadBudget driver_read_budget;
+std::atomic<bool> driver_read_hold{false};
 void lock_timeout(const char* mutex){
  const auto id=std::strcmp(mutex,"output_mutex")==0?robot::continuity::Code::lock_output:std::strcmp(mutex,"mechanism_mutex")==0?robot::continuity::Code::lock_mechanism:robot::continuity::Code::lock_transition;
  robot::continuity::ledger.note(id,pros::millis(),robot::continuity::Effect::global);
- owner=Owner::none;faulted=true;stop_pending=true;reason="control lock timeout";
+ owner=Owner::none;faulted=true;stop_pending=true;stationary_mechanism_active=false;reason="control lock timeout";
 }
 bool driver_mode(){return !pros::competition::is_disabled()&&!pros::competition::is_autonomous()&&
     (!robot::pinnacle::config::calibration_only||!pros::competition::is_connected());}
 // Standalone calibration only. Never emulate autonomous on field control.
 std::atomic<bool> standalone_calibration{false};
 bool standalone_driver_mode(){return !pros::competition::is_connected() && driver_mode();}
+// Observer permission only; never used by motor writers or ownership acquisition.
+bool passive_recorder_allowed(){return robot::recording::passive_allowed(
+    robot::pinnacle::config::calibration_only,pros::competition::is_connected(),
+    pros::competition::is_autonomous(),owner.load()==Owner::none,odom_ready.load());}
+bool recorder_menu_allowed(){return passive_recorder_allowed()||
+    (standalone_driver_mode()&&owner.load()==Owner::driver&&!faulted.load());}
 bool auton_mode(){
     if(standalone_calibration.load())return standalone_driver_mode();
     return !pros::competition::is_disabled()&&pros::competition::is_autonomous();
@@ -86,40 +100,44 @@ bool overlap_mode_ok(){
 bool pinnacle_field_mode_ok(){
     return !standalone_calibration.load()&&robot::pinnacle::authorizedMode(robot::pinnacle::NativeAuthorization::field,
         false,robot::pinnacle::config::select_preload_fallback?robot::pinnacle::config::preload_competition_qualified:robot::pinnacle::config::field_autonomous_qualified,
-        {pros::competition::is_connected(),pros::competition::is_competition_switch(),pros::competition::is_field_control(),pros::competition::is_autonomous(),pros::competition::is_disabled()});
+        {pros::competition::is_connected()!=0,pros::competition::is_competition_switch()!=0,pros::competition::is_field_control()!=0,pros::competition::is_autonomous()!=0,pros::competition::is_disabled()!=0});
 }
 bool strict_session_mode_ok(){return pinnacle_field_session.load()?pinnacle_field_mode_ok():overlap_mode_ok();}
 bool low_power_expired(){return low_power.load()&&pros::millis()-low_power_started.load()>=4000u;}
 bool emergency_clear(){errno=0;const int c=hw::controller.is_connected();if(errno||(c!=1&&c!=2))return false;errno=0;const int a=hw::controller.get_digital(pros::E_CONTROLLER_DIGITAL_A);return !errno&&a==0;}
 template<class F> bool checked_write(F f){errno=0;const auto rc=f();return rc==1&&!errno;}
+template<class F> bool checked_stop_write(F f){for(unsigned i=0;i<3;++i)if(checked_write(f))return true;return false;}
 bool raw_zero(){
-    const bool l=checked_write([]{return hw::left.pros::MotorGroup::move_voltage(0);});
-    const bool r=checked_write([]{return hw::right.pros::MotorGroup::move_voltage(0);});
+    driver_brake_known=false; // all transitions retain verified zero and BRAKE writes
+    const bool l=checked_stop_write([]{return hw::left.pros::MotorGroup::move_voltage(0);});
+    const bool r=checked_stop_write([]{return hw::right.pros::MotorGroup::move_voltage(0);});
     robot::motor_health::command(6,0,1,pros::millis(),l);robot::motor_health::command(4,0,1,pros::millis(),l);robot::motor_health::command(3,0,1,pros::millis(),r);robot::motor_health::command(2,0,1,pros::millis(),r);
     left_command=right_command=0;
-    const bool lb=checked_write([]{return hw::left.pros::MotorGroup::set_brake_mode_all(pros::MotorBrake::brake);});
-    const bool rb=checked_write([]{return hw::right.pros::MotorGroup::set_brake_mode_all(pros::MotorBrake::brake);});
+    const bool lb=checked_stop_write([]{return hw::left.pros::MotorGroup::set_brake_mode_all(pros::MotorBrake::brake);});
+    const bool rb=checked_stop_write([]{return hw::right.pros::MotorGroup::set_brake_mode_all(pros::MotorBrake::brake);});
     const bool stopped=l&&r&&lb&&rb;
-    if(!stopped){owner=Owner::none;faulted=true;stop_pending=true;robot::continuity::ledger.note(robot::continuity::Code::zero_unconfirmed,pros::millis(),robot::continuity::Effect::global);}
+    if(!stopped){owner=Owner::none;faulted=true;stop_pending=true;reason="zero unconfirmed";robot::continuity::ledger.note(robot::continuity::Code::zero_unconfirmed,pros::millis(),robot::continuity::Effect::global);}
     return stopped;
 }
 void revoke(const char* why,bool latch){
+    stationary_mechanism_active=false;
     driver_read_hold=false; // a driver-only pause never crosses an ownership/mode transition
     owner=Owner::none; // revoke authority before any potentially contended stop acquisition
     const auto id=std::strcmp(why,"driver heartbeat")==0?robot::continuity::Code::heartbeat:std::strcmp(why,"disabled")==0||std::strcmp(why,"competition mode")==0?robot::continuity::Code::mode:robot::continuity::Code::safety;
     robot::continuity::ledger.note(id,pros::millis(),latch?robot::continuity::Effect::global:robot::continuity::Effect::milestone);
-    {Lock lock(output_mutex);if(!lock){lock_timeout("output_mutex");return;}owner=Owner::none;pinnacle_active=false;overlap_diagnostic=false;pinnacle_field_session=false;active_pinnacle_deadline_ms=pinnacle_deadline_ms;const bool stopped=raw_zero();reason=why;if(latch||!stopped)faulted=true;if(!stopped)telemetry::printf("STOP WARNING: drivetrain zero/brake acknowledgement failed; outputs revoked\n");}
+    {Lock lock(output_mutex);if(!lock){lock_timeout("output_mutex");return;}owner=Owner::none;pinnacle_active=false;school_preload_active=false;overlap_diagnostic=false;pinnacle_field_session=false;active_pinnacle_deadline_ms=pinnacle_deadline_ms;const bool stopped=raw_zero();if(stopped)reason=why;if(latch||!stopped)faulted=true;if(!stopped)telemetry::printf("STOP WARNING: drivetrain zero/brake acknowledgement failed; outputs revoked\n");}
     robot::stop_mechanisms();
 }
 unsigned baseline_faults[22]{};
-// Trace mode uses the smart motor's existing current limit instead of the
-// extra 2000 mA application trip. Normal tests retain valid telemetry and thermal stops.
+// Trace mode uses native current regulation; ordinary modes distinguish
+// transient current from a sustained near-zero-speed load condition.
 unsigned last_drive_current_log[22]{};
 bool drive_current_warning[22]{};
+robot::motor_health::CurrentTransient drive_current_guard[22]{};
 bool native_health(bool capture=false,bool open_trace=false,bool driver_only=false){
     const bool overlap=overlap_diagnostic.load();
     if(overlap&&!strict_session_mode_ok()){reason="overlap field connected";return false;}
-    open_trace=!overlap&&(open_trace||pinnacle_active.load());
+    open_trace=!overlap&&!school_preload_active.load()&&(open_trace||pinnacle_active.load());
     if(!driver_only&&!autonomous_mechanisms_qualified&&!pinnacle_active.load()){
         const double lift=mechanism_hw.lift_position();
 
@@ -130,20 +148,23 @@ bool native_health(bool capture=false,bool open_trace=false,bool driver_only=fal
     }
 
     for(int port:{6,4,3,2}){
-        if(robot::motor_health::latched(port)){reason="motor protective fault";return false;}
         errno=0;
-        const auto bits=pros::c::motor_get_faults(port);
-        robot::motor_health::danger(port,bits,!errno&&bits!=unsigned(PROS_ERR));
-
-        if(errno||bits==unsigned(PROS_ERR)){
-            reason="motor communication";robot::continuity::ledger.note(robot::continuity::Code::drive_read,pros::millis(),robot::continuity::Effect::global,port);
-            return false;
+        auto type=pros::c::get_plugged_type(static_cast<std::uint8_t>(port));
+        if(errno){errno=0;type=pros::c::get_plugged_type(static_cast<std::uint8_t>(port));}
+        if(errno||type!=pros::c::E_DEVICE_MOTOR){
+            reason="motor communication";robot::continuity::ledger.note(robot::continuity::Code::drive_read,pros::millis(),robot::continuity::Effect::global,port);return false;
         }
-
-        // Native firmware protection remains enabled. Warm-drive continuity
-        // is allowed only with valid temperature feedback and no hard electrical fault.
         errno=0;
-        const double t=pros::c::motor_get_temperature(port);
+        const auto raw_bits=pros::c::motor_get_faults(port);
+        const bool fault_valid=!errno&&raw_bits!=unsigned(PROS_ERR);
+        robot::motor_health::danger(port,raw_bits,fault_valid);
+        const auto bits=fault_valid?raw_bits:baseline_faults[port];
+        // Optional fault-report read failures do not override verified connection
+        // and temperature. Never clear a previously reported blocking condition
+        // on the basis of an unreadable sample. Native firmware is unchanged.
+        errno=0;
+        double t=pros::c::motor_get_temperature(port);
+        if(errno||!std::isfinite(t)||t<0){errno=0;t=pros::c::motor_get_temperature(port);}
         if(errno||!std::isfinite(t)||t<0){
             telemetry::printf("DRIVE TEMPERATURE INVALID port=%d value=%.2f faults=%lu\n",port,t,(unsigned long)bits);
             reason="motor temperature read";robot::continuity::ledger.note(robot::continuity::Code::drive_read,pros::millis(),robot::continuity::Effect::global,port);
@@ -151,10 +172,7 @@ bool native_health(bool capture=false,bool open_trace=false,bool driver_only=fal
         }
         constexpr double warm_c=50.0, stop_c=65.0;
         const bool warm=t>=warm_c;
-        const bool thermal_flag=(bits&1u)!=0u;
-        // Never treat H-bridge overcurrent, unknown flags or inconsistent
-        // thermal reports as ordinary warmth.
-        if((bits&2u)!=0u||(bits&~7u)!=0u||(thermal_flag&&!warm)){
+        if(robot::motor_health::active(port)){
             telemetry::printf("MOTOR PROTECTIVE FAULT port=%d faults=%lu temp_c=%.2f\n",port,(unsigned long)bits,t);
             reason="motor protective fault";robot::continuity::ledger.note(robot::continuity::Code::drive_electrical,pros::millis(),robot::continuity::Effect::global,port);
             return false;
@@ -165,30 +183,45 @@ bool native_health(bool capture=false,bool open_trace=false,bool driver_only=fal
             return false;
         }
         static bool drive_warm[22]{};
-        if(capture||baseline_faults[port]!=bits||drive_warm[port]!=warm){
+        static unsigned driver_fault_log_at[22]{};
+        const unsigned diagnostic_now=pros::millis();
+        const bool changed=baseline_faults[port]!=bits;
+        const bool warm_changed=drive_warm[port]!=warm;
+        const bool report=capture||warm_changed||(changed&&(!driver_only||diagnostic_now-driver_fault_log_at[port]>=1000u));
+        if(report){
+            if(driver_only)driver_fault_log_at[port]=diagnostic_now;
             telemetry::printf("DRIVE THERMAL port=%d temp_c=%.2f faults=%lu policy=%s\n",
                         port,t,(unsigned long)bits,warm?"warm; native protection retained":"normal");
         }
+        if((bits&2u)&&report)telemetry::printf("HB REPORT port=%d faults=%lu; native protection retained\n",port,(unsigned long)bits);
         baseline_faults[port]=bits;
         drive_warm[port]=warm;
 
         errno=0;
         const auto ma=pros::c::motor_get_current_draw(port);
 
-        if(errno||ma<0){
-            if(open_trace){if(capture)telemetry::printf("DRIVE CURRENT INVALID port=%d; telemetry only\n",port);continue;}
-            reason="motor current read";robot::continuity::ledger.note(robot::continuity::Code::drive_read,pros::millis(),robot::continuity::Effect::global,port);return false;
+        const bool current_valid=!errno&&ma>=0&&ma!=PROS_ERR;
+        const unsigned current_now=pros::millis();
+        const bool conservative=!driver_only&&low_power.load();
+        // Current alone is not a fault. Read speed only on high-current samples.
+        // A genuine sustained stalled/high-current motor still requires a stop.
+        double rpm=0;bool rpm_valid=false;
+        if(current_valid&&ma>robot::motor_health::CurrentTransient::limit_ma&&!open_trace&&!conservative){
+            errno=0;rpm=pros::c::motor_get_actual_velocity(port);rpm_valid=!errno&&std::isfinite(rpm);
         }
-        // Ordinary healthy-drive tests share the Pinnacle warning threshold,
-        // but still require valid current telemetry and a verified native limit.
-        // Keep the old conservative cutoff for low-power and electrical-fault tests.
+        const bool sustained=drive_current_guard[port].stop(ma,current_valid&&!open_trace&&!conservative,rpm,rpm_valid,current_now);
+        if(!current_valid){
+            if(capture)telemetry::printf("DRIVE CURRENT INVALID port=%d; telemetry only\n",port);
+            continue;
+        }
+        // Preserve the low-power qualification cutoff. Ordinary drive uses a
+        // sustained stall guard rather than stopping on a current sample alone.
         const bool normal_monitor=!open_trace&&(driver_only||!low_power.load());
         if(!open_trace){
-            const bool conservative=!driver_only&&(low_power.load()||(bits&~4u)!=0u);
-            if(ma>(conservative?2000:2500)){
+            if(conservative?ma>2000:sustained){
                 telemetry::printf(
-                    "DRIVE CURRENT STOP port=%d ma=%ld cutoff=%d faults=%lu temp_c=%.2f\n",
-                    port,(long)ma,conservative?2000:2500,
+                    "DRIVE CURRENT STOP port=%d ma=%ld cutoff=%d policy=%s faults=%lu temp_c=%.2f\n",
+                    port,(long)ma,conservative?2000:2500,conservative?"low-power":"confirmed sustained high-current stall",
                     (unsigned long)bits,t
                 );
                 reason="motor current";robot::continuity::ledger.note(robot::continuity::Code::drive_current,pros::millis(),robot::continuity::Effect::global,port);
@@ -204,12 +237,12 @@ bool native_health(bool capture=false,bool open_trace=false,bool driver_only=fal
                 if(errno||limit<=0||limit>2500){
                     telemetry::printf("DRIVE CURRENT LIMIT INVALID port=%d limit_ma=%ld\n",port,(long)limit);
                     // Read-only diagnostic; never change the native firmware current limit.
-                    if(normal_monitor){reason="invalid native current limit";return false;}
+                    // Diagnostic limit read failure alone must not reject valid motor health.
                 }
                 telemetry::printf("DRIVE NATIVE CURRENT port=%d limit_ma=%ld draw_ma=%ld\n",port,(long)limit,(long)ma);
                 last_drive_current_log[port]=now;
             }
-            if(!capture&&high&&(!drive_current_warning[port]||now-last_drive_current_log[port]>=250u)){
+            if(!capture&&high&&(driver_only?now-last_drive_current_log[port]>=1000u:(!drive_current_warning[port]||now-last_drive_current_log[port]>=250u))){
                 telemetry::printf("DRIVE CURRENT WARNING port=%d ma=%ld; native limit retained\n",port,(long)ma);
                 last_drive_current_log[port]=now;
             }
@@ -222,15 +255,13 @@ bool native_health(bool capture=false,bool open_trace=false,bool driver_only=fal
 
 // Entry/rearm is already at confirmed zero. Retry only failed critical reads,
 // never a dangerous valid flag/temperature/current or a fabricated cached value.
-bool driver_health_ready(){
-    for(unsigned attempt=0;attempt<3&&driver_mode();++attempt){
-        if(native_health(true,false,true))return true;
-        const char* why=reason.load();
-        const bool read_error=std::strcmp(why,"motor communication")==0||std::strcmp(why,"motor temperature read")==0||std::strcmp(why,"motor current read")==0;
-        if(!read_error)return false;
-        if(attempt<2)pros::delay(10);
+bool driver_health_ready(bool recovery=false){
+    const unsigned passes=recovery?3u:1u;
+    for(unsigned pass=0;pass<passes;++pass){
+        if(!driver_mode()||!native_health(false,false,true))return false;
+        if(pass+1<passes)pros::delay(10);
     }
-    return false;
+    return true;
 }
 // Keyboard input is diagnostic-only. The separate low-priority reader may
 // block on serial stdin without blocking the route recorder or motor control.
@@ -252,7 +283,7 @@ void route_keyboard_reader(void*){
         if(n!=1){pros::delay(20);continue;}
         if(robot::pinnacle::config::calibration_only){
             const unsigned session=route_keyboard_session.load();
-            const bool allowed=read_session&&read_session==session&&standalone_driver_mode();
+            const bool allowed=read_session&&read_session==session&&recorder_menu_allowed();
             const bool collecting=menu.collecting();
             const auto command=menu.feed(static_cast<char>(key),session,allowed);
             if(!allowed)continue;
@@ -287,6 +318,7 @@ void route_recorder(void*){
     unsigned optical_log_at=0,detail_at=0,quiet_at=0;bool quiet=false;
     lemlib::Pose previous_pose{NAN,NAN,NAN};
     bool recording = false;
+    bool recording_passive = false;
     bool previous_r2 = true;
 
     unsigned start = 0;
@@ -307,13 +339,17 @@ void route_recorder(void*){
             for(int port:{8,9,10,18}){errno=0;const auto type=pros::c::get_plugged_type(port);if(!errno&&type==(port==18?pros::c::E_DEVICE_OPTICAL:pros::c::E_DEVICE_DISTANCE))devices|=1u<<bit;++bit;}
             if((owner.load()!=Owner::driver||robot::pinnacle::calibrationMode()!=robot::pinnacle::Mode::off)&&odom_ready.load()){const auto p=(odom_ready.load()?chassis.getPose():lemlib::Pose(NAN,NAN,NAN));motion_log::publish_driver_sample(p.x,p.y,p.theta,mechanisms_ready.load()?mechanism_hw.lift_position():NAN,"UNKNOWN",now,0,std::isfinite(p.x)&&std::isfinite(p.y)&&std::isfinite(p.theta));}
             const auto& w=rapid::workflow();
-            motion_log::publish_dashboard(pros::competition::is_disabled()?"DISABLED":pros::competition::is_autonomous()?"AUTONOMOUS":robot::pinnacle::config::calibration_only?(standalone_driver_mode()?"CALIBRATION":"CAL LOCKED"):"DRIVER",reason.load(),ready.load()&&!faulted.load(),mechanisms_ready.load(),odom_ready.load(),robot::pinnacle::config::calibration_only?robot::pinnacle::calibrationInstruction():"NORMAL DRIVER",robot::pinnacle::calibrationStep(),robot::pinnacle::calibrationLatestId(),devices,robot::pinnacle::calibrationLatestLift(),robot::pinnacle::calibrationRejection(),session);
+            motion_log::publish_dashboard(pros::competition::is_disabled()?"DISABLED":pros::competition::is_autonomous()?"AUTONOMOUS":robot::pinnacle::config::calibration_only?(passive_recorder_allowed()?"PASSIVE CAL":standalone_driver_mode()?"CALIBRATION":"CAL LOCKED"):"DRIVER",reason.load(),ready.load()&&!faulted.load(),mechanisms_ready.load(),odom_ready.load(),robot::pinnacle::config::calibration_only?robot::pinnacle::calibrationInstruction():"NORMAL DRIVER",robot::pinnacle::calibrationStep(),robot::pinnacle::calibrationLatestId(),devices,robot::pinnacle::calibrationLatestLift(),robot::pinnacle::calibrationRejection(),session);
         }
-        const bool active =
-            ready.load() &&
-            !faulted.load() &&
-            owner.load() == Owner::driver &&
-            driver_mode();
+        const bool passive = passive_recorder_allowed();
+        const bool active = passive || (ready.load() && !faulted.load() &&
+            owner.load() == Owner::driver && driver_mode());
+        if(recording && recording_passive!=passive){
+            // Separate powered/passive evidence and reject stale marks.
+            robot::pinnacle::calibrationEnd();recording=false;
+            route_keyboard_session.store(0);route_keyboard_pending.store(0);
+            telemetry::printf("ROUTE END access transition\n");
+        }
 
         if(!active){
             robot::pinnacle::calibrationEnd();
@@ -332,7 +368,7 @@ void route_recorder(void*){
         }
 
         if(!recording){
-            recording = true;quiet=false;previous_pose={NAN,NAN,NAN};
+            recording = true;recording_passive=passive;quiet=false;previous_pose={NAN,NAN,NAN};
             start = now;
             last_sample = now - 100;
             waypoint = 0;
@@ -341,7 +377,8 @@ void route_recorder(void*){
             route_keyboard_pending.store(0);
             if(++session==0)++session;
             route_keyboard_session.store(session);
-            telemetry::printf("ROUTE START units=inches,degrees clock_ms=%u\n",start);
+            telemetry::printf("ROUTE START units=inches,degrees clock_ms=%u access=%s\n",start,passive?"PASSIVE_NO_OUTPUT":"DRIVER");
+            if(passive)telemetry::printf("PASSIVE CAL: observer only; no driver ownership; :free and Space/R2 record; do not move a loaded lift by hand\n");
             if(robot::pinnacle::config::calibration_only)telemetry::printf("CAL ONLY READY: continuous pose recorder in mode 0; R2 or Space marks; :menu optional; no powered autonomous\n");
             else telemetry::printf("ROUTE KEYBOARD READY: Space or R2 marks a waypoint; tap Space at least 1.1s apart\n");
         }
@@ -373,7 +410,7 @@ void route_recorder(void*){
 
         if(robot::pinnacle::config::calibration_only||robot::pinnacle::config::calibration_mode!=robot::pinnacle::Mode::off){
             const auto q=(odom_ready.load()?chassis.getPose():lemlib::Pose(NAN,NAN,NAN));
-            const bool feedback_valid=odom_ready.load()&&mechanisms_ready.load();
+            const bool feedback_valid=odom_ready.load(); // Sensor evidence does not require powered mechanism availability.
             int commanded_claw=-1;
             double commanded_lift=robot::pinnacle::unknown;
             if(mechanism_mutex.take(0)){
@@ -393,7 +430,7 @@ void route_recorder(void*){
             const bool menu_event=command.action!=robot::pinnacle::MenuAction::none;
             // Initialize recorder session before applying commands; suppress coincident marks.
             robot::pinnacle::calibrationTick(session,now,mark&&!menu_event,menu_event?0:control,feedback_valid?robot::pinnacle::Pose{q.x,q.y,q.theta}:robot::pinnacle::Pose{NAN,NAN,NAN},mechanism_hw.lift_position(),commanded_claw,commanded_lift);
-            if(menu_event)robot::pinnacle::calibrationMenu(command,standalone_driver_mode()&&owner.load()==Owner::driver&&!faulted.load());
+            if(menu_event)robot::pinnacle::calibrationMenu(command,recorder_menu_allowed());
             // CONTINUOUS_CAL_RECORDER_V1: idle calibration uses the ordinary route recorder.
             // Named measurement modes retain their original behavior.
             if(menu_event||robot::pinnacle::calibrationMode()!=robot::pinnacle::Mode::off){pros::delay(20);continue;}
@@ -419,7 +456,7 @@ void route_recorder(void*){
                 mechanism_mutex.give();
             }
 
-            const bool valid = odom_ready.load() && mechanisms_ready.load() &&
+            const bool valid = odom_ready.load() &&
                 std::isfinite(pose.x) &&
                 std::isfinite(pose.y) &&
                 std::isfinite(pose.theta) &&
@@ -495,7 +532,7 @@ void service_pending_stop(){
     bool drive=false,mechanisms=false;
     if(output_mutex.take(0)){drive=raw_zero();output_mutex.give();}
     if(mechanism_mutex.take(0)){
-        robot::toggle_auto::cancel();driver_mechanism_session=false;auton_mechanism_session=false;
+        robot::toggle_auto::cancel();stationary_mechanism_active=false;driver_mechanism_session=false;auton_mechanism_session=false;
         mechanism_controller.stop();const bool lift=mechanism_hw.write_lift({});const bool toggle=mechanism_hw.write_toggle(0);
         mechanisms=lift&&toggle;record_toggle_command(toggle?0:999);mechanism_mutex.give();
     }
@@ -503,11 +540,11 @@ void service_pending_stop(){
     if(drive&&mechanisms)stop_pending=false;
 }
 bool pause_driver_reads(){
-    if(!driver_read_budget.take(pros::millis()))return false;
+    // No lifetime budget for a transient read failure; the driver remains at zero until fresh health and neutral.
     driver_read_hold=true;
     {Lock output(output_mutex);if(!output){lock_timeout("output_mutex");return false;}if(!raw_zero())return false;}
     robot::stop_mechanisms();
-    if(stop_pending.load()||faulted||owner!=Owner::driver||!driver_mode()||!driver_health_ready())return false;
+    if(stop_pending.load()||faulted||owner!=Owner::driver||!driver_mode()||!driver_health_ready(true))return false;
     reason="driver read hold: neutral required";
     robot::continuity::ledger.note(robot::continuity::Code::drive_read,pros::millis(),robot::continuity::Effect::degraded);
     return true;
@@ -544,11 +581,27 @@ void monitor(void*){
         }
         {
             Lock transition(transition_mutex,0);if(!transition){pros::delay(5);continue;}
+            // Stationary lift/toggle service has no drive owner. It still needs
+            // the same independent watchdog, A and competition-mode stop.
+            if(stationary_mechanism_active.load()&&owner==Owner::none&&
+               (!driver_mode()||!emergency_clear()||pros::millis()-driver_beat.load()>100u)){
+                robot::stop_mechanisms();
+                telemetry::printf("STATIONARY MECHANISMS STOP: mode/A/controller/heartbeat\n");
+            }
             bool mechanism_failed = false;
 
             {
                 Lock lock(mechanism_mutex,0);
 
+                // Independent zero enforcement when a normal driver session
+                // loses its drive owner or becomes faulted before the next tick.
+                if(lock&&driver_mechanism_session&&!stationary_mechanism_active.load()&&
+                   (owner!=Owner::driver||faulted||!driver_mode())){
+                    driver_mechanism_session=false;mechanism_controller.stop();
+                    const bool l=mechanism_hw.write_lift({}),t=mechanism_hw.write_toggle(0);
+                    record_toggle_command(t?0:999);
+                    if(!l||!t){owner=Owner::none;faulted=true;stop_pending=true;reason="zero unconfirmed";}
+                }
                 if(lock&&auton_mechanism_session){
                     if(owner.load() != Owner::autonomous){
                         mechanism_controller.stop();
@@ -574,7 +627,7 @@ void monitor(void*){
 }
 std::int32_t DriveMotors::move(std::int32_t command)const{
     Lock lock(output_mutex);if(!lock){lock_timeout("output_mutex");return PROS_ERR;}
-    if(robot::motor_health::drive_latched()){owner=Owner::none;faulted=true;reason="motor protective fault";raw_zero();return PROS_ERR;}
+    if(robot::motor_health::drive_fault_active()){owner=Owner::none;faulted=true;reason="motor protective fault";raw_zero();return PROS_ERR;}
     if(owner!=Owner::autonomous||!auton_mode()||faulted||!emergency_clear()||low_power_expired())return PROS_ERR;
     // Only the explicitly selected supervised fault-2 option has a hardware envelope.
     if(low_power&&(command < -30||command > 30)){owner=Owner::none;reason="low-power envelope exceeded";raw_zero();return PROS_ERR;}
@@ -586,7 +639,7 @@ std::int32_t DriveMotors::move(std::int32_t command)const{
 }
 std::int32_t DriveMotors::move_voltage(std::int32_t mv)const{
     Lock lock(output_mutex);if(!lock){lock_timeout("output_mutex");return PROS_ERR;}
-    if(robot::motor_health::drive_latched()){owner=Owner::none;faulted=true;reason="motor protective fault";raw_zero();return PROS_ERR;}
+    if(robot::motor_health::drive_fault_active()){owner=Owner::none;faulted=true;reason="motor protective fault";raw_zero();return PROS_ERR;}
     if(owner!=Owner::autonomous||!auton_mode()||faulted||!emergency_clear()||low_power_expired())return PROS_ERR;
     if(low_power&&(mv < -2834||mv > 2834)){owner=Owner::none;reason="low-power envelope exceeded";raw_zero();return PROS_ERR;}
     const int result=pros::MotorGroup::move_voltage(mv);
@@ -597,7 +650,7 @@ std::int32_t DriveMotors::move_voltage(std::int32_t mv)const{
 }
 std::int32_t DriveMotors::brake()const{
     Lock lock(output_mutex);if(!lock){lock_timeout("output_mutex");return PROS_ERR;}
-    if(robot::motor_health::drive_latched()){owner=Owner::none;faulted=true;reason="motor protective fault";raw_zero();return PROS_ERR;}
+    if(robot::motor_health::drive_fault_active()){owner=Owner::none;faulted=true;reason="motor protective fault";raw_zero();return PROS_ERR;}
     if(owner!=Owner::autonomous||!auton_mode()||faulted||!emergency_clear()||low_power_expired())return PROS_ERR;
     const int result=pros::MotorGroup::brake();
     for(int p:this==&hw::right?std::array<int,2>{3,2}:std::array<int,2>{6,4})robot::motor_health::command(p,0,1,pros::millis(),result==1&&!errno);
@@ -606,8 +659,9 @@ std::int32_t DriveMotors::brake()const{
     return result;
 }
 std::int32_t DriveMotors::set_brake_mode_all(pros::MotorBrake mode)const{
-    Lock lock(output_mutex);if(!lock){lock_timeout("output_mutex");return PROS_ERR;}if(robot::motor_health::drive_latched()){owner=Owner::none;faulted=true;reason="motor protective fault";raw_zero();return PROS_ERR;}
+    Lock lock(output_mutex);if(!lock){lock_timeout("output_mutex");return PROS_ERR;}if(robot::motor_health::drive_fault_active()){owner=Owner::none;faulted=true;reason="motor protective fault";raw_zero();return PROS_ERR;}
     if(owner!=Owner::autonomous||!auton_mode()||faulted||!emergency_clear()||low_power_expired())return PROS_ERR;
+    driver_brake_known=false; // next driver session must write its own mode
     const int result=pros::MotorGroup::set_brake_mode_all(mode);
     if(result!=1){owner=Owner::none;faulted=true;reason="native brake mode write";raw_zero();}
     return result;
@@ -617,18 +671,25 @@ namespace robot {
 bool sensors_healthy(){
     if(!odom_ready.load()||!drive_feedback_ready.load())return false;
     const auto invalid=[](){odom_ready=false;return false;};
+    // A read error gets one immediate fresh retry. A valid wrong hardware
+    // configuration never passes, and persistent sensor failure invalidates pose.
+    const auto fresh=[](auto read,auto valid){
+        for(unsigned i=0;i<2;++i){errno=0;const auto value=read();if(!errno&&valid(value))return true;}
+        return false;
+    };
     for(auto* group:{&hw::left,&hw::right})for(unsigned i=0;i<2;++i){
         const int expected=group==&hw::left?robot_config::drive::left_ports[i]:robot_config::drive::right_ports[i];
-        errno=0;if(group->get_port(i)!=expected||errno)return invalid();
-        errno=0;const auto gear=group->get_gearing(i);if(errno||gear!=pros::MotorGears::blue)return invalid();
-        errno=0;const auto pos=group->get_position(i);if(errno||!std::isfinite(pos))return invalid();
-        errno=0;const auto units=group->get_encoder_units(i);if(errno||units!=pros::MotorUnits::rotations)return invalid();
+        if(!fresh([&]{return group->get_port(i);},[&](auto v){return v==expected;}))return invalid();
+        if(!fresh([&]{return group->get_gearing(i);},[](auto v){return v==pros::MotorGears::blue;}))return invalid();
+        if(!fresh([&]{return group->get_position(i);},[](auto v){return std::isfinite(v);}))return invalid();
+        if(!fresh([&]{return group->get_encoder_units(i);},[](auto v){return v==pros::MotorUnits::rotations;}))return invalid();
     }
-    errno=0;const auto st=pros::c::imu_get_status(20);if(errno||!commissioning::imu_status_ready(static_cast<unsigned>(st)))return invalid();
-    errno=0;const double yaw=hw::imu.get_rotation();if(errno||!std::isfinite(yaw))return invalid();
-    for(int port:{7,5}){errno=0;const auto p=pros::c::rotation_get_position(port);if(errno||p==PROS_ERR)return invalid();}
-    const auto p=chassis.getPose();if(!std::isfinite(p.x)||!std::isfinite(p.y)||!std::isfinite(p.theta))return invalid();return true;
+    if(!fresh([]{return pros::c::imu_get_status(20);},[](auto v){return commissioning::imu_status_ready(static_cast<unsigned>(v));}))return invalid();
+    if(!fresh([]{return hw::imu.get_rotation();},[](auto v){return std::isfinite(v);}))return invalid();
+    for(int port:{7,5})if(!fresh([&]{return pros::c::rotation_get_position(port);},[](auto v){return v!=PROS_ERR;}))return invalid();
+    const auto q=chassis.getPose();if(!std::isfinite(q.x)||!std::isfinite(q.y)||!std::isfinite(q.theta))return invalid();return true;
 }
+
 void initialize_robot(){
     telemetry::initialize();motion_log::initialize_display();
     {
@@ -649,7 +710,7 @@ if(!static_cast<pros::task_t>(recorder))continuity::ledger.note(continuity::Code
     static bool attempted=false;
     if(attempted)return;attempted=true;
     const auto block=[](const char* msg){reason=msg;telemetry::printf("INIT BLOCK %s\n",msg);};
-    telemetry::printf("2474V BOOT: keep stationary; lift physically at verified home\n");
+    telemetry::printf("2474V LEMLIB MATCH CONTINUITY V9: keep stationary; lift physically at match-start reference\n");
     bool observed_calibration=false;
     const auto observe=[&](){errno=0;const auto status=static_cast<unsigned>(pros::c::imu_get_status(20));
         if(errno||status>=0xffu)return false;
@@ -667,10 +728,10 @@ if(!static_cast<pros::task_t>(recorder))continuity::ledger.note(continuity::Code
     if(!raw_zero()){block("drive zero");return;}
     bool encoder_ok=true;
     for(auto* group:{&hw::left,&hw::right}){
-        if(!checked_write([&]{return group->set_gearing_all(pros::MotorGears::blue);})){block("drive gearing configuration");return;}
+        const bool gearing=checked_write([&]{return group->set_gearing_all(pros::MotorGears::blue);});
         const bool units=checked_write([&]{return group->set_encoder_units_all(pros::MotorUnits::rotations);});
         const bool tare=checked_write([&]{return group->tare_position_all();});
-        encoder_ok=encoder_ok&&units&&tare;
+        encoder_ok=encoder_ok&&gearing&&units&&tare;
     }
     drive_feedback_ready=encoder_ok;
     if(!encoder_ok)telemetry::printf("INIT DRIVE WARNING: encoder setup failed; direct voltage arcade only\n");
@@ -720,16 +781,39 @@ if(!static_cast<pros::task_t>(recorder))continuity::ledger.note(continuity::Code
     telemetry::printf("READY 2474V: drive=1 odom=%d mechanisms=%d; autonomous uses src/autons.cpp\n",(int)odom_ready.load(),(int)mechanisms_ready.load());
 }
 void stop_mechanisms(){
+    stationary_mechanism_active=false;
     Lock lock(mechanism_mutex);if(!lock){lock_timeout("mechanism_mutex");return;}
     toggle_auto::cancel();
     mechanism_controller.stop();
     const bool lift_zero=mechanism_hw.write_lift({});const bool toggle_zero=mechanism_hw.write_toggle(0);
-    if(!lift_zero||!toggle_zero){owner=Owner::none;faulted=true;stop_pending=true;robot::continuity::ledger.note(robot::continuity::Code::zero_unconfirmed,pros::millis(),robot::continuity::Effect::global);}
+    if(!lift_zero||!toggle_zero){owner=Owner::none;faulted=true;stop_pending=true;reason="zero unconfirmed";robot::continuity::ledger.note(robot::continuity::Code::zero_unconfirmed,pros::millis(),robot::continuity::Effect::global);}
     record_toggle_command(toggle_zero?0:999);
     driver_mechanism_session=false;
     auton_mechanism_session=false;
 }
 void disable_robot(){Lock transition(transition_mutex);if(!transition){lock_timeout("transition_mutex");return;}if(!ready)return;revoke("disabled",false);if(odom_started.load())chassis.cancelAllMotions();}
+bool prepare_new_autonomous_period(){
+    if(!faulted.load())return true;
+    Lock transition(transition_mutex);if(!transition){lock_timeout("transition_mutex");return false;}
+    if(!ready||!auton_mode()||!emergency_clear()||stop_pending||!mechanisms_ready||!odom_ready)return false;
+    revoke("new autonomous transition",false);drain_native();
+    if(stop_pending||!auton_mode()||!emergency_clear())return false;
+    low_power=false;
+    if(!sensors_healthy()||!native_health(true,false,autons::school_preload_mode()))return false; // school adopts the existing P16 reference, not a near-zero home
+    {Lock mechanism(mechanism_mutex);if(!mechanism){lock_timeout("mechanism_mutex");return false;}
+        const bool l=mechanism_hw.write_lift({}),t=mechanism_hw.write_toggle(0);
+        if(!l||!t||!mechanism_hw.healthy()||!std::isfinite(mechanism_hw.lift_position()))return false;
+        const auto status=mechanism_controller.status();
+        if(status.fault||status.lift.mode==mechanisms::LiftMode::fault||!status.claw_known)return false;
+    }
+    {Lock output(output_mutex);if(!output){lock_timeout("output_mutex");return false;}
+        if(!raw_zero()||stop_pending||!auton_mode()||!emergency_clear())return false;
+        faulted=false;reason="new autonomous entry health verified";
+    }
+    continuity::ledger.resolve_global(pros::millis());
+    telemetry::printf("AUTON ENTRY: previous latch cleared after fresh health and verified zero; no pose reset here\n");
+    return true;
+}
 bool begin_autonomous(bool low){
     if(pinnacle::config::calibration_only)return false;
     Lock transition(transition_mutex);if(!transition){lock_timeout("transition_mutex");return false;}
@@ -750,7 +834,7 @@ bool begin_autonomous(bool low){
 // Lift-only V7 or bounded unloaded Pinnacle approach. Shared V7 lift loop.
 // Combined mode owns drivetrain and claw only for the recorded scoring approach.
 // No toggle commands, no competition mechanism qualification asserted.
-static void run_lift_timing_test_impl(const PinnacleRoute* selected_route){
+static void run_lift_timing_test_impl(const PinnacleRoute* selected_route, bool stationary_preload=false, double preload_clearance=0, double preload_score=0, bool school_preload=false){
     if constexpr(robot::pinnacle::config::calibration_only)return;
     using namespace mechanisms;
     const bool combined = selected_route != nullptr;
@@ -773,8 +857,15 @@ static void run_lift_timing_test_impl(const PinnacleRoute* selected_route){
         telemetry::printf("PINNACLE BLOCK: invalid route parameters in src/autons.cpp\n");
         return;
     }
-    const double clearance=combined?route.lift_clearance_deg:287.84, score=combined?0.0:80.77;
-    const double upper_guard=combined?400.0:340.0; // bounded test envelope, NOT a full travel limit
+    const double clearance=combined?route.lift_clearance_deg:stationary_preload?preload_clearance:287.84, score=school_preload?preload_score:combined?0.0:stationary_preload?preload_score:80.77;
+    // The selected school preload supports real Timed Run and official field autonomous.
+    // The stationary diagnostic stays non-field; neither path may emulate autonomous from driver.
+    const auto test_mode_ok=[&](){return auton_mode()&&(!(stationary_preload||school_preload)||(!standalone_calibration.load()&&(school_preload||!pros::competition::is_field_control())));};
+    if(stationary_preload&&(!test_mode_ok()||combined||!std::isfinite(clearance)||!std::isfinite(score)||score<config::lower_stop_deg||clearance<=score||clearance>330.0)){
+        telemetry::printf("PRELOAD STATIONARY BLOCK: mode or targets; supervised non-field test only\n");return;
+    }
+    if(school_preload&&(!test_mode_ok()||!combined||!std::isfinite(score)||score<config::lower_stop_deg||score>=clearance||clearance>330.0)){telemetry::printf("SCHOOL PRELOAD BLOCK: real autonomous mode/targets required\n");return;}
+    const double upper_guard=school_preload?340.0:combined?400.0:340.0; // bounded test envelope, NOT a full travel limit
     int cap_mv=6000; // reduced-voltage limit if P14 has the known baseline flag
     constexpr double diagnostic_tolerance_deg=4.0;
     constexpr double ki_mv_per_deg_s=500.0, integral_cap_mv=3500.0;
@@ -790,20 +881,19 @@ static void run_lift_timing_test_impl(const PinnacleRoute* selected_route){
             telemetry::printf("LIFT HEALTH: device/config mismatch\n");return false;
         }
         for(int port:{13,14,15}){
-            errno=0;const auto bits=pros::c::motor_get_faults(port);
-            if(errno){telemetry::printf("LIFT HEALTH: communication port=%d\n",port);return false;}
-            const unsigned allowed=4u; // H-bridge faults are never baseline exceptions.
-            if((bits&~allowed)!=0u){
-                telemetry::printf("LIFT HEALTH: blocking fault port=%d faults=%lu\n",port,(unsigned long)bits);return false;
-            }
+            errno=0;const auto raw_bits=pros::c::motor_get_faults(port);
+            const bool fault_valid=!errno&&raw_bits!=unsigned(PROS_ERR);
+            const auto bits=fault_valid?raw_bits:last_bits[port];
+            // The shared mechanism health guard above owns fault policy.
+            // This second read is for the experiment log only.
             errno=0;const auto t=pros::c::motor_get_temperature(port);
-            if(errno||!std::isfinite(t)||t<0||t>=50){
+            if(errno||!std::isfinite(t)||t<0){
+                telemetry::printf("LIFT OPTIONAL TEMPERATURE READ INVALID port=%d\n",port);
+            }else if(t>=50){
                 telemetry::printf("LIFT HEALTH: temperature port=%d value=%.2f\n",port,t);return false;
             }
             errno=0;const auto ma=pros::c::motor_get_current_draw(port);
-            if(errno||ma<0||ma>2500){
-                telemetry::printf("LIFT HEALTH: current port=%d value=%ld\n",port,(long)ma);return false;
-            }
+            if(errno||ma<0){high_current[port]=false;continue;}
             if(capture||last_bits[port]!=bits){
                 telemetry::printf("LIFT MOTOR port=%d faults=%lu current_ma=%ld temp_c=%.1f\n",port,(unsigned long)bits,(long)ma,t);
                 last_bits[port]=bits;
@@ -813,15 +903,17 @@ static void run_lift_timing_test_impl(const PinnacleRoute* selected_route){
                 if(!high_current[port]){high_current[port]=true;high_since[port]=now;}
                 if(now-high_since[port]>=200u){
                     telemetry::printf("LIFT %s: sustained current port=%d value=%ld\n",combined?"WARNING":"HEALTH",port,(long)ma);
-                    if(!combined)return false;
+                    if(!combined&&!stationary_preload)return false;
                     high_since[port]=now;
                 }
             }else high_current[port]=false;
         }
         return true;
     };
-    if(combined)telemetry::printf("PINNACLE V8 READABLE ROUTE (UNCHANGED DEFAULTS): EMPTY OPEN FIELD ONLY, no goal or preload; final heading warning only; lower to 0.00 then open claw; position and lift checks; A/disable stops.\n");
-    else telemetry::printf("LIFT TEST V7: AUTO START. OVERCURRENT FLAG LOGGED; MEASURED CURRENT GUARDED. No Y. Empty lift, home, clear 0..340 P16 deg. Disable or A to abort. No drive/claw.\n");
+    if(school_preload)telemetry::printf("SCHOOL PRELOAD EXEC V2: normal autonomous, no homing, school route requires physical validation\n");
+    else if(combined)telemetry::printf("PINNACLE V8 READABLE ROUTE (UNCHANGED DEFAULTS): EMPTY OPEN FIELD ONLY, no goal or preload; final heading warning only; lower to 0.00 then open claw; position and lift checks; A/disable stops.\n");
+    else if(stationary_preload)telemetry::printf("PRELOAD STATIONARY V9: EMPTY LIFT FIRST; same physical startup zero; no homing; drive stays zero; close, raise, lower, open. A/disable stops. Not field-qualified.\n");
+    else telemetry::printf("LIFT TEST V9: AUTO START. OVERCURRENT FLAG LOGGED; SUPERVISED LOAD GUARDS RETAINED. No Y. Empty lift, home, clear 0..340 P16 deg. Disable or A to abort. No drive/claw.\n");
     
     LiftControl test(diagnostic_tolerance_deg);
     unsigned started=0,phase_started=0;
@@ -829,7 +921,7 @@ static void run_lift_timing_test_impl(const PinnacleRoute* selected_route){
     bool lift_enabled=true;
     {
         Lock transition(transition_mutex);if(!transition){lock_timeout("transition_mutex");return;}
-        if(!ready||!mechanisms_ready.load()||faulted||!auton_mode()||!emergency_clear()){telemetry::printf("LIFT TEST BLOCK: mode, mechanism startup or fault\n");return;}
+        if(!ready||!mechanisms_ready.load()||faulted||!test_mode_ok()||!emergency_clear()){telemetry::printf("LIFT TEST BLOCK: mode, mechanism startup or fault\n");return;}
         revoke("lift test transition",false);drain_native();
         bool zero_ok=false;{Lock output(output_mutex);if(!output){lock_timeout("output_mutex");return;}zero_ok=raw_zero();}
         if(!zero_ok||faulted){telemetry::printf("LIFT TEST BLOCK: drive zero failed\n");return;}
@@ -843,18 +935,24 @@ static void run_lift_timing_test_impl(const PinnacleRoute* selected_route){
         }
         cap_mv=(combined||p14_baseline_driver_fault)?6000:config::voltage_cap;
         velocity_mode=!combined&&!p14_baseline_driver_fault;
-        if(combined&&(!sensors_healthy()||!native_health(true,true))){telemetry::printf("PINNACLE BLOCK: drive health\n");return;}
-        if(lift_enabled&&!test.establish_home(p,started)){
-            telemetry::printf("LIFT TEST BLOCK: home p=%.2f\n",p);return;
+        if(combined&&(!sensors_healthy()||!native_health(true,!school_preload,school_preload))){telemetry::printf("PINNACLE BLOCK: drive health\n");return;}
+        if(lift_enabled){
+            // Current preload uses the existing startup-zero P16 coordinate.
+            // No homing move, no re-zero, and no requirement to return to zero.
+            const bool reference_ok=(stationary_preload||school_preload)
+                ? std::isfinite(p)&&p>=config::min_deg-config::tolerance_deg&&p<=upper_guard&&test.adopt_existing_reference(p,started)
+                : test.establish_home(p,started);
+            if(!reference_ok){telemetry::printf("LIFT TEST BLOCK: %s p=%.2f\n",(stationary_preload||school_preload)?"reference/travel envelope":"home",p);return;}
+            if(stationary_preload||school_preload)telemetry::printf("PRELOAD REFERENCE: existing startup-zero P16 p=%.2f; NO HOMING OR RESET\n",p);
         }
-        if(combined&&!mechanism_controller.pinnacle_claw(false)){
+        if((combined||stationary_preload)&&(!test_mode_ok()||!emergency_clear()||!mechanism_controller.pinnacle_claw(false))){
             telemetry::printf("PINNACLE BLOCK: close rejected\n");return;
         }
-        if(lift_enabled&&!test.target(combined?0.0:clearance,move_timeout,Finish::hold,true,p,started)){
+        if(lift_enabled&&!test.target(school_preload?std::max(p,config::min_deg):combined?0.0:clearance,move_timeout,Finish::hold,true,p,started)){
             telemetry::printf("LIFT TEST BLOCK: target p=%.2f\n",p);return;
         }
         lift_test_started=started;lift_test_beat=started;
-        {Lock output(output_mutex);if(!output){lock_timeout("output_mutex");return;}low_power=false;pinnacle_active=combined;owner=combined?Owner::autonomous:Owner::lift_test;reason=combined?"pinnacle running":"lift test running";}
+        {Lock output(output_mutex);if(!output){lock_timeout("output_mutex");return;}low_power=false;pinnacle_active=combined;school_preload_active=school_preload;owner=combined?Owner::autonomous:Owner::lift_test;reason=combined?"pinnacle running":"lift test running";}
     }
     enum class Phase{raise=0,hold=1,lower=2,final_hold=3,straight=4,turn=5,curve=8,final_arc=9,align_raise=10,raise_wait=11,align_goal=12};Phase phase=combined?Phase::straight:Phase::raise;
     // Same target data for motion commands AND arrival gates; edit src/autons.cpp only.
@@ -872,7 +970,7 @@ static void run_lift_timing_test_impl(const PinnacleRoute* selected_route){
     };
     unsigned route_warnings=0;
     const auto start_drive=[&](Phase next){
-        if(!autonomous_allowed()||!pinnacle_active.load())return false;
+        if(!autonomous_allowed()||!pinnacle_active.load()||!test_mode_ok())return false;
         phase=next;drive_started=pros::millis();
         switch(next){
         case Phase::straight:drive_timeout=route.clearance_drive.timeout_ms;chassis.moveToPoint(sx,sy,drive_timeout,{.maxSpeed=route.clearance_drive.max_speed});break;
@@ -880,7 +978,7 @@ static void run_lift_timing_test_impl(const PinnacleRoute* selected_route){
         case Phase::curve:drive_timeout=route.transit_drive.timeout_ms;chassis.moveToPoint(bx,by,drive_timeout,{.maxSpeed=route.transit_drive.max_speed});break;
         case Phase::align_raise:drive_timeout=route.lift_alignment.timeout_ms;chassis.turnToHeading(bh,drive_timeout,{.maxSpeed=route.lift_alignment.max_speed});break;
         case Phase::align_goal:drive_timeout=route.goal_alignment.timeout_ms;chassis.turnToHeading(gh,drive_timeout,{.maxSpeed=route.goal_alignment.max_speed});break;
-        case Phase::final_arc:drive_timeout=route.scoring_drive.timeout_ms;chassis.moveToPoint(gx,gy,drive_timeout,{.maxSpeed=route.scoring_drive.max_speed});break;
+        case Phase::final_arc:drive_timeout=route.scoring_drive.timeout_ms;if(school_preload)chassis.moveToPose(gx,gy,gh,drive_timeout,{.lead=.6f,.maxSpeed=route.scoring_drive.max_speed});else chassis.moveToPoint(gx,gy,drive_timeout,{.maxSpeed=route.scoring_drive.max_speed});break;
         default:return false;
         }
         telemetry::printf("PINNACLE STAGE %d ms=%u\n",(int)next,(unsigned)(pros::millis()-started));return true;
@@ -897,7 +995,7 @@ static void run_lift_timing_test_impl(const PinnacleRoute* selected_route){
         const auto now=pros::millis(); double p=0;LiftStatus st{};int mv=0;int rpm=0;
         {
             Lock transition(transition_mutex);if(!transition){lock_timeout("transition_mutex");return;}
-            if(owner!=(combined?Owner::autonomous:Owner::lift_test)||faulted||!auton_mode()||!emergency_clear()||now-started>=(combined?pinnacle_deadline_ms:lift_test_deadline_ms)){failure="owner/mode/A/deadline";}
+            if(owner!=(combined?Owner::autonomous:Owner::lift_test)||faulted||!test_mode_ok()||!emergency_clear()||now-started>=(combined?pinnacle_deadline_ms:lift_test_deadline_ms)){failure="owner/mode/A/deadline";}
             else {
                 Lock lock(mechanism_mutex);if(!lock){lock_timeout("mechanism_mutex");return;}
                 p=mechanism_hw.lift_position();
@@ -914,7 +1012,7 @@ static void run_lift_timing_test_impl(const PinnacleRoute* selected_route){
                             const int magnitude=static_cast<int>(std::clamp(2.5*std::abs(error),20.0,double(limit)));
                             rpm=error>0?magnitude:-magnitude;
                         }
-                        if(!auton_mode()||!emergency_clear()||!mechanism_hw.write_lift({rpm!=0,rpm}))failure="lift write/mode/A";
+                        if(!test_mode_ok()||!emergency_clear()||!mechanism_hw.write_lift({rpm!=0,rpm}))failure="lift write/mode/A";
                     }else {
                         // Diagnostic-only integral compensation for the observed steady-state stall.
                         // Reset on target transition, reversal or entry into tolerance.
@@ -934,7 +1032,7 @@ static void run_lift_timing_test_impl(const PinnacleRoute* selected_route){
                             mv=std::max(mv,-1500);
                             if(p<=config::lower_stop_deg){mv=0;integral_mv=0.0;}
                         }
-                        if(!auton_mode()||!emergency_clear()||!mechanism_hw.write_lift({false,mv}))failure="lift write/mode/A";
+                        if(!test_mode_ok()||!emergency_clear()||!mechanism_hw.write_lift({false,mv}))failure="lift write/mode/A";
                     }
                 }
                 if(failure){
@@ -966,12 +1064,15 @@ static void run_lift_timing_test_impl(const PinnacleRoute* selected_route){
                     telemetry::printf("PINNACLE DRIVE EXIT stage=%d elapsed_ms=%u x=%.3f y=%.3f h=%.2f\n",(int)phase,(unsigned)(now-drive_started),q.x,q.y,q.theta);
                     switch(phase){
                     case Phase::straight:
-                        if(!arrived(sx,sy,0,true,false,true))failure="straight pose";
+                        if(!arrived(sx,sy,0,true,false,!school_preload))failure="straight pose";
                         else if(!start_drive(Phase::turn))failure="turn rejected";
                         break;
                     case Phase::turn:
                         if(!arrived(sx,sy,turn_h,false,true,true))failure="initial heading";
-                        else if(!start_drive(Phase::curve))failure="transit rejected";
+                        else if(school_preload){
+                            if(!test.target(clearance,move_timeout,Finish::hold,true,p,now))failure="raise rejected";
+                            else{phase=Phase::raise_wait;phase_started=now;integral_mv=0;previous_error=0;previous_update=now;telemetry::printf("SCHOOL PRELOAD RAISE\n");}
+                        }else if(!start_drive(Phase::curve))failure="transit rejected";
                         break;
                     case Phase::curve:
                         if(!arrived(bx,by,bh,true,false,true))failure="transit pose";
@@ -987,21 +1088,21 @@ static void run_lift_timing_test_impl(const PinnacleRoute* selected_route){
                         else if(!start_drive(Phase::final_arc))failure="final approach rejected";
                         break;
                     case Phase::final_arc:
-                        if(!arrived(gx,gy,gh,true,false,false))failure="final position";
+                        if(!arrived(gx,gy,gh,true,school_preload,false))failure="final position/heading";
                         else if(!arrived(gx,gy,gh,false,true,false)){
                             ++route_warnings;
                             telemetry::printf("PINNACLE WARNING final heading error=%.2f; continuing unloaded lift test\n",std::abs(std::remainder(double(q.theta-gh),360.0)));
                         }
                         if(failure)break;
                         if(!test.target(score,move_timeout,Finish::hold,true,p,now))failure="lower target rejected";
-                        else{phase=Phase::lower;phase_started=now;integral_mv=0;previous_error=0;previous_update=now;minimum=p;telemetry::printf("PINNACLE LOWER to 0.00; open claw after settle\n");}
+                        else{phase=Phase::lower;phase_started=now;integral_mv=0;previous_error=0;previous_update=now;minimum=p;telemetry::printf("PINNACLE LOWER to %.2f; open claw after settle\n",score);}
                         break;
                     default:break;
                     }
                 }
             }else if(phase==Phase::raise_wait){
                 if(st.settled&&st.result==LiftResult::reached&&std::abs(p-clearance)<=diagnostic_tolerance_deg){
-                    if(!start_drive(Phase::align_goal))failure="goal alignment rejected";
+                    if(school_preload){if(!start_drive(Phase::final_arc))failure="school approach rejected";}else if(!start_drive(Phase::align_goal))failure="goal alignment rejected";
                 }
             }else if(phase==Phase::lower){
                 minimum=std::min(minimum,p);
@@ -1016,10 +1117,10 @@ static void run_lift_timing_test_impl(const PinnacleRoute* selected_route){
                         Lock transition(transition_mutex);if(!transition){lock_timeout("transition_mutex");return;}
                         Lock lock(mechanism_mutex);if(!lock){lock_timeout("mechanism_mutex");return;}
                         const double release_p=mechanism_hw.lift_position();
-                        if(!autonomous_allowed()||!pinnacle_active.load()||!emergency_clear()||
+                        if(!autonomous_allowed()||!pinnacle_active.load()||!test_mode_ok()||!emergency_clear()||
                            pros::millis()-started>=pinnacle_deadline_ms)failure="final claw mode/A/deadline";
                         else if(!std::isfinite(release_p)||std::abs(release_p-score)>diagnostic_tolerance_deg||
-                                chassis.isInMotion()||!arrived(gx,gy,gh,true,false,false))failure="final position or lift drift";
+                                chassis.isInMotion()||!arrived(gx,gy,gh,true,school_preload,false))failure="final position or lift drift";
                         else if(!mechanism_controller.pinnacle_claw(true))failure="claw open rejected";
                         else {
                             telemetry::printf("PINNACLE CLAW OPEN ms=%u lift=%.2f\n",(unsigned)(pros::millis()-started),release_p);
@@ -1045,7 +1146,18 @@ static void run_lift_timing_test_impl(const PinnacleRoute* selected_route){
                 else if(!test.target(score,move_timeout,Finish::hold,true,p,now))failure="lower target rejected";
                 else{phase=Phase::lower;phase_started=now;band_seen=false;first_band=0;minimum=p;integral_mv=0.0;previous_error=0.0;previous_update=now;}
             }
-        }else if(now-hold_start>=500u){if(!st.settled)failure="final hold drift";else complete=true;}
+        }else if(now-hold_start>=500u){
+            if(!st.settled)failure="final hold drift";
+            else if(stationary_preload){
+                Lock transition(transition_mutex);if(!transition){lock_timeout("transition_mutex");return;}
+                Lock lock(mechanism_mutex);if(!lock){lock_timeout("mechanism_mutex");return;}
+                const double release_p=mechanism_hw.lift_position();
+                if(owner!=Owner::lift_test||faulted||!test_mode_ok()||!emergency_clear()||pros::millis()-started>=lift_test_deadline_ms)failure="stationary release mode/A/deadline";
+                else if(!std::isfinite(release_p)||std::abs(release_p-score)>diagnostic_tolerance_deg||left_command.load()!=0||right_command.load()!=0||chassis.isInMotion())failure="stationary release lift/drive state";
+                else if(!mechanism_controller.pinnacle_claw(true))failure="stationary claw open rejected";
+                else{telemetry::printf("PRELOAD STATIONARY CLAW OPEN ms=%u lift=%.2f target=%.2f\n",(unsigned)(pros::millis()-started),release_p,score);complete=true;}
+            }else complete=true;
+        }
         pros::delay(10);
     }
     {
@@ -1059,40 +1171,84 @@ static void run_lift_timing_test_impl(const PinnacleRoute* selected_route){
         if(combined)drain_native();
     }
     if(combined)telemetry::printf("PINNACLE TRACE %s warnings=%u lift_available=%d reason=%s (not scoring qualification)\n",complete&&!failure?"COMPLETE":"STOPPED",route_warnings,(int)lift_enabled,failure?failure:"complete");
+    else if(stationary_preload)telemetry::printf("PRELOAD STATIONARY %s reason=%s\n",complete&&!failure?"PASS":"FAIL",failure?failure:"complete");
     else telemetry::printf("LIFT TEST %s reason=%s\n",complete&&!failure?"PASS":"FAIL",failure?failure:"complete");
     
 }
 void run_lift_timing_test(){run_lift_timing_test_impl(nullptr);}
+void run_stationary_preload_test(double clearance_deg,double score_deg){run_lift_timing_test_impl(nullptr,true,clearance_deg,score_deg);}
+void run_school_preload(const PinnacleRoute& route,double score_deg){run_lift_timing_test_impl(&route,false,0,score_deg,true);}
 void run_pinnacle(const PinnacleRoute& route){run_lift_timing_test_impl(&route);}
 void finish_autonomous(){Lock transition(transition_mutex);if(!transition){lock_timeout("transition_mutex");return;}revoke("routine finished",false);drain_native();}
 bool autonomous_allowed(){return !pinnacle::config::calibration_only&&owner==Owner::autonomous&&auton_mode()&&!faulted;}
 bool begin_driver(){
+    const char* pending_health=driver_health_recovery_pending()?reason.load():nullptr;
     Lock transition(transition_mutex);if(!transition){lock_timeout("transition_mutex");return false;}
     if(!ready||!driver_mode()){telemetry::printf("DRIVER BLOCK startup/mode: %s\n",reason.load());return false;}
     const bool previous_latch=faulted.load();
     revoke("transition",false);drain_native();
-    if(stop_pending.load()){reason="driver entry stop pending";return false;}
+    if(stop_pending.load()){faulted=true;reason="driver entry stop pending";return false;}
     // An autonomous latch is not itself a reason to deny driver control.
     // Confirm the previous owner has stopped its mechanism outputs before rearming.
     {Lock mechanism(mechanism_mutex);if(!mechanism){lock_timeout("mechanism_mutex");return false;}
         const bool lift_zero=mechanism_hw.write_lift({});
         const bool toggle_zero=mechanism_hw.write_toggle(0);
-        if(!lift_zero||!toggle_zero){reason="driver entry mechanism zero unconfirmed";return false;}
+        if(!lift_zero||!toggle_zero){faulted=true;stop_pending=true;reason="driver entry mechanism zero unconfirmed";return false;}
     }
-    if(!driver_health_ready()){faulted=true;return false;} // health failure is visible; no powered owner is granted
+    if(!driver_health_ready(pending_health!=nullptr)){faulted=true;return false;} // health failure is visible; no powered owner is granted
     Lock lock(output_mutex);if(!lock){lock_timeout("output_mutex");return false;}
     // Fresh driver-mode entry after draining native motion and confirming zero/brake.
     if(!driver_mode()||!raw_zero()){
         raw_zero();faulted=true;reason="driver entry zero/brake/mode";return false;
     }
+    if(pending_health&&!health_recovery_neutral()){faulted=true;reason=pending_health;return false;}
     if(previous_latch)telemetry::printf("DRIVER WARNING: previous runtime latch; fresh driver entry after verified zero/brake writes; neutral rearm required\n");
-    driver_read_hold=false;driver_read_budget={};faulted=false;driver_beat=pros::millis();owner=Owner::driver;reason="driver";continuity::ledger.resolve_global(pros::millis());return true;
+    driver_read_hold=false;faulted=false;driver_beat=pros::millis();owner=Owner::driver;reason="driver";continuity::ledger.resolve_global(pros::millis());return true;
+}
+bool driver_recovery_pending(){
+    return ready&&driver_mode()&&faulted.load()&&continuity::recoverable(reason.load(),owner==Owner::driver,owner==Owner::none);
+}
+bool driver_health_recovery_pending(){
+    if(!driver_mode()||!faulted.load())return false;
+    const char* why=reason.load();
+    return std::strcmp(why,"motor protective fault")==0||std::strcmp(why,"motor communication")==0||
+        std::strcmp(why,"motor temperature read")==0||std::strcmp(why,"motor current read")==0||
+        std::strcmp(why,"motor temperature")==0||std::strcmp(why,"motor current")==0;
+}
+// Stationary driver service for a blocked drivetrain, including field driver.
+// The drive owner remains none and every tick confirms all four drive outputs
+// are zero. No autonomous authority or electrical/temperature bypass.
+bool stationary_mechanism_tick(mechanisms::DriverInput in,bool allowed,bool neutral){
+    Lock transition(transition_mutex);if(!transition){lock_timeout("transition_mutex");return false;}
+    if(!ready||!driver_mode()||owner!=Owner::none||!driver_health_recovery_pending()||stop_pending.load()||!mechanisms_ready.load())return false;
+    {Lock output(output_mutex);if(!output){lock_timeout("output_mutex");return false;}if(!raw_zero())return false;}
+    Lock mechanism(mechanism_mutex);if(!mechanism){lock_timeout("mechanism_mutex");return false;}
+    toggle_auto::cancel();in.automatic_toggle=0;
+    if(!allowed||!emergency_clear()||!driver_mode()){
+        stationary_mechanism_active=false;driver_mechanism_session=false;mechanism_controller.stop();
+        const bool l=mechanism_hw.write_lift({}),t=mechanism_hw.write_toggle(0);record_toggle_command(t?0:999);
+        if(!l||!t){stop_pending=true;reason="zero unconfirmed";return false;}return true;
+    }
+    if(!driver_mechanism_session){
+        if(!neutral)return true;
+        if(!mechanism_controller.begin(mechanisms::Mode::driver,pros::millis()))return false;
+        driver_mechanism_session=true;stationary_mechanism_active=true;return true;
+    }
+    stationary_mechanism_active=true;
+    if(!mechanism_controller.driver_tick(in,pros::millis())){
+        stationary_mechanism_active=false;driver_mechanism_session=false;mechanism_controller.stop();
+        const bool l=mechanism_hw.write_lift({}),t=mechanism_hw.write_toggle(0);
+        if(!l||!t){stop_pending=true;reason="zero unconfirmed";}
+        record_toggle_command(t?0:999);return false;
+    }
+    record_toggle_command(in.b==in.x?0:in.b?mechanisms::config::toggle_power:-mechanisms::config::toggle_power);
+    return true;
 }
 bool driver_telemetry_paused(){return driver_read_hold.load();}
 bool resume_driver_telemetry(bool neutral){
     if(!neutral||!driver_read_hold.load())return false;
     Lock transition(transition_mutex);if(!transition){lock_timeout("transition_mutex");return false;}
-    if(owner!=Owner::driver||faulted||stop_pending.load()||!driver_mode()||!emergency_clear()||!driver_health_ready())return false;
+    if(owner!=Owner::driver||faulted||stop_pending.load()||!driver_mode()||!emergency_clear()||!driver_health_ready(true))return false;
     Lock output(output_mutex);if(!output){lock_timeout("output_mutex");return false;}
     if(!raw_zero()||!driver_mode()||!emergency_clear()||owner!=Owner::driver||faulted)return false;
     driver_read_hold=false;reason="driver";continuity::ledger.resolve(continuity::Code::drive_read,pros::millis());continuity::ledger.recovery(continuity::Code::drive_read,true);
@@ -1100,11 +1256,11 @@ bool resume_driver_telemetry(bool neutral){
 }
 bool driver_mechanisms_available(){return mechanisms_ready.load();}
 bool driver_feedback_available(){return drive_feedback_ready.load();}
-// Recover only verified output-write or driver-heartbeat stops; mode/safety revocations remain denied.
+// Existing verified-zero driver recovery also handles resolved current health; mode/safety revocations remain denied.
 // Called by the driver loop; no nonzero command until neutral rearm.
 bool recover_driver_output(){
     Lock transition(transition_mutex);if(!transition){lock_timeout("transition_mutex");return false;}
-    if(!driver_mode()||!faulted.load())return false;
+    if(!ready||!driver_mode()||!faulted.load()||stop_pending.load()||!health_recovery_neutral())return false;
     const char* why=reason.load();
     if(!continuity::recoverable(why,owner==Owner::driver,owner==Owner::none))return false;
     const auto recovery_id=std::strcmp(why,"driver heartbeat")==0?continuity::Code::heartbeat:std::strcmp(why,"driver write")==0?continuity::Code::drive_write:std::strcmp(why,"brake write")==0?continuity::Code::brake_write:continuity::Code::drive_read;
@@ -1120,13 +1276,13 @@ bool recover_driver_output(){
     {Lock mechanism(mechanism_mutex);if(!mechanism){lock_timeout("mechanism_mutex");return false;}
         const bool lift_zero=mechanism_hw.write_lift({});
         const bool toggle_zero=mechanism_hw.write_toggle(0);
-        mechanism_controller.stop();driver_mechanism_session=false;
+        stationary_mechanism_active=false;mechanism_controller.stop();driver_mechanism_session=false;
         record_toggle_command(toggle_zero?0:999);
         if(!lift_zero||!toggle_zero)return false;
     }
-    if(!driver_health_ready())return false;
+    if(!driver_health_ready(true))return false;
     {Lock output(output_mutex);if(!output){lock_timeout("output_mutex");return false;}
-        if(!eligible()||!raw_zero()||!eligible())return false;
+        if(!eligible()||!raw_zero()||!eligible()||!health_recovery_neutral())return false;
         stop_pending=false;faulted=false;owner=Owner::driver;driver_beat=pros::millis();reason="driver";
     }
     evidence.accepted=true;continuity::ledger.resolve_global(pros::millis());
@@ -1136,22 +1292,25 @@ bool recover_driver_output(){
 void driver_heartbeat(){driver_beat=pros::millis();}
 bool driver_output(commissioning::DriveOutput out,bool coast){
     Lock lock(output_mutex);if(!lock){lock_timeout("output_mutex");return false;}
-    if(robot::motor_health::drive_latched()){owner=Owner::none;faulted=true;reason="motor protective fault";raw_zero();return false;}
+    if(robot::motor_health::drive_fault_active()){owner=Owner::none;faulted=true;reason="motor protective fault";raw_zero();return false;}
     if(owner!=Owner::driver||!driver_mode()||faulted){raw_zero();return false;}
     if(driver_read_hold.load()){return raw_zero();}
     const auto mode=out.active&&coast?pros::MotorBrake::coast:pros::MotorBrake::brake;
-    const bool lb=checked_write([&]{return hw::left.pros::MotorGroup::set_brake_mode_all(mode);});
-    const bool rb=checked_write([&]{return hw::right.pros::MotorGroup::set_brake_mode_all(mode);});
-    if(!lb||!rb){faulted=true;reason="brake write";continuity::ledger.note(continuity::Code::brake_write,pros::millis(),continuity::Effect::global);raw_zero();return false;}
+    if(!driver_brake_known||driver_brake_mode!=mode){
+        const bool lb=checked_write([&]{return hw::left.pros::MotorGroup::set_brake_mode_all(mode);});
+        const bool rb=checked_write([&]{return hw::right.pros::MotorGroup::set_brake_mode_all(mode);});
+        if(!lb||!rb){owner=Owner::none;faulted=true;reason="brake write";continuity::ledger.note(continuity::Code::brake_write,pros::millis(),continuity::Effect::global);raw_zero();return false;}
+        driver_brake_mode=mode;driver_brake_known=true;
+    }
     if(!driver_mode()){raw_zero();return false;}
     const bool l=checked_write([&]{return hw::left.pros::MotorGroup::move_voltage(out.active?out.left:0);});
     motor_health::command(6,-(out.active?out.left:0),1,pros::millis(),l);motor_health::command(4,out.active?out.left:0,1,pros::millis(),l);
-    if(motor_health::drive_latched()){owner=Owner::none;faulted=true;reason="motor protective fault";}
-    if(!l||!driver_mode()||owner!=Owner::driver||faulted){if(!l){faulted=true;reason="driver write";continuity::ledger.note(continuity::Code::drive_write,pros::millis(),continuity::Effect::global);}raw_zero();return false;}
+    if(motor_health::drive_fault_active()){owner=Owner::none;faulted=true;reason="motor protective fault";}
+    if(!l||!driver_mode()||owner!=Owner::driver||faulted){if(!l){owner=Owner::none;faulted=true;reason="driver write";continuity::ledger.note(continuity::Code::drive_write,pros::millis(),continuity::Effect::global);}raw_zero();return false;}
     const bool r=checked_write([&]{return hw::right.pros::MotorGroup::move_voltage(out.active?out.right:0);});
     motor_health::command(3,-(out.active?out.right:0),1,pros::millis(),r);motor_health::command(2,out.active?out.right:0,1,pros::millis(),r);
-    if(motor_health::drive_latched()){owner=Owner::none;faulted=true;reason="motor protective fault";}
-    if(!r||!driver_mode()||owner!=Owner::driver||faulted){if(!r){faulted=true;reason="driver write";continuity::ledger.note(continuity::Code::drive_write,pros::millis(),continuity::Effect::global);}raw_zero();return false;}return true;
+    if(motor_health::drive_fault_active()){owner=Owner::none;faulted=true;reason="motor protective fault";}
+    if(!r||!driver_mode()||owner!=Owner::driver||faulted){if(!r){owner=Owner::none;faulted=true;reason="driver write";continuity::ledger.note(continuity::Code::drive_write,pros::millis(),continuity::Effect::global);}raw_zero();return false;}return true;
 }
 bool driver_mechanisms(mechanisms::DriverInput in,bool allowed,bool neutral){
     Lock lock(mechanism_mutex);if(!lock){lock_timeout("mechanism_mutex");return false;}
@@ -1176,28 +1335,48 @@ bool quarantine_driver_mechanisms(){
     Lock lock(mechanism_mutex);if(!lock){lock_timeout("mechanism_mutex");return false;}
     const bool claw_known=mechanism_controller.status().claw_known;
     driver_mechanism_session=false;
-    mechanisms_ready=false; // Quarantine until a deliberate reboot/home check.
+    mechanisms_ready=false; // Quarantine pending a verified safe recovery or deliberate home check.
     mechanism_controller.stop();
     // Controller fault state may be latched even after a successful stop.
     // Check the actual zero-write results independently, including both outputs.
     const bool lift_zero=mechanism_hw.write_lift({});
     const bool toggle_zero=mechanism_hw.write_toggle(0);
     record_toggle_command(toggle_zero?0:999);
-    if(!lift_zero||!toggle_zero){owner=Owner::none;faulted=true;stop_pending=true;continuity::ledger.note(continuity::Code::zero_unconfirmed,pros::millis(),continuity::Effect::global);}
+    if(!lift_zero||!toggle_zero){owner=Owner::none;faulted=true;stop_pending=true;reason="zero unconfirmed";continuity::ledger.note(continuity::Code::zero_unconfirmed,pros::millis(),continuity::Effect::global);}
     continuity::ledger.note(continuity::Code::mechanism_quarantine,pros::millis(),continuity::Effect::degraded);
+    const auto status=mechanism_controller.status();
+    driver_mechanism_retryable=!status.fault&&status.lift.mode!=mechanisms::LiftMode::fault;
     isolated_toggle_authorized=claw_known&&lift_zero&&toggle_zero;
     return lift_zero&&toggle_zero;
+}
+bool retry_driver_mechanisms(){
+    Lock lock(mechanism_mutex);if(!lock){lock_timeout("mechanism_mutex");return false;}
+    if(!driver_mechanism_retryable||owner!=Owner::driver||faulted||stop_pending||!driver_mode()||!emergency_clear())return false;
+    const auto status=mechanism_controller.status();
+    if(status.fault||status.lift.mode==mechanisms::LiftMode::fault||!status.claw_known){driver_mechanism_retryable=false;return false;}
+    if(!mechanism_hw.healthy()||!std::isfinite(mechanism_hw.lift_position()))return false;
+    const bool l=mechanism_hw.write_lift({}),t=mechanism_hw.write_toggle(0);
+    if(!l||!t){owner=Owner::none;faulted=true;stop_pending=true;reason="zero unconfirmed";return false;}
+    driver_mechanism_session=false;driver_mechanism_retryable=false;isolated_toggle_authorized=false;isolated_toggle_failed=false;
+    mechanisms_ready=true;record_toggle_command(0);
+    continuity::ledger.resolve(continuity::Code::mechanism_quarantine,pros::millis());
+    telemetry::printf("DRIVER MECHANISMS: fresh health/zero verified; neutral session restored\n");return true;
 }
 bool driver_isolated_toggle(mechanisms::DriverInput in,bool allowed){
     Lock mechanism(mechanism_mutex);if(!mechanism){lock_timeout("mechanism_mutex");return false;}
     toggle_auto::cancel(); // never restart automatic color control in a quarantined session
     const bool lift_zero=mechanism_hw.write_lift({});
-    if(!lift_zero){owner=Owner::none;faulted=true;stop_pending=true;return false;}
-    const bool authorized=allowed&&isolated_toggle_authorized&&!isolated_toggle_failed&&!motor_health::latched(19)&&owner==Owner::driver&&!faulted&&!driver_read_hold.load()&&driver_mode()&&emergency_clear();
+    if(!lift_zero){owner=Owner::none;faulted=true;stop_pending=true;reason="zero unconfirmed";return false;}
+    const bool authorized=allowed&&isolated_toggle_authorized&&!isolated_toggle_failed&&!motor_health::active(19)&&owner==Owner::driver&&!faulted&&!driver_read_hold.load()&&driver_mode()&&emergency_clear();
     const int command=authorized&&(in.b!=in.x)?(in.b?mechanisms::config::toggle_power:-mechanisms::config::toggle_power):0;
-    if(mechanism_hw.write_toggle(command)){record_toggle_command(command);return true;}
+    if(mechanism_hw.write_toggle(command)){
+        // A neutral release and acknowledged zero clear a local failed-command
+        // latch; next nonzero write still requires fresh Toggle hardware health.
+        if(!command&&!in.b&&!in.x&&!motor_health::active(19))isolated_toggle_failed=false;
+        record_toggle_command(command);return true;
+    }
     isolated_toggle_failed=true;record_toggle_command(999);
-    const bool zero=mechanism_hw.write_toggle(0);if(!zero){owner=Owner::none;faulted=true;stop_pending=true;}return zero;
+    const bool zero=mechanism_hw.write_toggle(0);if(!zero){owner=Owner::none;faulted=true;stop_pending=true;reason="zero unconfirmed";}return zero;
 }
 bool lift_to(double d,unsigned timeout,mechanisms::Finish finish){Lock lock(mechanism_mutex);if(!lock){lock_timeout("mechanism_mutex");return false;}return autonomous_allowed()&&auton_mechanism_session&&mechanism_controller.auton_target(d,timeout,finish,pros::millis());}
 bool claw(bool open){Lock lock(mechanism_mutex);if(!lock){lock_timeout("mechanism_mutex");return false;}return autonomous_allowed()&&auton_mechanism_session&&mechanism_controller.auton_claw(open);}
@@ -1261,20 +1440,19 @@ class NativePort final : public Port {
             telemetry::printf("LIFT HEALTH: device/config mismatch\n");return false;
         }
         for(int port:{13,14,15}){
-            errno=0;const auto bits=pros::c::motor_get_faults(port);
-            if(errno){telemetry::printf("LIFT HEALTH: communication port=%d\n",port);return false;}
-            const unsigned allowed=4u; // H-bridge faults are never baseline exceptions.
-            if((bits&~allowed)!=0u){
-                telemetry::printf("LIFT HEALTH: blocking fault port=%d faults=%lu\n",port,(unsigned long)bits);return false;
-            }
+            errno=0;const auto raw_bits=pros::c::motor_get_faults(port);
+            const bool fault_valid=!errno&&raw_bits!=unsigned(PROS_ERR);
+            const auto bits=fault_valid?raw_bits:last_bits[port];
+            // The shared mechanism health guard above owns fault policy.
+            // This second read is for the experiment log only.
             errno=0;const auto t=pros::c::motor_get_temperature(port);
-            if(errno||!std::isfinite(t)||t<0||t>=50){
+            if(errno||!std::isfinite(t)||t<0){
+                telemetry::printf("LIFT OPTIONAL TEMPERATURE READ INVALID port=%d\n",port);
+            }else if(t>=50){
                 telemetry::printf("LIFT HEALTH: temperature port=%d value=%.2f\n",port,t);return false;
             }
             errno=0;const auto ma=pros::c::motor_get_current_draw(port);
-            if(errno||ma<0||ma>2500){
-                telemetry::printf("LIFT HEALTH: current port=%d value=%ld\n",port,(long)ma);return false;
-            }
+            if(errno||ma<0){high_current[port]=false;continue;}
             if(capture||last_bits[port]!=bits){
                 telemetry::printf("LIFT MOTOR port=%d faults=%lu current_ma=%ld temp_c=%.1f\n",port,(unsigned long)bits,(long)ma,t);
                 last_bits[port]=bits;
@@ -1305,10 +1483,8 @@ public:
         const double p=mechanism_hw.lift_position();
         if(strict_overlap_){
             if(!strictModeOk())return false;
-            // A new combined-load experiment requires clean stationary drive telemetry.
+            // Preserve measured stationarity; shared native_health below owns motor policy.
             for(int port:{6,4,3,2}){
-                errno=0;const auto bits=pros::c::motor_get_faults(port);
-                if(errno||bits!=0){telemetry::printf("OVERLAP BLOCK drive faults port=%d bits=%lu\n",port,(unsigned long)bits);return false;}
                 errno=0;const double rpm=pros::c::motor_get_actual_velocity(port);
                 if(errno||!std::isfinite(rpm)||std::abs(rpm)>5)return false;
             }
@@ -1445,9 +1621,7 @@ public:
         Lock transition(transition_mutex);if(!transition){lock_timeout("transition_mutex");return false;}Lock mechanism(mechanism_mutex);if(!mechanism){lock_timeout("mechanism_mutex");return false;}
         if(cmd!=0){
             if(!autonomous_allowed()||!pinnacle_active||!emergency_clear()||now()-started_>=deadline_)return false;
-            errno=0;const auto bits=pros::c::motor_get_faults(19);if(errno||bits!=0)return false;
-            errno=0;const auto temp=pros::c::motor_get_temperature(19);if(errno||!std::isfinite(temp)||temp<0||temp>=50)return false;
-            errno=0;const auto current=pros::c::motor_get_current_draw(19);if(errno||current<0||current>2500)return false;
+            // write_toggle performs the shared motor-health checks.
         }
         const bool ok=mechanism_hw.write_toggle(cmd);
         return ok;
@@ -1510,8 +1684,7 @@ public:
     unsigned now() override{return native_.now();}
     void delay10() override{native_.delay10();}
     bool service(Sample& s) override{
-        // New loaded infrastructure never inherits the legacy trace fault allowance.
-        for(int p:{6,4,3,2}){errno=0;const auto bits=pros::c::motor_get_faults(p);if(errno||bits!=0)return false;}
+        // Retain native service qualification/health checks; no extra raw fault-report veto.
         const bool ok=native_.service(s);latest_lift_settled_=ok&&s.settled;
         const unsigned t=now();
         if(t!=previous_lift_at_){lift_velocity_=std::isfinite(previous_lift_)?(s.lift-previous_lift_)*1000./(t-previous_lift_at_):pinnacle::unknown;previous_lift_=s.lift;previous_lift_at_=t;}

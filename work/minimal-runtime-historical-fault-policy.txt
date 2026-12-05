@@ -1,0 +1,7 @@
+        if((bits&~7u)!=0u||(thermal_flag&&!warm)){
+            if(capture && port==14 && (bits&2u)!=0u && (bits&~6u)==0u){
+            if(port==14 && (bits&2u)==0u && p14_baseline_driver_fault){
+            const unsigned allowed=4u|((port==14&&p14_baseline_driver_fault)?2u:0u);
+            if(capture && port==14 && (bits&2u)!=0u && (bits&~6u)==0u){
+            if(port==14 && (bits&2u)==0u && p14_baseline_driver_fault){
+            const unsigned allowed=4u|((port==14&&p14_baseline_driver_fault)?2u:0u);

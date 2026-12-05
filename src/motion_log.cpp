@@ -118,10 +118,10 @@ void draw_motor_screen(){
     using pros::screen::print;namespace mh=robot::motor_health;
     pros::screen::set_pen(0);pros::screen::fill_rect(0,0,479,271);pros::screen::set_pen(0x22DDCC);
     print(pros::E_TEXT_MEDIUM,6,3,"2474V MOTORS                 BACK");
-    print(pros::E_TEXT_SMALL,6,27,"PORT F=current L=latched DECODE / AVAIL / RECOVERY");
-    for(unsigned i=0;i<mh::ports.size();++i){mh::Sample m;const bool have=mh::read(i,m);const bool fresh=have&&pros::millis()-m.ms<=1000;const auto d=mh::classify(m,i<4?65:50);pros::screen::set_pen(mh::latched(mh::ports[i])?0xFF7755:0xBBEEDD);
+    print(pros::E_TEXT_SMALL,6,27,"PORT F=current H=history DECODE / AVAIL / RECOVERY");
+    for(unsigned i=0;i<mh::ports.size();++i){mh::Sample m;const bool have=mh::read(i,m);const bool fresh=have&&pros::millis()-m.ms<=1000;const auto d=mh::classify(m,i<4?65:50);pros::screen::set_pen(mh::active(mh::ports[i])?0xFF7755:0xBBEEDD);
         if(!fresh){print(pros::E_TEXT_SMALL,6,45+22*i,"P%-2d --     NO FRESH DATA   UNKNOWN",mh::ports[i]);continue;}
-        print(pros::E_TEXT_SMALL,6,45+22*i,"P%-2u F%02X L%02X %-13.13s %-12.12s %s",m.port,m.faults,mh::latched_fault_mask[i].load(),!m.device||m.errors&1?"NO DATA":mh::fault_name(m.faults),mh::state_name(mh::latched(m.port)?mh::State::repair_latched:d.state),mh::latched(m.port)?"REPAIR":i<4&&robot::driver_telemetry_paused()?"NEUTRAL":d.state==mh::State::telemetry?"WAIT READ":mh::read_errors[i].load()?"RECOVERED":"READY");
+        print(pros::E_TEXT_SMALL,6,45+22*i,"P%-2u F%02X H%02X %-13.13s %-12.12s %s",m.port,m.faults,mh::fault_history_mask[i].load(),!m.device||m.errors&1?"NO DATA":mh::fault_name(m.faults),mh::state_name(d.state),d.electrical?"STOP ACTIVE":i<4&&robot::driver_telemetry_paused()?"NEUTRAL":d.state==mh::State::telemetry?"WAIT READ":mh::read_errors[i].load()?"RECOVERED":"READY");
     }
     pros::screen::set_pen(0xAAAAAA);print(pros::E_TEXT_SMALL,6,227,"T=hot HB=bridge OC=current BOC=bridge current ?=unknown");print(pros::E_TEXT_SMALL,6,240,"%s",robot::driver_telemetry_paused()?"DRIVE READ HOLD: fresh health + neutral required":"Tap header for pose. Reduced drive: UNQUALIFIED/OFF.");
 }
@@ -136,7 +136,7 @@ void screen_service(void*){
         if(redraw&&!motor_page){
             Recovery event;if(recovery_mailbox.read(event))std::snprintf(frame.recovery,sizeof(frame.recovery),"%s",event.text);
             draw_screen(frame);pros::screen::set_pen(0);pros::screen::fill_rect(0,254,479,271);
-            if(std::strcmp(frame.mode,"CALIBRATION")==0&&frame.session){
+            if((std::strcmp(frame.mode,"CALIBRATION")==0||std::strcmp(frame.mode,"PASSIVE CAL")==0)&&frame.session){
                 const char* labels[]{"GUIDED","FREE","RETRY","UNDO","REVIEW","RESET"};pros::screen::set_pen(0x55DDDD);
                 for(int i=0;i<6;++i)pros::screen::print(pros::E_TEXT_SMALL,i*80+3,255,"%s",labels[i]);
             }
@@ -146,7 +146,7 @@ void screen_service(void*){
         const auto touch=pros::screen::touch_status();
         const bool down=touch.touch_status==pros::E_TOUCH_PRESSED||touch.touch_status==pros::E_TOUCH_HELD;
         if(down&&!down_before&&touch.x>=300&&touch.y>=0&&touch.y<=26){motor_page=!motor_page;if(!motor_page){pros::screen::set_pen(0);pros::screen::fill_rect(0,0,479,271);draw_screen(frame);seen=0;}}
-        if(!motor_page&&down&&!down_before&&touch.x>=0&&touch.x<480&&touch.y>=254&&touch.y<=271&&std::strcmp(frame.mode,"CALIBRATION")==0&&frame.session){const int actions[]{1,2,4,3,6,5};rapid::post_ui_action(frame.session,actions[touch.x/80]);}
+        if(!motor_page&&down&&!down_before&&touch.x>=0&&touch.x<480&&touch.y>=254&&touch.y<=271&&(std::strcmp(frame.mode,"CALIBRATION")==0||std::strcmp(frame.mode,"PASSIVE CAL")==0)&&frame.session){const int actions[]{1,2,4,3,6,5};rapid::post_ui_action(frame.session,actions[touch.x/80]);}
         down_before=down;
         pros::delay(200);
     }

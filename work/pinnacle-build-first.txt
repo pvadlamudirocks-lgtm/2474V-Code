@@ -1,0 +1,12 @@
+      0 [main] make (37024) C:\Users\vadla\AppData\Roaming\Code\User\globalStorage\sigbots.pros\install\pros-toolchain-windows\usr\bin\make.exe: *** fatal error - NtCreateDirectoryObject(\BaseNamedObjects\msys-2.0S5-4d1f064d274ff599): 0xC0000022
+ERROR - pros.cli.build:make - Failed to make project: Exit Code 3221225794 - pros-cli version:3.5.6
+PROS-CLI Version:  3.5.6
+PROS-Kernel Version: 4.2.1
+Something went wrong while sending analytics!
++- Error ---------------------------------------------------------------------+
+| Failed to build                                                             |
++-----------------------------------------------------------------------------+
+                                                                               
+WARNING - urllib3.connectionpool:urlopen - Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x00000165E4454C40>: Failed to resolve 'sentry.io' ([Errno 11001] getaddrinfo failed)")': /api/1226033/envelope/ - pros-cli version:3.5.6
+WARNING - urllib3.connectionpool:urlopen - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x00000165E4454DF0>: Failed to resolve 'sentry.io' ([Errno 11001] getaddrinfo failed)")': /api/1226033/envelope/ - pros-cli version:3.5.6
+WARNING - urllib3.connectionpool:urlopen - Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x00000165E4454FA0>: Failed to resolve 'sentry.io' ([Errno 11001] getaddrinfo failed)")': /api/1226033/envelope/ - pros-cli version:3.5.6

@@ -1,0 +1,29 @@
+Cleaning project
+Creating cold package with LemLib,libc,liblvgl,libm,libpros [OK]
+Stripping cold package  [DONE]
+Section sizes:
+   text	   data	    bss	  total	    hex	filename
+2.23MB  6.39KB  57.24MB  59.47MB 3b76fa6 bin/cold.package.elf
+Compiled src/auton_commands.cpp [OK]
+Compiled src/autons.cpp [OK]
+Compiled src/chassis.cpp [OK]
+Compiled src/driver_control.cpp [OK]
+Compiled src/driver_pros_adapter.cpp [OK]
+Compiled src/driver_runtime.cpp [OK]
+Compiled src/lift_control.cpp [OK]
+Compiled src/main.cpp [OK]
+Compiled src/mechanisms.cpp [OK]
+Compiled src/mechanisms_pros_adapter.cpp [OK]
+Compiled src/motion_log.cpp [OK]
+Compiled src/pinnacle_executor.cpp [OK]
+Compiled src/pinnacle_logger.cpp [OK]
+Compiled src/pinnacle_offline.cpp [OK]
+Compiled src/robot_runtime.cpp [OK]
+ASSET bin/static/example.txt.o
+Adding timestamp [OK]
+Linking hot project with ./bin/cold.package.elf and LemLib,libc,liblvgl,libm,libpros [OK]
+Section sizes:
+   text	   data	    bss	  total	    hex	filename
+37.75KB  28.00B  46.01MB  46.04MB 2e09c37 bin/hot.package.elf
+Creating cold package binary for VEX EDR V5 [DONE]
+Creating bin/hot.package.bin for VEX EDR V5 [DONE]

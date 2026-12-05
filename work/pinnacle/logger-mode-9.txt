@@ -1,0 +1,21 @@
+CAL_PROMPT,session=1,trial=1,mode=raise_unloaded,next=motion_start,R2_or_Space,c_cancel,r_retry
+CAL_SAMPLE,1,1,0,0,valid=1,stationary=0,x=0.0000,y=0.0000,h=0.000,lift=0.000,claw_command=0,claw_observed=unknown,p5=123,p7=123,imu=0.000,p16=123,raw_errors=0/0/0/0,rpm=100.00/100.00/100.00/100.00,rpm_stationary_valid=0,lift_command_target=nan,raw_read_end_ms=0
+CAL_RANGE,1,1,0,port=8,ms=0,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=0
+CAL_RANGE,1,1,0,port=9,ms=0,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=0
+CAL_RANGE,1,1,0,port=10,ms=0,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=0
+CAL_EVENT,1,1,0,ms=0,name=motion_start,accepted=1,human_marker=1
+CAL_PROMPT,session=1,trial=1,mode=raise_unloaded,next=human_observed_complete,R2_or_Space,c_cancel,r_retry
+CAL_POSE ms=100 x=0.000 y=2.000 h=0.00 lift=0.00 valid=1
+CAL_SAMPLE,1,1,1,100,valid=1,stationary=0,x=0.0000,y=2.0000,h=0.000,lift=0.000,claw_command=0,claw_observed=unknown,p5=123,p7=123,imu=0.000,p16=123,raw_errors=0/0/0/0,rpm=100.00/100.00/100.00/100.00,rpm_stationary_valid=0,lift_command_target=nan,raw_read_end_ms=100
+CAL_RANGE,1,1,1,port=8,ms=100,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=100
+CAL_RANGE,1,1,1,port=9,ms=100,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=100
+CAL_RANGE,1,1,1,port=10,ms=100,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=100
+CAL_EVENT,1,1,1,ms=100,name=human_observed_complete,accepted=1,human_marker=1
+CAL_RELATIVE,1,1,forward=2.0000,right=0.0000,dh=0.000,straight=1,positive_backoff=-2.0000,elapsed_ms=100,moving_event=1
+CAL_PROMPT,session=1,trial=1,mode=raise_unloaded,next=complete_retry_for_next_trial,R2_or_Space,c_cancel,r_retry
+CAL_PROMPT,session=2,trial=2,mode=raise_unloaded,next=motion_start,R2_or_Space,c_cancel,r_retry
+CAL_POSE ms=3000 x=0.000 y=0.000 h=0.00 lift=0.00 valid=1
+CAL_SAMPLE,2,2,0,3000,valid=1,stationary=0,x=0.0000,y=0.0000,h=0.000,lift=0.000,claw_command=0,claw_observed=unknown,p5=123,p7=123,imu=0.000,p16=123,raw_errors=0/0/0/0,rpm=100.00/100.00/100.00/100.00,rpm_stationary_valid=0,lift_command_target=nan,raw_read_end_ms=3000
+CAL_RANGE,2,2,0,port=8,ms=3000,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=3000
+CAL_RANGE,2,2,0,port=9,ms=3000,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=3000
+CAL_RANGE,2,2,0,port=10,ms=3000,mm=254,confidence=63,size=50,error=0,device=1,valid=1,known_mm=nan,api_errors=0/0/0,end_ms=3000

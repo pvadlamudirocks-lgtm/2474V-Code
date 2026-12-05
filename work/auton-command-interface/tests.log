@@ -1,0 +1,10 @@
+PASS command sequence, edits, validation, faults, cleanup, deadlines, V8 PI
+PASS suite=commands
+PASS: 65025 joystick pairs
+PASS: 65365 total assertions (includes 65,025 joystick cases)
+PASS suite=driver
+Assertion failed: bad.status().mode==LiftMode::fault, file tests/lift_control_test.cpp, line 18
+FAIL suite=lift
+mechanism session tests passed
+PASS suite=mechanisms
+PASS baseline hashes, original V8 runner/routine, driver, startup, linked library and default selector

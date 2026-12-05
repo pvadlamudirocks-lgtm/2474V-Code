@@ -1,8 +1,8 @@
 #pragma once
-// Build-time A/B comparison: 1 preserves Phase 5C4D; 0 bypasses only HeadingHold::apply.
-// Override with EXTRA_CXXFLAGS=-DVALKYRIE_HEADING_HOLD=0, then perform a clean build.
+// Driver-only A/B comparison: default 0 matches Vedant-style arcade; 1 restores heading assist.
+// Override with EXTRA_CXXFLAGS=-DVALKYRIE_HEADING_HOLD=1, then perform a clean build.
 #ifndef VALKYRIE_HEADING_HOLD
-#define VALKYRIE_HEADING_HOLD 1
+#define VALKYRIE_HEADING_HOLD 0
 #endif
 static_assert(VALKYRIE_HEADING_HOLD == 0 || VALKYRIE_HEADING_HOLD == 1);
 

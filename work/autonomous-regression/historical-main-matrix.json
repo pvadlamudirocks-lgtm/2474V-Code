@@ -1,0 +1,134 @@
+[
+  {
+    "file": "work/autonomous-regression/history/2474V_Before_Pinnacle_V1/src/main.cpp",
+    "sha256": "70db145b7135d124bc7ca9f319ed27a4da2e439d35ba1bbd7bb1346a4d28d9e8",
+    "callback_post": true,
+    "empty_autonomous": false,
+    "run_selected_from_auto_case": true,
+    "live_auton_fallback": false,
+    "once_flag": false,
+    "disabled_resets_once": false,
+    "main_include_c_linkage": true
+  },
+  {
+    "file": "work/autonomous-regression/history/2474V_Current_Full_Source_20261130-232125/src/main.cpp",
+    "sha256": "3c149fe7c9ad8ac784b83054b0cc7e09ebcf9fd9b79d4960c359b789266d45e8",
+    "callback_post": true,
+    "empty_autonomous": false,
+    "run_selected_from_auto_case": true,
+    "live_auton_fallback": false,
+    "once_flag": false,
+    "disabled_resets_once": false,
+    "main_include_c_linkage": true
+  },
+  {
+    "file": "work/autonomous-regression/history/2474V_Current_LemLib_20261126_235338/src/main.cpp",
+    "sha256": "5f783f3a29bbeff49ab2f85648c2de32dc6cb9114c0083c4bdb8f8c4f9fabe55",
+    "callback_post": false,
+    "empty_autonomous": true,
+    "run_selected_from_auto_case": false,
+    "live_auton_fallback": false,
+    "once_flag": false,
+    "disabled_resets_once": false,
+    "main_include_c_linkage": true
+  },
+  {
+    "file": "work/autonomous-regression/history/2474V_Current_Project_20261128_120510/src/main.cpp",
+    "sha256": "f51d47a0be342b1d39ad54de0ef6f8478a85c90e38b3b0426a6985b6ba1556bd",
+    "callback_post": true,
+    "empty_autonomous": false,
+    "run_selected_from_auto_case": true,
+    "live_auton_fallback": false,
+    "once_flag": false,
+    "disabled_resets_once": false,
+    "main_include_c_linkage": true
+  },
+  {
+    "file": "work/autonomous-regression/history/2474V_Current_Project_20261128_122047/src/main.cpp",
+    "sha256": "f51d47a0be342b1d39ad54de0ef6f8478a85c90e38b3b0426a6985b6ba1556bd",
+    "callback_post": true,
+    "empty_autonomous": false,
+    "run_selected_from_auto_case": true,
+    "live_auton_fallback": false,
+    "once_flag": false,
+    "disabled_resets_once": false,
+    "main_include_c_linkage": true
+  },
+  {
+    "file": "work/autonomous-regression/history/2474V_Match_Continuity_V2_Source/src/main.cpp",
+    "sha256": "0739b50cc94a9d2952f7cc3a94b364c6b4abebfad6ac909436ad2ada4942f317",
+    "callback_post": true,
+    "empty_autonomous": false,
+    "run_selected_from_auto_case": true,
+    "live_auton_fallback": false,
+    "once_flag": false,
+    "disabled_resets_once": false,
+    "main_include_c_linkage": true
+  },
+  {
+    "file": "work/autonomous-regression/history/2474V_PreOverlap_20261201-034618/src/main.cpp",
+    "sha256": "0739b50cc94a9d2952f7cc3a94b364c6b4abebfad6ac909436ad2ada4942f317",
+    "callback_post": true,
+    "empty_autonomous": false,
+    "run_selected_from_auto_case": true,
+    "live_auton_fallback": false,
+    "once_flag": false,
+    "disabled_resets_once": false,
+    "main_include_c_linkage": true
+  },
+  {
+    "file": "work/autonomous-regression/history/2474V_Pre_Lift_Test/src/main.cpp",
+    "sha256": "70db145b7135d124bc7ca9f319ed27a4da2e439d35ba1bbd7bb1346a4d28d9e8",
+    "callback_post": true,
+    "empty_autonomous": false,
+    "run_selected_from_auto_case": true,
+    "live_auton_fallback": false,
+    "once_flag": false,
+    "disabled_resets_once": false,
+    "main_include_c_linkage": true
+  },
+  {
+    "file": "work/autonomous-regression/history/2474V_Second_Pass_20261202-122252/src/main.cpp",
+    "sha256": "0739b50cc94a9d2952f7cc3a94b364c6b4abebfad6ac909436ad2ada4942f317",
+    "callback_post": true,
+    "empty_autonomous": false,
+    "run_selected_from_auto_case": true,
+    "live_auton_fallback": false,
+    "once_flag": false,
+    "disabled_resets_once": false,
+    "main_include_c_linkage": true
+  },
+  {
+    "file": "work/autonomous-regression/history/LemLib_Match_Continuity_V9_Patch/src/main.cpp",
+    "sha256": "a9315f45183ef712c4f42a6864c94b774666f5194b5c6c737e90c77828367a6a",
+    "callback_post": true,
+    "empty_autonomous": false,
+    "run_selected_from_auto_case": true,
+    "live_auton_fallback": false,
+    "once_flag": false,
+    "disabled_resets_once": false,
+    "main_include_c_linkage": true
+  },
+  {
+    "file": "work/autonomous-regression/history/LemLib_V9_Auton_Dispatch_No_Homing_Patch/src/main.cpp",
+    "sha256": "97bccd219763c1838a532e6f7c4dd21d2bd5a590e7cb171d062e53f1d4525c48",
+    "callback_post": true,
+    "empty_autonomous": false,
+    "run_selected_from_auto_case": true,
+    "live_auton_fallback": false,
+    "once_flag": false,
+    "disabled_resets_once": false,
+    "main_include_c_linkage": true
+  },
+  {
+    "file": "work/autonomous-regression/history/LemLib_V9_School_Full_Preload_Patch/src/main.cpp",
+    "sha256": "0cd92a886972edeee75782a34265e3f930dfd4b85741074608f59b2f454bcc0b",
+    "callback_post": true,
+    "empty_autonomous": false,
+    "run_selected_from_auto_case": true,
+    "live_auton_fallback": true,
+    "once_flag": true,
+    "disabled_resets_once": false,
+    "main_include_c_linkage": true
+  }
+]

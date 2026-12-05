@@ -1,0 +1,14 @@
+{
+  "source_project": "2474V-LemLib-2E",
+  "original_branch": "motor-fault-tolerance-2026-12-04",
+  "parent_commit": "c4622a1a0ec8eb2d99ba3d8f962d376e3ebe4e0a",
+  "active_source_and_git_state_hashes_unchanged": 906,
+  "copied_active_files_verified": 2506,
+  "source_and_header_files": 1747,
+  "src_include_source_and_header_files": 632,
+  "native_compile_performed": false,
+  "robot_upload_performed": false,
+  "rebuild_prerequisites": "Compatible PROS CLI and ARM GNU toolchain; installed project headers and libraries are committed",
+  "modeprobe_outside_production_src": true,
+  "credentials_pattern_findings": 0
+}

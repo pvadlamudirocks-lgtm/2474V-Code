@@ -1,0 +1,7 @@
+docs/PINNACLE_OFFLINE_PROGRESS.md
+src/motion_log.cpp
+src/robot_runtime.cpp
+tests/continuity_runtime_test.cpp
+work/continuity/runtime_fixture.hpp
+work/continuity/runtime_under_test.hpp
+work/continuity/test-source-provenance.json

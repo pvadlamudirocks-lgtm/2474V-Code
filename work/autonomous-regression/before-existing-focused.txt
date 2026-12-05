@@ -1,0 +1,16 @@
+PASS Pinnacle offline checks=138 (synthetic fixtures, no physical qualification)
+pinnacle_offline PASSED
+PASS Pinnacle navigation checks=32 (scripted feedback only)
+pinnacle_navigation PASSED
+logger-1 PASSED
+logger-9 PASSED
+calibration-menu PASSED
+PASS: 65025 joystick pairs
+FAIL: both neutral brake on last moving sample
+Exception: C:\Users\vadla\Downloads\2474V-LemLib-2E\tools\test_pinnacle_focused.ps1:13
+Line |
+  13 |      if($LASTEXITCODE -ne 0){throw "$name failed"}
+     |                              ~~~~~~~~~~~~~~~~~~~~
+     | driver failed
+
+

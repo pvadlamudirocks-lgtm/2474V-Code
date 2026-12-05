@@ -1,0 +1,187 @@
+Established terminal connection
+ERROR - pros.serial.terminal.terminal:reader - Couldn't find the response header in the device response after 2.0 s. Got  but was expecting aa55 - pros-cli version:3.5.6
+  File "pros\serial\devices\vex\vex_device.py", line 115, in _txrx_packet
+  File "pros\serial\devices\vex\vex_device.py", line 75, in _rx_packet
+OSError: Couldn't find the response header in the device response after 2.0 s. Got  but was expecting aa55
+WARNING - pros.serial.terminal.terminal:stop - Stopping terminal - pros-cli version:3.5.6
+Established terminal connection
+
+
+
+         [1;33m_+=+_[0m
+     [1;33m .-`  .  `-. [0m         8888888b.  8888888b.   .d88888b.   .d8888b.
+  [1;33m _+`     "     `+_ [0m      888   Y88b 888   Y88b d88P" "Y88b d88P  Y88b
+  [1;33m\\\sssssssssssss///[0m      888    888 888    888 888     888 Y88b.
+     [1;33m.ss\  [37m*[33m  /ss.[0m         888   d88P 888   d88P 888     888  "Y888b.
+ [1;33m.+bm[0m  [1;33m.s[37m  *  [33ms.[0m  [1;33mmd+.[0m     8888888P"  8888888P"  888     888     "Y88b.
+[1;33m.hMMMMs[0m [1;33m.[37m  *  [33m.[0m [1;33msMMMMh.[0m    888        888 T88b   888     888       "888
+ [1;33m`\hMMMb[0m [1;33m\[37m | [33m/[0m [1;33mdMMMh:[0m      888        888  T88b  Y88b. .d88P Y88b  d88P
+   [1;33m-SNMNo[0m  [1;33m-[0m  [1;33moNMNs-[0m       888        888   T88b  "Y88888P"   "Y8888P"
+     [1;33m`+dMh\./dMd/[0m
+        [1;33m`:yNy:`[0m                      [1;33mPowered by PROS for VEX V5[0m
+           [1;33m"[0m                Copyright (c) Purdue University ACM SIGBots
+Version:[1m        4.2.1[0m     Platform:  [1mV1.1.5 (b18)[0m     Uptime:[1m    0.000 s[0m
+Compiled:   [1mDec  1 2026 00:03:50[0m     Directory:  [1m                      [0m
+
+
+2474V BOOT: keep stationary; lift physically at verified home
+READY 2474V: drive=1 odom=1 mechanisms=1; autonomous uses src/autons.cpp
+NORMAL DRIVER START: no calibration trigger required
+ROUTE START units=inches,degrees clock_ms=2332
+ROUTE KEYBOARD READY: Space or R2 marks a waypoint; tap Space at least 1.1s apart
+ROUTE SAMPLE id=0 ms=0 valid=1 x=-0.000 y=0.000 h=0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=100 valid=1 x=-0.000 y=0.000 h=0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=200 valid=1 x=-0.000 y=0.000 h=0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=300 valid=1 x=0.000 y=-0.000 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=400 valid=1 x=-0.000 y=0.000 h=0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=500 valid=1 x=-0.000 y=0.000 h=0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=600 valid=1 x=0.000 y=-0.000 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=700 valid=1 x=-0.000 y=0.000 h=0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=800 valid=1 x=-0.000 y=0.000 h=0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=900 valid=1 x=0.000 y=-0.000 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1000 valid=1 x=0.000 y=-0.000 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1100 valid=1 x=-0.000 y=0.000 h=0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1200 valid=1 x=-0.000 y=0.000 h=0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1300 valid=1 x=-0.000 y=0.000 h=0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1400 valid=1 x=-0.000 y=0.000 h=0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1500 valid=1 x=0.000 y=-0.002 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1600 valid=1 x=0.000 y=-0.002 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1700 valid=1 x=-0.000 y=-0.002 h=0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1800 valid=1 x=-0.000 y=-0.002 h=0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1900 valid=1 x=-0.000 y=-0.002 h=0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2000 valid=1 x=-0.000 y=-0.002 h=0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2100 valid=1 x=0.000 y=-0.002 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2200 valid=1 x=-0.000 y=-0.002 h=0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2300 valid=1 x=0.000 y=-0.002 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2400 valid=1 x=-0.000 y=-0.002 h=0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2500 valid=1 x=-0.000 y=-0.002 h=0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2600 valid=1 x=0.000 y=-0.002 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2700 valid=1 x=-0.000 y=-0.002 h=0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2800 valid=1 x=-0.000 y=-0.002 h=0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2900 valid=1 x=0.001 y=0.130 h=-0.05 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3000 valid=1 x=-0.000 y=0.635 h=-0.01 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3100 valid=1 x=0.036 y=1.504 h=0.01 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3200 valid=1 x=0.082 y=2.544 h=0.07 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3300 valid=1 x=0.138 y=3.712 h=0.04 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3400 valid=1 x=0.194 y=4.954 h=-0.01 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3500 valid=1 x=0.232 y=6.199 h=-0.06 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3600 valid=1 x=0.276 y=7.482 h=-0.03 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3700 valid=1 x=0.335 y=8.769 h=-0.03 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3800 valid=1 x=0.384 y=10.110 h=0.03 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3900 valid=1 x=0.476 y=11.567 h=0.10 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=4000 valid=1 x=0.537 y=13.048 h=0.11 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=4100 valid=1 x=0.570 y=14.547 h=0.01 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=4200 valid=1 x=0.621 y=16.094 h=0.02 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=4300 valid=1 x=0.664 y=17.644 h=0.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=4400 valid=1 x=0.716 y=19.167 h=0.37 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=4500 valid=1 x=0.793 y=20.706 h=0.46 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=4600 valid=1 x=0.965 y=22.252 h=0.42 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=4700 valid=1 x=1.133 y=23.786 h=0.30 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=4800 valid=1 x=1.284 y=25.286 h=0.36 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=4900 valid=1 x=1.444 y=26.882 h=0.43 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=5000 valid=1 x=1.546 y=28.022 h=0.50 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=5100 valid=1 x=1.569 y=28.274 h=0.40 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=5200 valid=1 x=1.567 y=28.274 h=0.50 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=5300 valid=1 x=1.568 y=28.274 h=0.47 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=5400 valid=1 x=1.564 y=28.122 h=0.55 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=5500 valid=1 x=1.556 y=27.234 h=0.54 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=5600 valid=1 x=1.536 y=25.935 h=0.77 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=5700 valid=1 x=1.503 y=24.100 h=0.95 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=5800 valid=1 x=1.461 y=21.665 h=0.94 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=5900 valid=1 x=1.418 y=18.796 h=0.88 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=6000 valid=1 x=1.368 y=15.692 h=0.94 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=6100 valid=1 x=1.304 y=12.442 h=1.12 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=6200 valid=1 x=1.240 y=9.125 h=1.03 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=6300 valid=1 x=1.180 y=5.930 h=1.11 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=6400 valid=1 x=1.113 y=2.953 h=1.29 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=6500 valid=1 x=1.064 y=1.118 h=1.57 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=6600 valid=1 x=1.038 y=0.743 h=1.76 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=6700 valid=1 x=1.040 y=0.742 h=1.66 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=6800 valid=1 x=1.040 y=0.742 h=1.66 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=6900 valid=1 x=1.040 y=0.742 h=1.67 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=7000 valid=1 x=1.040 y=0.742 h=1.66 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=7100 valid=1 x=1.040 y=0.742 h=1.67 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=7200 valid=1 x=1.052 y=1.134 h=1.65 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=7300 valid=1 x=1.076 y=1.895 h=1.65 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=7400 valid=1 x=1.210 y=3.238 h=1.67 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=7500 valid=1 x=1.372 y=5.059 h=1.67 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=7600 valid=1 x=1.540 y=7.244 h=1.57 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=7700 valid=1 x=1.740 y=9.704 h=1.51 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=7800 valid=1 x=1.973 y=12.364 h=1.53 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=7900 valid=1 x=2.170 y=15.061 h=1.41 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=8000 valid=1 x=2.369 y=17.825 h=1.37 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=8100 valid=1 x=2.740 y=20.616 h=1.43 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=8200 valid=1 x=3.081 y=23.429 h=1.31 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=8300 valid=1 x=3.353 y=26.239 h=1.32 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=8400 valid=1 x=3.508 y=29.086 h=1.38 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=8500 valid=1 x=3.667 y=31.920 h=1.39 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=8600 valid=1 x=3.834 y=34.766 h=1.44 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=8700 valid=1 x=4.059 y=37.583 h=1.38 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=8800 valid=1 x=4.211 y=40.389 h=1.32 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=8900 valid=1 x=4.413 y=43.242 h=1.37 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=9000 valid=1 x=4.544 y=45.385 h=1.45 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=9100 valid=1 x=4.590 y=45.916 h=1.44 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=9200 valid=1 x=4.596 y=45.916 h=1.47 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=9300 valid=1 x=4.596 y=45.916 h=1.46 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=9400 valid=1 x=4.595 y=45.917 h=1.51 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=9500 valid=1 x=4.590 y=45.752 h=1.52 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=9600 valid=1 x=4.512 y=45.068 h=1.47 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=9700 valid=1 x=4.309 y=43.838 h=1.51 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=9800 valid=1 x=4.043 y=42.064 h=1.58 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=9900 valid=1 x=3.816 y=39.875 h=1.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=10000 valid=1 x=3.683 y=37.282 h=1.66 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=10100 valid=1 x=3.574 y=34.537 h=1.49 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=10200 valid=1 x=3.484 y=31.670 h=1.60 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=10300 valid=1 x=3.390 y=28.720 h=1.60 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=10400 valid=1 x=3.303 y=25.773 h=1.44 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=10500 valid=1 x=3.226 y=22.734 h=1.38 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=10600 valid=1 x=3.148 y=19.740 h=1.39 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=10700 valid=1 x=3.066 y=16.684 h=1.35 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=10800 valid=1 x=2.983 y=13.667 h=1.43 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=10900 valid=1 x=2.908 y=10.693 h=1.40 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=11000 valid=1 x=2.843 y=7.703 h=1.28 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=11100 valid=1 x=2.779 y=5.122 h=1.45 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=11200 valid=1 x=2.740 y=4.185 h=1.74 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=11300 valid=1 x=2.744 y=4.165 h=1.70 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=11400 valid=1 x=2.743 y=4.165 h=1.71 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=11500 valid=1 x=2.743 y=4.165 h=1.71 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=11600 valid=1 x=2.740 y=4.165 h=1.72 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=11700 valid=1 x=2.743 y=4.165 h=1.72 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=11800 valid=1 x=2.740 y=4.165 h=1.72 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=11900 valid=1 x=2.740 y=4.165 h=1.72 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=12000 valid=1 x=2.743 y=4.165 h=1.72 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=12100 valid=1 x=2.740 y=4.165 h=1.71 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=12200 valid=1 x=2.740 y=4.165 h=1.72 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=12300 valid=1 x=2.742 y=4.165 h=1.71 lift=3.34 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=12400 valid=1 x=2.741 y=4.165 h=1.73 lift=94.83 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=12500 valid=1 x=2.742 y=4.165 h=1.69 lift=167.34 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=12600 valid=1 x=2.742 y=4.165 h=1.69 lift=255.85 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=12700 valid=1 x=2.742 y=4.165 h=1.71 lift=346.37 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=12800 valid=1 x=2.742 y=4.165 h=1.72 lift=435.05 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=12900 valid=1 x=2.742 y=4.165 h=1.72 lift=520.84 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=13000 valid=1 x=2.741 y=4.165 h=1.73 lift=611.89 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=13100 valid=1 x=2.742 y=4.165 h=1.72 lift=700.22 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=13200 valid=1 x=2.741 y=4.165 h=1.72 lift=781.87 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=13300 valid=1 x=2.741 y=4.165 h=1.73 lift=857.81 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=13400 valid=1 x=2.741 y=4.165 h=1.72 lift=930.14 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=13500 valid=1 x=2.742 y=4.165 h=1.72 lift=999.93 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=13600 valid=1 x=2.742 y=4.165 h=1.71 lift=1042.38 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=13700 valid=1 x=2.741 y=4.165 h=1.72 lift=1055.56 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=13800 valid=1 x=2.741 y=4.165 h=1.73 lift=1055.74 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=13900 valid=1 x=2.741 y=4.165 h=1.74 lift=1055.83 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=14000 valid=1 x=2.741 y=4.165 h=1.73 lift=1055.91 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=14100 valid=1 x=2.741 y=4.165 h=1.74 lift=1055.91 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=14200 valid=1 x=2.741 y=4.165 h=1.74 lift=1056.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=14300 valid=1 x=2.741 y=4.165 h=1.74 lift=1056.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=14400 valid=1 x=2.741 y=4.165 h=1.74 lift=1056.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=14500 valid=1 x=2.741 y=4.165 h=1.74 lift=1056.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=14600 valid=1 x=2.741 y=4.165 h=1.74 lift=1056.09 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=14700 valid=1 x=2.741 y=4.165 h=1.74 lift=1056.09 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=14800 valid=1 x=2.741 y=4.165 h=1.74 lift=1056.09 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=14900 valid=1 x=2.741 y=4.165 h=1.74 lift=1056.09 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=15000 valid=1 x=2.741 y=4.165 h=1.74 lift=1056.09 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=15100 valid=1 x=2.741 y=4.165 h=1.74 lift=1055.56 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=15200 valid=1 x=2.741 y=4.165 h=1.74 lift=1054.51 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=15300 valid=1 x=2.741 y=4.165 h=1.74 lift=1053.89 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=15400 valid=1 x=2.741 y=4.165 h=1.75 lift=1054.77 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=15500 valid=1 x=2.741 y=4.165 h=1.74 lift=1063.21 claw=CLOSED toggle_cmd=0

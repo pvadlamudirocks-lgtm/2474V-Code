@@ -1,0 +1,43 @@
+Cleaning project
+Creating cold package with LemLib,libc,liblvgl,libm,libpros [OK]
+Stripping cold package  [DONE]
+Section sizes:
+   text	   data	    bss	  total	    hex	filename
+2.23MB  6.39KB  57.24MB  59.47MB 3b76fa6 bin/cold.package.elf
+Compiled src/auton_commands.cpp [OK]
+Compiled src/autons.cpp [OK]
+Compiled src/chassis.cpp [OK]
+Compiled src/driver_control.cpp [OK]
+Compiled src/driver_pros_adapter.cpp [OK]
+Compiled src/driver_runtime.cpp [OK]
+Compiled src/lift_control.cpp [OK]
+Compiled src/main.cpp [OK]
+Compiled src/mechanisms.cpp [OK]
+Compiled src/mechanisms_pros_adapter.cpp [OK]
+Compiled src/motion_log.cpp [ERRORS]
+src/motion_log.cpp:36:39: error: could not convert '<brace-enclosed initializer list>()' from '<brace-enclosed initializer list>' to 'lemlib::Pose'
+   36 |     std::array<lemlib::Pose,96> trail{};unsigned trail_count=0;dashboard::Field field{};
+      |                                       ^
+      |                                       |
+      |                                       <brace-enclosed initializer list>
+src/motion_log.cpp: In function 'void motion_log::{anonymous}::publish_screen(unsigned int, int, int, const char*, bool)':
+src/motion_log.cpp:44:57: error: no match for 'operator=' (operand types are 'motion_log::{anonymous}::ScreenFrame' and '<brace-enclosed initializer list>')
+   44 |     screen_frame={record,elapsed,left,right,status,final};
+      |                                                         ^
+src/motion_log.cpp:27:8: note: candidate: 'constexpr motion_log::{anonymous}::ScreenFrame& motion_log::{anonymous}::ScreenFrame::operator=(const motion_log::{anonymous}::ScreenFrame&)'
+   27 | struct ScreenFrame {
+      |        ^~~~~~~~~~~
+src/motion_log.cpp:27:8: note:   no known conversion for argument 1 from '<brace-enclosed initializer list>' to 'const motion_log::{anonymous}::ScreenFrame&'
+src/motion_log.cpp:27:8: note: candidate: 'constexpr motion_log::{anonymous}::ScreenFrame& motion_log::{anonymous}::ScreenFrame::operator=(motion_log::{anonymous}::ScreenFrame&&)'
+src/motion_log.cpp:27:8: note:   no known conversion for argument 1 from '<brace-enclosed initializer list>' to 'motion_log::{anonymous}::ScreenFrame&&'
+make: *** [common.mk:284: bin/motion_log.cpp.o] Error 1
+ERROR - pros.cli.build:make - Failed to make project: Exit Code 2 - pros-cli version:3.5.6
+PROS-CLI Version:  3.5.6
+PROS-Kernel Version: 4.2.1
++- Error ---------------------------------------------------------------------+
+| Failed to build                                                             |
++-----------------------------------------------------------------------------+
+                                                                               
+Sentry is attempting to send 1 pending events
+Waiting up to 2 seconds
+Press Ctrl-Break to quit

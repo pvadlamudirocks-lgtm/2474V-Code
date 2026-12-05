@@ -18,7 +18,6 @@ bool native_health(bool capture=false,bool open_trace=false,bool driver_only=fal
     }
 
     for(int port:{6,4,3,2}){
-        if(robot::motor_health::latched(port)){reason="motor protective fault";return false;}
         errno=0;
         const auto bits=pros::c::motor_get_faults(port);
         robot::motor_health::danger(port,bits,!errno&&bits!=unsigned(PROS_ERR));
@@ -92,7 +91,7 @@ bool native_health(bool capture=false,bool open_trace=false,bool driver_only=fal
                 if(errno||limit<=0||limit>2500){
                     telemetry::printf("DRIVE CURRENT LIMIT INVALID port=%d limit_ma=%ld\n",port,(long)limit);
                     // Read-only diagnostic; never change the native firmware current limit.
-                    if(normal_monitor){reason="invalid native current limit";return false;}
+                    // Diagnostic limit read failure alone must not reject valid motor health.
                 }
                 telemetry::printf("DRIVE NATIVE CURRENT port=%d limit_ma=%ld draw_ma=%ld\n",port,(long)limit,(long)ma);
                 last_drive_current_log[port]=now;
@@ -107,15 +106,13 @@ bool native_health(bool capture=false,bool open_trace=false,bool driver_only=fal
 
     return true;
 }
-bool driver_health_ready(){
-    for(unsigned attempt=0;attempt<3&&driver_mode();++attempt){
-        if(native_health(true,false,true))return true;
-        const char* why=reason.load();
-        const bool read_error=std::strcmp(why,"motor communication")==0||std::strcmp(why,"motor temperature read")==0||std::strcmp(why,"motor current read")==0;
-        if(!read_error)return false;
-        if(attempt<2)pros::delay(10);
+bool driver_health_ready(bool recovery=false){
+    const unsigned passes=recovery?3u:1u;
+    for(unsigned pass=0;pass<passes;++pass){
+        if(!driver_mode()||!native_health(false,false,true))return false;
+        if(pass+1<passes)pros::delay(10);
     }
-    return false;
+    return true;
 }
 bool raw_zero(){
     const bool l=checked_write([]{return hw::left.pros::MotorGroup::move_voltage(0);});
@@ -161,6 +158,7 @@ void stop_mechanisms(){
 }
 void disable_robot(){Lock transition(transition_mutex);if(!transition){lock_timeout("transition_mutex");return;}if(!ready)return;revoke("disabled",false);if(odom_started.load())chassis.cancelAllMotions();}
 bool begin_driver(){
+    const char* pending_health=driver_health_recovery_pending()?reason.load():nullptr;
     Lock transition(transition_mutex);if(!transition){lock_timeout("transition_mutex");return false;}
     if(!ready||!driver_mode()){telemetry::printf("DRIVER BLOCK startup/mode: %s\n",reason.load());return false;}
     const bool previous_latch=faulted.load();
@@ -173,12 +171,13 @@ bool begin_driver(){
         const bool toggle_zero=mechanism_hw.write_toggle(0);
         if(!lift_zero||!toggle_zero){reason="driver entry mechanism zero unconfirmed";return false;}
     }
-    if(!driver_health_ready()){faulted=true;return false;} // health failure is visible; no powered owner is granted
+    if(!driver_health_ready(pending_health!=nullptr)){faulted=true;return false;} // health failure is visible; no powered owner is granted
     Lock lock(output_mutex);if(!lock){lock_timeout("output_mutex");return false;}
     // Fresh driver-mode entry after draining native motion and confirming zero/brake.
     if(!driver_mode()||!raw_zero()){
         raw_zero();faulted=true;reason="driver entry zero/brake/mode";return false;
     }
+    if(pending_health&&!health_recovery_neutral()){faulted=true;reason=pending_health;return false;}
     if(previous_latch)telemetry::printf("DRIVER WARNING: previous runtime latch; fresh driver entry after verified zero/brake writes; neutral rearm required\n");
     driver_read_hold=false;driver_read_budget={};faulted=false;driver_beat=pros::millis();owner=Owner::driver;reason="driver";continuity::ledger.resolve_global(pros::millis());return true;
 }
@@ -199,11 +198,18 @@ bool begin_autonomous(bool low){
     {Lock lock(mechanism_mutex);if(!lock){lock_timeout("mechanism_mutex");return false;}auton_mechanism_session=autonomous_mechanisms_qualified&&mechanism_controller.begin(mechanisms::Mode::autonomous,pros::millis());}
     return true;
 }
+bool driver_health_recovery_pending(){
+    if(!driver_mode()||!faulted.load())return false;
+    const char* why=reason.load();
+    return std::strcmp(why,"motor protective fault")==0||std::strcmp(why,"motor communication")==0||
+        std::strcmp(why,"motor temperature read")==0||std::strcmp(why,"motor current read")==0||
+        std::strcmp(why,"motor temperature")==0||std::strcmp(why,"motor current")==0;
+}
 bool driver_telemetry_paused(){return driver_read_hold.load();}
 bool resume_driver_telemetry(bool neutral){
     if(!neutral||!driver_read_hold.load())return false;
     Lock transition(transition_mutex);if(!transition){lock_timeout("transition_mutex");return false;}
-    if(owner!=Owner::driver||faulted||stop_pending.load()||!driver_mode()||!emergency_clear()||!driver_health_ready())return false;
+    if(owner!=Owner::driver||faulted||stop_pending.load()||!driver_mode()||!emergency_clear()||!driver_health_ready(true))return false;
     Lock output(output_mutex);if(!output){lock_timeout("output_mutex");return false;}
     if(!raw_zero()||!driver_mode()||!emergency_clear()||owner!=Owner::driver||faulted)return false;
     driver_read_hold=false;reason="driver";continuity::ledger.resolve(continuity::Code::drive_read,pros::millis());continuity::ledger.recovery(continuity::Code::drive_read,true);
@@ -214,7 +220,7 @@ bool driver_isolated_toggle(mechanisms::DriverInput in,bool allowed){
     toggle_auto::cancel(); // never restart automatic color control in a quarantined session
     const bool lift_zero=mechanism_hw.write_lift({});
     if(!lift_zero){owner=Owner::none;faulted=true;stop_pending=true;return false;}
-    const bool authorized=allowed&&isolated_toggle_authorized&&!isolated_toggle_failed&&!motor_health::latched(19)&&owner==Owner::driver&&!faulted&&!driver_read_hold.load()&&driver_mode()&&emergency_clear();
+    const bool authorized=allowed&&isolated_toggle_authorized&&!isolated_toggle_failed&&!motor_health::active(19)&&owner==Owner::driver&&!faulted&&!driver_read_hold.load()&&driver_mode()&&emergency_clear();
     const int command=authorized&&(in.b!=in.x)?(in.b?mechanisms::config::toggle_power:-mechanisms::config::toggle_power):0;
     if(mechanism_hw.write_toggle(command)){record_toggle_command(command);return true;}
     isolated_toggle_failed=true;record_toggle_command(999);
@@ -224,6 +230,8 @@ bool recover_driver_output(){
     Lock transition(transition_mutex);if(!transition){lock_timeout("transition_mutex");return false;}
     if(!driver_mode()||!faulted.load())return false;
     const char* why=reason.load();
+    const bool current_health=driver_health_recovery_pending();
+    if(current_health&&!health_recovery_neutral())return false;
     if(!continuity::recoverable(why,owner==Owner::driver,owner==Owner::none))return false;
     const auto recovery_id=std::strcmp(why,"driver heartbeat")==0?continuity::Code::heartbeat:std::strcmp(why,"driver write")==0?continuity::Code::drive_write:std::strcmp(why,"brake write")==0?continuity::Code::brake_write:continuity::Code::drive_read;
     struct RecoveryEvidence{continuity::Code id;bool accepted=false;~RecoveryEvidence(){continuity::ledger.recovery(id,accepted);}} evidence{recovery_id};
@@ -242,9 +250,9 @@ bool recover_driver_output(){
         record_toggle_command(toggle_zero?0:999);
         if(!lift_zero||!toggle_zero)return false;
     }
-    if(!driver_health_ready())return false;
+    if(!driver_health_ready(true))return false;
     {Lock output(output_mutex);if(!output){lock_timeout("output_mutex");return false;}
-        if(!eligible()||!raw_zero()||!eligible())return false;
+        if(!eligible()||!raw_zero()||!eligible()||(current_health&&!health_recovery_neutral()))return false;
         stop_pending=false;faulted=false;owner=Owner::driver;driver_beat=pros::millis();reason="driver";
     }
     evidence.accepted=true;continuity::ledger.resolve_global(pros::millis());
@@ -253,7 +261,7 @@ bool recover_driver_output(){
 }
 bool driver_output(commissioning::DriveOutput out,bool coast){
     Lock lock(output_mutex);if(!lock){lock_timeout("output_mutex");return false;}
-    if(robot::motor_health::drive_latched()){owner=Owner::none;faulted=true;reason="motor protective fault";raw_zero();return false;}
+    if(robot::motor_health::drive_fault_active()){owner=Owner::none;faulted=true;reason="motor protective fault";raw_zero();return false;}
     if(owner!=Owner::driver||!driver_mode()||faulted){raw_zero();return false;}
     if(driver_read_hold.load()){return raw_zero();}
     const auto mode=out.active&&coast?pros::MotorBrake::coast:pros::MotorBrake::brake;
@@ -263,11 +271,11 @@ bool driver_output(commissioning::DriveOutput out,bool coast){
     if(!driver_mode()){raw_zero();return false;}
     const bool l=checked_write([&]{return hw::left.pros::MotorGroup::move_voltage(out.active?out.left:0);});
     motor_health::command(6,-(out.active?out.left:0),1,pros::millis(),l);motor_health::command(4,out.active?out.left:0,1,pros::millis(),l);
-    if(motor_health::drive_latched()){owner=Owner::none;faulted=true;reason="motor protective fault";}
+    if(motor_health::drive_fault_active()){owner=Owner::none;faulted=true;reason="motor protective fault";}
     if(!l||!driver_mode()||owner!=Owner::driver||faulted){if(!l){faulted=true;reason="driver write";continuity::ledger.note(continuity::Code::drive_write,pros::millis(),continuity::Effect::global);}raw_zero();return false;}
     const bool r=checked_write([&]{return hw::right.pros::MotorGroup::move_voltage(out.active?out.right:0);});
     motor_health::command(3,-(out.active?out.right:0),1,pros::millis(),r);motor_health::command(2,out.active?out.right:0,1,pros::millis(),r);
-    if(motor_health::drive_latched()){owner=Owner::none;faulted=true;reason="motor protective fault";}
+    if(motor_health::drive_fault_active()){owner=Owner::none;faulted=true;reason="motor protective fault";}
     if(!r||!driver_mode()||owner!=Owner::driver||faulted){if(!r){faulted=true;reason="driver write";continuity::ledger.note(continuity::Code::drive_write,pros::millis(),continuity::Effect::global);}raw_zero();return false;}return true;
 }
 bool driver_mechanisms(mechanisms::DriverInput in,bool allowed,bool neutral){
@@ -305,6 +313,7 @@ bool quarantine_driver_mechanisms(){
     isolated_toggle_authorized=claw_known&&lift_zero&&toggle_zero;
     return lift_zero&&toggle_zero;
 }
+const char* stop_reason(){return reason.load();}
 void driver_heartbeat(){driver_beat=pros::millis();}
 }
 bool geometryValid(int index,double lift){
@@ -324,7 +333,7 @@ bool pause_driver_reads(){
     driver_read_hold=true;
     {Lock output(output_mutex);if(!output){lock_timeout("output_mutex");return false;}if(!raw_zero())return false;}
     robot::stop_mechanisms();
-    if(stop_pending.load()||faulted||owner!=Owner::driver||!driver_mode()||!driver_health_ready())return false;
+    if(stop_pending.load()||faulted||owner!=Owner::driver||!driver_mode()||!driver_health_ready(true))return false;
     reason="driver read hold: neutral required";
     robot::continuity::ledger.note(robot::continuity::Code::drive_read,pros::millis(),robot::continuity::Effect::degraded);
     return true;

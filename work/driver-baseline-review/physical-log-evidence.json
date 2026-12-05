@@ -1,0 +1,28 @@
+{
+  "file": "Pasted text(20261201-061427).txt",
+  "sha256": "fa7fec1a8c4704c4e9b60e1f85cb471b425df23f96a26ea06439e9e65df5ccaa",
+  "compile": "Compiled:   Dec  1 2026 00:03:50     Directory:                        ",
+  "version": "Version:        4.2.1     Platform:  V1.1.5 (b18)     Uptime:    0.000 s",
+  "initialization": true,
+  "normal_driver": true,
+  "route_samples": 250,
+  "ranges": {
+    "x": {
+      "min": 0,
+      "max": 4.596
+    },
+    "y": {
+      "min": -0.002,
+      "max": 45.917
+    },
+    "heading": {
+      "min": -0.06,
+      "max": 2.05
+    },
+    "lift": {
+      "min": -33.84,
+      "max": 1066.02
+    }
+  },
+  "binary_to_source_hash_link_available": false
+}

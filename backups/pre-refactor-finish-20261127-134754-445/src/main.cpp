@@ -1,9 +1,0 @@
-#include "main.h"
-#include "chassis.hpp"
-#include "robot_runtime.hpp"
-#include "autons.hpp"
-void initialize(){robot::initialize_robot();}
-void competition_initialize(){}
-void disabled(){robot::disable_robot();}
-void autonomous(){autons::run_selected();}
-void opcontrol(){robot::run_driver();}

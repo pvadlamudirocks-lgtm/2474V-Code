@@ -1,0 +1,58 @@
+In file included from tests/auton_commands_test.cpp:13:
+work/auton-command-interface/authored_pinnacle.hpp: In function 'void pinnacle_calibration()':
+work/auton-command-interface/authored_pinnacle.hpp:121:13: error: 'strcmp' is not a member of 'std'
+  121 |     if(std::strcmp(robot::stop_reason(), "pinnacle commands complete")==0){
+      |             ^~~~~~
+work/auton-command-interface/authored_pinnacle.hpp:121:27: error: 'stop_reason' is not a member of 'robot'
+  121 |     if(std::strcmp(robot::stop_reason(), "pinnacle commands complete")==0){
+      |                           ^~~~~~~~~~~
+work/auton-command-interface/authored_pinnacle.hpp:122:22: error: 'chassis' was not declared in this scope; did you mean 'class'?
+  122 |         const auto q=chassis.getPose();
+      |                      ^~~~~~~
+      |                      class
+work/auton-command-interface/authored_pinnacle.hpp:124:93: error: 'stop_reason' is not a member of 'robot'
+  124 |     }else std::printf("CALIBRATION NOT READY reason=%s; do not adjust on this run\n",robot::stop_reason());
+      |                                                                                             ^~~~~~~~~~~
+work/auton-command-interface/authored_pinnacle.hpp: In function 'void pinnacle_optimized()':
+work/auton-command-interface/authored_pinnacle.hpp:131:15: error: 'RecordedPreload' does not name a type
+  131 |     constexpr RecordedPreload route{
+      |               ^~~~~~~~~~~~~~~
+work/auton-command-interface/authored_pinnacle.hpp:140:18: error: 'selected' was not declared in this scope
+  140 |     if constexpr(selected == Test::pinnacle_skills) {
+      |                  ^~~~~~~~
+work/auton-command-interface/authored_pinnacle.hpp:140:30: error: 'Test' has not been declared
+  140 |     if constexpr(selected == Test::pinnacle_skills) {
+      |                              ^~~~
+work/auton-command-interface/authored_pinnacle.hpp:144:19: error: 'RecordedStack' does not name a type
+  144 |         constexpr RecordedStack stack{
+      |                   ^~~~~~~~~~~~~
+work/auton-command-interface/authored_pinnacle.hpp:156:28: error: 'route' was not declared in this scope
+  156 |         runRecordedPreload(route,&stack);
+      |                            ^~~~~
+work/auton-command-interface/authored_pinnacle.hpp:156:35: error: 'stack' was not declared in this scope
+  156 |         runRecordedPreload(route,&stack);
+      |                                   ^~~~~
+work/auton-command-interface/authored_pinnacle.hpp:156:9: error: 'runRecordedPreload' was not declared in this scope
+  156 |         runRecordedPreload(route,&stack);
+      |         ^~~~~~~~~~~~~~~~~~
+work/auton-command-interface/authored_pinnacle.hpp:157:37: error: 'Test' has not been declared
+  157 |     } else if constexpr(selected == Test::pinnacle_second_score) {
+      |                                     ^~~~
+work/auton-command-interface/authored_pinnacle.hpp:161:19: error: 'RecordedSecondScore' does not name a type
+  161 |         constexpr RecordedSecondScore second{
+      |                   ^~~~~~~~~~~~~~~~~~~
+work/auton-command-interface/authored_pinnacle.hpp:172:28: error: 'route' was not declared in this scope
+  172 |         runRecordedPreload(route,nullptr,&second);
+      |                            ^~~~~
+work/auton-command-interface/authored_pinnacle.hpp:172:43: error: 'second' was not declared in this scope
+  172 |         runRecordedPreload(route,nullptr,&second);
+      |                                           ^~~~~~
+work/auton-command-interface/authored_pinnacle.hpp:172:9: error: 'runRecordedPreload' was not declared in this scope
+  172 |         runRecordedPreload(route,nullptr,&second);
+      |         ^~~~~~~~~~~~~~~~~~
+work/auton-command-interface/authored_pinnacle.hpp:173:31: error: 'route' was not declared in this scope
+  173 |     } else runRecordedPreload(route);
+      |                               ^~~~~
+work/auton-command-interface/authored_pinnacle.hpp:173:12: error: 'runRecordedPreload' was not declared in this scope
+  173 |     } else runRecordedPreload(route);
+      |            ^~~~~~~~~~~~~~~~~~

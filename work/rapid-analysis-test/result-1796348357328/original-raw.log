@@ -1,0 +1,12 @@
+ROUTE START clock_ms=1000
+RAPID_CAPTURE trial=1 id=1 ms=100 step=0 name=goal_base accepted=1 reason=accepted x=0 y=0 h=359 lift=42 claw_command=0 stationary=1
+ROUTE DETAIL id=1 ms=100 p5_cdeg=0 p7_cdeg=0 p16_cdeg=4200 imu_deg=0 raw_errors=0/0/0/0 rpm6=0 rpm4=0 rpm3=0 rpm2=0 rpm_errors=0/0/0/0
+RAPID_CAPTURE trial=1 id=2 ms=200 step=0 name=preload_score_pose accepted=1 reason=accepted x=0 y=-3 h=1 lift=42 claw_command=0 stationary=1
+ROUTE DETAIL id=2 ms=200 p5_cdeg=0 p7_cdeg=0 p16_cdeg=4200 imu_deg=0 raw_errors=0/0/0/0 rpm6=0 rpm4=0 rpm3=0 rpm2=0 rpm_errors=0/0/0/0
+RAPID_CAPTURE trial=1 id=2 ms=200 step=0 name=preload_score_pose accepted=1 reason=accepted x=0 y=-3 h=1 lift=42 claw_command=0 stationary=1
+RAPID_CAPTURE trial=1 id=3 ms=300 step=0 name=safe_lower accepted=1 reason=accepted x=0 y=0 h=0 lift=42 claw_command=0 stationary=1
+ROUTE DETAIL id=3 ms=300 p5_cdeg=0 p7_cdeg=0 p16_cdeg=4200 imu_deg=0 raw_errors=0/1/0/0 rpm6=0 rpm4=0 rpm3=0 rpm2=0 rpm_errors=0/0/0/0
+brokenï¿½line
+RAPID_CAPTURE trial=1 id=4 ms=400 step=0 name=safe_turn accepted=1 reason=accepted x=0 y=0 h=0 lift=42 claw_command=0 stationary=1
+RAPID_UNDO trial=1 id=2
+LOG_STATS dropped=2 truncated=1 write_failures=0ÿ

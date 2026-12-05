@@ -1,0 +1,53 @@
+Cleaning project
+Creating cold package with LemLib,libc,liblvgl,libm,libpros [OK]
+Stripping cold package  [DONE]
+Section sizes:
+   text	   data	    bss	  total	    hex	filename
+2.23MB  6.39KB  57.24MB  59.47MB 3b76fa6 bin/cold.package.elf
+Compiled src/main.cpp [WARNINGS]
+In file included from ./include/api.h:70,
+                 from ./include/main.h:37,
+                 from src/main.cpp:1:
+./include/pros/llemu.hpp:85:74: warning: 'pros::lcd' is deprecated: Without liblvgl, LLEMU functions will not display anything. To install liblvgl run "pros c install liblvgl" in the PROS terminal. [-Wdeprecated-declarations]
+   85 |     extern __attribute__((weak)) void register_btn0_cb(lcd_btn_cb_fn_t cb);
+      |                                                                          ^
+./include/pros/llemu.hpp:53:161: note: declared here
+   53 | namespace [[deprecated("Without liblvgl, LLEMU functions will not display anything. To install liblvgl run \"pros c install liblvgl\" in the PROS terminal.")]] lcd {
+      |                                                                                                                                                                 ^~~
+./include/pros/llemu.hpp:85:74: warning: 'pros::lcd' is deprecated: Without liblvgl, LLEMU functions will not display anything. To install liblvgl run "pros c install liblvgl" in the PROS terminal. [-Wdeprecated-declarations]
+   85 |     extern __attribute__((weak)) void register_btn0_cb(lcd_btn_cb_fn_t cb);
+      |                                                                          ^
+./include/pros/llemu.hpp:53:161: note: declared here
+   53 | namespace [[deprecated("Without liblvgl, LLEMU functions will not display anything. To install liblvgl run \"pros c install liblvgl\" in the PROS terminal.")]] lcd {
+      |                                                                                                                                                                 ^~~
+./include/pros/llemu.hpp:86:74: warning: 'pros::lcd' is deprecated: Without liblvgl, LLEMU functions will not display anything. To install liblvgl run "pros c install liblvgl" in the PROS terminal. [-Wdeprecated-declarations]
+   86 |     extern __attribute__((weak)) void register_btn1_cb(lcd_btn_cb_fn_t cb);
+      |                                                                          ^
+./include/pros/llemu.hpp:53:161: note: declared here
+   53 | namespace [[deprecated("Without liblvgl, LLEMU functions will not display anything. To install liblvgl run \"pros c install liblvgl\" in the PROS terminal.")]] lcd {
+      |                                                                                                                                                                 ^~~
+./include/pros/llemu.hpp:86:74: warning: 'pros::lcd' is deprecated: Without liblvgl, LLEMU functions will not display anything. To install liblvgl run "pros c install liblvgl" in the PROS terminal. [-Wdeprecated-declarations]
+   86 |     extern __attribute__((weak)) void register_btn1_cb(lcd_btn_cb_fn_t cb);
+      |                                                                          ^
+./include/pros/llemu.hpp:53:161: note: declared here
+   53 | namespace [[deprecated("Without liblvgl, LLEMU functions will not display anything. To install liblvgl run \"pros c install liblvgl\" in the PROS terminal.")]] lcd {
+      |                                                                                                                                                                 ^~~
+./include/pros/llemu.hpp:87:74: warning: 'pros::lcd' is deprecated: Without liblvgl, LLEMU functions will not display anything. To install liblvgl run "pros c install liblvgl" in the PROS terminal. [-Wdeprecated-declarations]
+   87 |     extern __attribute__((weak)) void register_btn2_cb(lcd_btn_cb_fn_t cb);
+      |                                                                          ^
+./include/pros/llemu.hpp:53:161: note: declared here
+   53 | namespace [[deprecated("Without liblvgl, LLEMU functions will not display anything. To install liblvgl run \"pros c install liblvgl\" in the PROS terminal.")]] lcd {
+      |                                                                                                                                                                 ^~~
+./include/pros/llemu.hpp:87:74: warning: 'pros::lcd' is deprecated: Without liblvgl, LLEMU functions will not display anything. To install liblvgl run "pros c install liblvgl" in the PROS terminal. [-Wdeprecated-declarations]
+   87 |     extern __attribute__((weak)) void register_btn2_cb(lcd_btn_cb_fn_t cb);
+      |                                                                          ^
+./include/pros/llemu.hpp:53:161: note: declared here
+   53 | namespace [[deprecated("Without liblvgl, LLEMU functions will not display anything. To install liblvgl run \"pros c install liblvgl\" in the PROS terminal.")]] lcd {
+      |                                                                                                                                                                 ^~~
+Creating cold package binary for VEX EDR V5 [DONE]
+Adding timestamp [OK]
+Linking hot project with ./bin/cold.package.elf and LemLib,libc,liblvgl,libm,libpros [OK]
+Section sizes:
+   text	   data	    bss	  total	    hex	filename
+ 1.35KB   0.00B  46.01MB  46.01MB 2e0057b bin/hot.package.elf
+Creating bin/hot.package.bin for VEX EDR V5 [DONE]

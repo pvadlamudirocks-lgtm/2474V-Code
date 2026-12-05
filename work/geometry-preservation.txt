@@ -1,0 +1,2 @@
+PASS measured P8/P10 block preserved exactly
+PASS protected driver, mechanisms, tuning, navigation authoring and Optical source hashes

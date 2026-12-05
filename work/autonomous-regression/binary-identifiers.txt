@@ -1,0 +1,2 @@
+AUTON EXEC V2: status=%u; live autonomous required; disabled ends period; school field/no-homing entry
+SCHOOL PRELOAD EXEC V2: normal autonomous, no homing, school route requires physical validation

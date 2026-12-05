@@ -1,0 +1,5 @@
+# ModeProbe diagnostic source
+
+Application source is the existing MODE_PROBE_NO_OUTPUT_V1 non-actuating diagnostic, copied unchanged. It declares no motors/pneumatics and makes no application actuator-output calls. Its headers, archived Makefile/project and firmware dependencies are included. This directory is outside production src/ and cannot add callbacks to the production build. The identical original work path is retained for compatibility with tools/build_autonomous_mode_probe.ps1. Use that existing helper to build the original path if needed; no compile or upload was performed during this snapshot push.
+
+Default probe slot8 is only a proposal and must be verified unused. The user's physical probe was uploaded to slot3 previously; do not confuse slot3's actual contents with the computer's production build. Do not upload or operate this diagnostic automatically. See ../../docs/modeprobe-followup/REPORT.md and COMMANDS.md for the evidence and controlled tests. No status synthesis or driver-trigger autonomous workaround is introduced here.

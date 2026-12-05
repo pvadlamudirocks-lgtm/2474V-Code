@@ -1,0 +1,4 @@
+tests/continuity_runtime_test.cpp: In function 'int main()':
+tests/continuity_runtime_test.cpp:55:27: error: 'monitor_once' was not declared in this scope
+   55 |  reset();pros::clock=1100;monitor_once(nullptr);assert(owner==Owner::driver&&!faulted);pros::clock=1101;monitor_once(nullptr);assert(owner==Owner::none&&faulted&&!std::strcmp(reason,"driver heartbeat"));driver_heartbeat();assert(recover_driver_output());
+      |                           ^~~~~~~~~~~~

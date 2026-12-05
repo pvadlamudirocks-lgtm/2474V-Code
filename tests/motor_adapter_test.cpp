@@ -10,7 +10,7 @@ struct Adapter{pros::Motor top_{13},left_{14},right_{15},toggle_{-19};Sensor sen
 int main(){reset();Adapter a;pros::c::transient_reads=1;assert(a.healthy()&&pros::clock==1010&&a.top_.zeros&&a.left_.zeros&&a.right_.zeros&&a.toggle_.zeros);assert(!a.top_.nonzero&&!a.toggle_.nonzero);
  reset();Adapter b;pros::c::read_error=true;assert(!b.healthy()&&pros::clock==1020&&b.top_.zeros==3&&b.toggle_.zeros==3);
  reset();Adapter c;pros::autonomous=true;pros::c::read_error=true;assert(!c.healthy()&&pros::clock==1000);
- for(int p:{13,14,15,19})for(unsigned f:{2u,6u}){reset();Adapter d;pros::c::faults[p]=f;assert(!d.healthy()&&motor_health::latched(p)&&pros::clock==1000);pros::c::faults[p]=0;assert(!d.healthy());}
+ for(int p:{13,14,15,19})for(unsigned f:{2u,6u}){reset();Adapter d;pros::c::faults[p]=f;assert(!d.healthy()&&motor_health::active(p)&&pros::clock==1000);pros::c::faults[p]=0;assert(d.healthy()&&!motor_health::active(p));}
  reset();Adapter e;pros::c::transient_reads=1;e.top_.fail_zero=true;assert(!e.healthy());
  std::puts("PASS actual mechanism adapter: transient stop/fresh-read recovery, persistent errors, failed zero, all mechanism electrical faults2/6 and no autonomous read-retry continuation");
 }

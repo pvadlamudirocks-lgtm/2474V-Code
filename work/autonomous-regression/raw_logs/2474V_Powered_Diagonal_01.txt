@@ -1,0 +1,286 @@
+Established terminal connection
+
+
+
+         [1;33m_+=+_[0m
+     [1;33m .-`  .  `-. [0m         8888888b.  8888888b.   .d88888b.   .d8888b.
+  [1;33m _+`     "     `+_ [0m      888   Y88b 888   Y88b d88P" "Y88b d88P  Y88b
+  [1;33m\\\sssssssssssss///[0m      888    888 888    888 888     888 Y88b.
+     [1;33m.ss\  [37m*[33m  /ss.[0m         888   d88P 888   d88P 888     888  "Y888b.
+ [1;33m.+bm[0m  [1;33m.s[37m  *  [33ms.[0m  [1;33mmd+.[0m     8888888P"  8888888P"  888     888     "Y88b.
+[1;33m.hMMMMs[0m [1;33m.[37m  *  [33m.[0m [1;33msMMMMh.[0m    888        888 T88b   888     888       "888
+ [1;33m`\hMMMb[0m [1;33m\[37m | [33m/[0m [1;33mdMMMh:[0m      888        888  T88b  Y88b. .d88P Y88b  d88P
+   [1;33m-SNMNo[0m  [1;33m-[0m  [1;33moNMNs-[0m       888        888   T88b  "Y88888P"   "Y8888P"
+     [1;33m`+dMh\./dMd/[0m
+        [1;33m`:yNy:`[0m                      [1;33mPowered by PROS for VEX V5[0m
+           [1;33m"[0m                Copyright (c) Purdue University ACM SIGBots
+Version:[1m        4.2.1[0m     Platform:  [1mV1.1.5 (b18)[0m     Uptime:[1m    0.000 s[0m
+Compiled:   [1mDec  1 2026 02:08:08[0m     Directory:  [1m                      [0m
+
+
+2474V BOOT: keep stationary; lift physically at verified home
+READY 2474V: drive=1 odom=1 mechanisms=1; autonomous uses src/autons.cpp
+QUALIFICATION DIAGONAL EMPTY FIELD; lift home; A/disable stops; one test per run
+DRIVE NATIVE CURRENT port=6 limit_ma=2500 draw_ma=0
+DRIVE NATIVE CURRENT port=4 limit_ma=2500 draw_ma=0
+MOTOR WARNING port=3 faults=2
+DRIVE NATIVE CURRENT port=3 limit_ma=2500 draw_ma=0
+MOTOR WARNING port=2 faults=2
+DRIVE NATIVE CURRENT port=2 limit_ma=2500 draw_ma=0
+QUAL TARGET x=12.000 y=24.000 h=0.00 timeout=5000 max=50 kind=1
+QUAL DIAGONAL START ms=0 x=0.000 y=0.000 h=0.00 imu_raw=0.001 imu_delta=0.000 p7_cdeg=0 p5_cdeg=0 cmdL=0 cmdR=0 valid=1
+QUAL MOTOR DIAGONAL ms=0 port=6 rpm=0.0 mv=0 ma=0 rev=3.2200 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=0 port=4 rpm=0.0 mv=0 ma=0 rev=-3.2167 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=0 port=3 rpm=0.0 mv=0 ma=0 rev=0.0000 faults=2 valid=1
+QUAL MOTOR DIAGONAL ms=0 port=2 rpm=0.0 mv=6 ma=0 rev=0.0000 faults=2 valid=1
+QUAL DIAGONAL SAMPLE ms=250 x=0.173 y=0.476 h=6.09 imu_raw=6.090 imu_delta=6.088 p7_cdeg=2127 p5_cdeg=-2022 cmdL=50 cmdR=0 valid=1
+QUAL MOTOR DIAGONAL ms=250 port=6 rpm=-87.4 mv=-4528 ma=1224 rev=2.9733 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=250 port=4 rpm=85.0 mv=4515 ma=1231 rev=-2.9700 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=250 port=3 rpm=-13.2 mv=-6 ma=0 rev=0.0633 faults=2 valid=1
+QUAL MOTOR DIAGONAL ms=250 port=2 rpm=20.4 mv=0 ma=0 rev=-0.0533 faults=2 valid=1
+QUAL DIAGONAL SAMPLE ms=500 x=0.951 y=2.067 h=18.27 imu_raw=18.267 imu_delta=18.266 p7_cdeg=10697 p5_cdeg=-6838 cmdL=50 cmdR=16 valid=1
+QUAL MOTOR DIAGONAL ms=500 port=6 rpm=-122.2 mv=-4472 ma=950 rev=2.5167 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=500 port=4 rpm=117.6 mv=4478 ma=986 rev=-2.5233 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=500 port=3 rpm=-38.8 mv=-1195 ma=171 rev=-0.0033 faults=2 valid=1
+QUAL MOTOR DIAGONAL ms=500 port=2 rpm=38.0 mv=1170 ma=0 rev=0.0100 faults=2 valid=1
+QUAL DIAGONAL SAMPLE ms=750 x=2.356 y=4.344 h=25.78 imu_raw=25.783 imu_delta=25.781 p7_cdeg=25225 p5_cdeg=-10591 cmdL=49 cmdR=48 valid=1
+QUAL MOTOR DIAGONAL ms=750 port=6 rpm=-147.4 mv=-4484 ma=789 rev=1.9733 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=750 port=4 rpm=152.2 mv=4484 ma=806 rev=-1.9667 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=750 port=3 rpm=-136.0 mv=-4392 ma=841 rev=-0.3900 faults=2 valid=1
+QUAL MOTOR DIAGONAL ms=750 port=2 rpm=133.0 mv=4349 ma=635 rev=0.3933 faults=2 valid=1
+QUAL DIAGONAL SAMPLE ms=1000 x=4.479 y=8.346 h=25.75 imu_raw=25.751 imu_delta=25.749 p7_cdeg=51715 p5_cdeg=-11505 cmdL=48 cmdR=50 valid=1
+QUAL MOTOR DIAGONAL ms=1000 port=6 rpm=-177.8 mv=-4367 ma=524 rev=1.2800 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=1000 port=4 rpm=181.0 mv=4404 ma=562 rev=-1.2800 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=1000 port=3 rpm=-182.0 mv=-4534 ma=558 rev=-1.0800 faults=2 valid=1
+QUAL MOTOR DIAGONAL ms=1000 port=2 rpm=182.8 mv=4558 ma=427 rev=1.0933 faults=2 valid=1
+QUAL DIAGONAL SAMPLE ms=1250 x=6.799 y=12.497 h=25.36 imu_raw=25.360 imu_delta=25.358 p7_cdeg=79533 p5_cdeg=-13114 cmdL=43 cmdR=50 valid=1
+QUAL MOTOR DIAGONAL ms=1250 port=6 rpm=-184.2 mv=-3899 ma=346 rev=0.5067 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=1250 port=4 rpm=179.4 mv=3831 ma=375 rev=-0.4933 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=1250 port=3 rpm=-191.8 mv=-4540 ma=514 rev=-1.8867 faults=2 valid=1
+QUAL MOTOR DIAGONAL ms=1250 port=2 rpm=203.4 mv=4595 ma=379 rev=1.8867 faults=2 valid=1
+QUAL DIAGONAL SAMPLE ms=1500 x=9.263 y=16.807 h=23.28 imu_raw=23.283 imu_delta=23.281 p7_cdeg=108704 p5_cdeg=-15355 cmdL=33 cmdR=50 valid=1
+QUAL MOTOR DIAGONAL ms=1500 port=6 rpm=-157.4 mv=-3277 ma=243 rev=-0.2100 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=1500 port=4 rpm=155.6 mv=3277 ma=295 rev=0.2133 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=1500 port=3 rpm=-189.4 mv=-4521 ma=574 rev=-2.6800 faults=2 valid=1
+QUAL MOTOR DIAGONAL ms=1500 port=2 rpm=180.6 mv=4515 ma=439 rev=2.6800 faults=2 valid=1
+QUAL DIAGONAL SAMPLE ms=1750 x=11.429 y=20.899 h=21.76 imu_raw=21.762 imu_delta=21.760 p7_cdeg=135853 p5_cdeg=-17640 cmdL=50 cmdR=50 valid=1
+QUAL MOTOR DIAGONAL ms=1750 port=6 rpm=-195.0 mv=-4540 ma=524 rev=-0.9533 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=1750 port=4 rpm=191.2 mv=4515 ma=568 rev=0.9600 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=1750 port=3 rpm=-196.2 mv=-4552 ma=497 rev=-3.4700 faults=2 valid=1
+QUAL MOTOR DIAGONAL ms=1750 port=2 rpm=192.6 mv=4577 ma=380 rev=3.4667 faults=2 valid=1
+QUAL DIAGONAL SAMPLE ms=2000 x=13.148 y=24.694 h=21.22 imu_raw=21.218 imu_delta=21.217 p7_cdeg=160269 p5_cdeg=-18730 cmdL=-25 cmdR=-25 valid=1
+QUAL MOTOR DIAGONAL ms=2000 port=6 rpm=-26.0 mv=2107 ma=680 rev=-1.4467 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=2000 port=4 rpm=37.8 mv=-2082 ma=987 rev=1.4600 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=2000 port=3 rpm=-29.4 mv=2070 ma=775 rev=-3.9833 faults=2 valid=1
+QUAL MOTOR DIAGONAL ms=2000 port=2 rpm=19.8 mv=-2088 ma=609 rev=3.9833 faults=2 valid=1
+QUAL DIAGONAL SAMPLE ms=2250 x=12.899 y=24.021 h=21.10 imu_raw=21.097 imu_delta=21.096 p7_cdeg=156085 p5_cdeg=-18765 cmdL=-12 cmdR=-12 valid=1
+QUAL MOTOR DIAGONAL ms=2250 port=6 rpm=32.6 mv=1300 ma=311 rev=-1.3133 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=2250 port=4 rpm=-34.8 mv=-1300 ma=446 rev=1.3267 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=2250 port=3 rpm=36.4 mv=1331 ma=332 rev=-3.8533 faults=2 valid=1
+QUAL MOTOR DIAGONAL ms=2250 port=2 rpm=-35.6 mv=-1324 ma=86 rev=3.8533 faults=2 valid=1
+QUAL DIAGONAL EXIT ms=2390 x=12.802 y=23.791 h=21.28 imu_raw=21.282 imu_delta=21.280 p7_cdeg=154600 p5_cdeg=-18765 cmdL=0 cmdR=0 valid=1
+QUAL MOTOR DIAGONAL ms=2390 port=6 rpm=11.0 mv=622 ma=254 rev=-1.2833 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=2390 port=4 rpm=-17.4 mv=-678 ma=481 rev=1.2967 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=2390 port=3 rpm=14.8 mv=671 ma=261 rev=-3.8200 faults=2 valid=1
+QUAL MOTOR DIAGONAL ms=2390 port=2 rpm=-18.8 mv=-684 ma=0 rev=3.8200 faults=2 valid=1
+QUAL DIAGONAL STOPPED ms=2410 x=12.801 y=23.788 h=21.28 imu_raw=21.285 imu_delta=21.283 p7_cdeg=154582 p5_cdeg=-18765 cmdL=0 cmdR=0 valid=1
+QUAL MOTOR DIAGONAL ms=2410 port=6 rpm=9.8 mv=62 ma=143 rev=-1.2833 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=2410 port=4 rpm=-9.6 mv=-43 ma=300 rev=1.3000 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=2410 port=3 rpm=14.8 mv=68 ma=157 rev=-3.8200 faults=2 valid=1
+QUAL MOTOR DIAGONAL ms=2410 port=2 rpm=-18.8 mv=-68 ma=0 rev=3.8200 faults=2 valid=1
+QUAL RESULT DIAGONAL elapsed_ms=2390 dx=12.801 dy=23.788 dh=21.28 xy_error=0.829 heading_error=-21.28 completed=1 reason=completed
+QUAL END: disable before approaching robot; measure physical endpoint; no further motion
+‡HNORMAL DRIVER START: no calibration trigger required
+ROUTE START units=inches,degrees clock_ms=17398
+ROUTE KEYBOARD READY: Space or R2 marks a waypoint; tap Space at least 1.1s apart
+ROUTE SAMPLE id=0 ms=0 valid=1 x=12.801 y=23.788 h=21.28 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=100 valid=1 x=12.801 y=23.788 h=21.28 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=200 valid=1 x=12.801 y=23.788 h=21.28 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=300 valid=1 x=12.801 y=23.788 h=21.28 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=400 valid=1 x=12.801 y=23.788 h=21.28 lift=0.00 claw=CLOSED toggle_cmd=0
+ERROR - pros.serial.terminal.terminal:reader - Couldn't find the response header in the device response after 2.0 s. Got  but was expecting aa55 - pros-cli version:3.5.6
+  File "pros\serial\devices\vex\vex_device.py", line 115, in _txrx_packet
+  File "pros\serial\devices\vex\vex_device.py", line 75, in _rx_packet
+OSError: Couldn't find the response header in the device response after 2.0 s. Got  but was expecting aa55
+WARNING - pros.serial.terminal.terminal:stop - Stopping terminal - pros-cli version:3.5.6
+Established terminal connection
+
+
+
+         [1;33m_+=+_[0m
+     [1;33m .-`  .  `-. [0m         8888888b.  8888888b.   .d88888b.   .d8888b.
+  [1;33m _+`     "     `+_ [0m      888   Y88b 888   Y88b d88P" "Y88b d88P  Y88b
+  [1;33m\\\sssssssssssss///[0m      888    888 888    888 888     888 Y88b.
+     [1;33m.ss\  [37m*[33m  /ss.[0m         888   d88P 888   d88P 888     888  "Y888b.
+ [1;33m.+bm[0m  [1;33m.s[37m  *  [33ms.[0m  [1;33mmd+.[0m     8888888P"  8888888P"  888     888     "Y88b.
+[1;33m.hMMMMs[0m [1;33m.[37m  *  [33m.[0m [1;33msMMMMh.[0m    888        888 T88b   888     888       "888
+ [1;33m`\hMMMb[0m [1;33m\[37m | [33m/[0m [1;33mdMMMh:[0m      888        888  T88b  Y88b. .d88P Y88b  d88P
+   [1;33m-SNMNo[0m  [1;33m-[0m  [1;33moNMNs-[0m       888        888   T88b  "Y88888P"   "Y8888P"
+     [1;33m`+dMh\./dMd/[0m
+        [1;33m`:yNy:`[0m                      [1;33mPowered by PROS for VEX V5[0m
+           [1;33m"[0m                Copyright (c) Purdue University ACM SIGBots
+Version:[1m        4.2.1[0m     Platform:  [1mV1.1.5 (b18)[0m     Uptime:[1m    0.000 s[0m
+Compiled:   [1mDec  1 2026 02:08:08[0m     Directory:  [1m                      [0m
+
+
+2474V BOOT: keep stationary; lift physically at verified home
+READY 2474V: drive=1 odom=1 mechanisms=1; autonomous uses src/autons.cpp
+QUALIFICATION DIAGONAL EMPTY FIELD; lift home; A/disable stops; one test per run
+DRIVE NATIVE CURRENT port=6 limit_ma=2500 draw_ma=0
+DRIVE NATIVE CURRENT port=4 limit_ma=2500 draw_ma=0
+MOTOR WARNING port=3 faults=2
+DRIVE NATIVE CURRENT port=3 limit_ma=2500 draw_ma=0
+MOTOR WARNING port=2 faults=2
+DRIVE NATIVE CURRENT port=2 limit_ma=2500 draw_ma=0
+QUAL TARGET x=12.000 y=24.000 h=0.00 timeout=5000 max=50 kind=1
+QUAL DIAGONAL START ms=0 x=0.000 y=0.000 h=0.00 imu_raw=-0.001 imu_delta=0.000 p7_cdeg=0 p5_cdeg=0 cmdL=0 cmdR=0 valid=1
+QUAL MOTOR DIAGONAL ms=0 port=6 rpm=0.0 mv=0 ma=0 rev=0.0000 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=0 port=4 rpm=0.0 mv=6 ma=0 rev=0.0000 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=0 port=3 rpm=0.0 mv=0 ma=0 rev=0.0000 faults=2 valid=1
+QUAL MOTOR DIAGONAL ms=0 port=2 rpm=0.0 mv=6 ma=0 rev=0.0000 faults=2 valid=1
+QUAL DIAGONAL SAMPLE ms=250 x=0.194 y=0.702 h=7.46 imu_raw=7.455 imu_delta=7.456 p7_cdeg=3296 p5_cdeg=-2268 cmdL=50 cmdR=0 valid=1
+QUAL MOTOR DIAGONAL ms=250 port=6 rpm=-97.2 mv=-4540 ma=1166 rev=-0.2933 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=250 port=4 rpm=97.8 mv=4540 ma=1186 rev=0.2833 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=250 port=3 rpm=-13.8 mv=0 ma=0 rev=0.0567 faults=2 valid=1
+QUAL MOTOR DIAGONAL ms=250 port=2 rpm=12.6 mv=0 ma=0 rev=-0.0567 faults=2 valid=1
+QUAL DIAGONAL SAMPLE ms=500 x=0.948 y=2.377 h=20.50 imu_raw=20.503 imu_delta=20.504 p7_cdeg=12314 p5_cdeg=-6627 cmdL=50 cmdR=22 valid=1
+QUAL MOTOR DIAGONAL ms=500 port=6 rpm=-123.4 mv=-4478 ma=981 rev=-0.7900 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=500 port=4 rpm=127.8 mv=4509 ma=967 rev=0.7700 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=500 port=3 rpm=-72.6 mv=-1639 ma=241 rev=-0.0467 faults=2 valid=1
+QUAL MOTOR DIAGONAL ms=500 port=2 rpm=67.6 mv=1620 ma=0 rev=0.0467 faults=2 valid=1
+QUAL DIAGONAL SAMPLE ms=750 x=2.479 y=4.828 h=25.94 imu_raw=25.939 imu_delta=25.940 p7_cdeg=28389 p5_cdeg=-9905 cmdL=50 cmdR=46 valid=1
+QUAL MOTOR DIAGONAL ms=750 port=6 rpm=-148.8 mv=-4503 ma=807 rev=-1.3433 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=750 port=4 rpm=147.2 mv=4497 ma=825 rev=1.3367 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=750 port=3 rpm=-141.0 mv=-4287 ma=718 rev=-0.4800 faults=2 valid=1
+QUAL MOTOR DIAGONAL ms=750 port=2 rpm=143.8 mv=4220 ma=545 rev=0.4833 faults=2 valid=1
+QUAL DIAGONAL SAMPLE ms=1000 x=4.713 y=8.813 h=26.17 imu_raw=26.172 imu_delta=26.172 p7_cdeg=55055 p5_cdeg=-11356 cmdL=45 cmdR=50 valid=1
+QUAL MOTOR DIAGONAL ms=1000 port=6 rpm=-186.6 mv=-4152 ma=459 rev=-2.0500 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=1000 port=4 rpm=175.8 mv=4213 ma=491 rev=2.0467 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=1000 port=3 rpm=-189.6 mv=-4571 ma=544 rev=-1.1867 faults=2 valid=1
+QUAL MOTOR DIAGONAL ms=1000 port=2 rpm=186.0 mv=4589 ma=412 rev=1.1933 faults=2 valid=1
+QUAL DIAGONAL SAMPLE ms=1250 x=6.950 y=12.941 h=25.03 imu_raw=25.033 imu_delta=25.033 p7_cdeg=82635 p5_cdeg=-12446 cmdL=45 cmdR=49 valid=1
+QUAL MOTOR DIAGONAL ms=1250 port=6 rpm=-177.6 mv=-4250 ma=450 rev=-2.8133 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=1250 port=4 rpm=185.8 mv=4355 ma=493 rev=2.8100 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=1250 port=3 rpm=-191.4 mv=-4521 ma=490 rev=-1.9967 faults=2 valid=1
+QUAL MOTOR DIAGONAL ms=1250 port=2 rpm=193.2 mv=4558 ma=377 rev=1.9967 faults=2 valid=1
+QUAL DIAGONAL SAMPLE ms=1500 x=9.337 y=17.569 h=23.90 imu_raw=23.896 imu_delta=23.897 p7_cdeg=113203 p5_cdeg=-13667 cmdL=50 cmdR=50 valid=1
+QUAL MOTOR DIAGONAL ms=1500 port=6 rpm=-190.6 mv=-4312 ma=358 rev=-3.5867 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=1500 port=4 rpm=191.4 mv=4312 ma=399 rev=3.5700 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=1500 port=3 rpm=-193.4 mv=-4528 ma=480 rev=-2.8133 faults=2 valid=1
+QUAL MOTOR DIAGONAL ms=1500 port=2 rpm=193.0 mv=4601 ma=365 rev=2.7967 faults=2 valid=1
+QUAL DIAGONAL SAMPLE ms=1750 x=11.763 y=21.789 h=23.22 imu_raw=23.221 imu_delta=23.221 p7_cdeg=141583 p5_cdeg=-16682 cmdL=45 cmdR=45 valid=1
+QUAL MOTOR DIAGONAL ms=1750 port=6 rpm=-196.8 mv=-4534 ma=492 rev=-4.3800 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=1750 port=4 rpm=198.8 mv=4534 ma=514 rev=4.3633 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=1750 port=3 rpm=-197.2 mv=-4540 ma=507 rev=-3.6100 faults=2 valid=1
+QUAL MOTOR DIAGONAL ms=1750 port=2 rpm=197.6 mv=4601 ma=382 rev=3.6133 faults=2 valid=1
+QUAL DIAGONAL SAMPLE ms=2000 x=13.347 y=24.641 h=23.02 imu_raw=23.022 imu_delta=23.022 p7_cdeg=160603 p5_cdeg=-18519 cmdL=-28 cmdR=-28 valid=1
+QUAL MOTOR DIAGONAL ms=2000 port=6 rpm=-6.2 mv=2489 ma=749 rev=-4.7133 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=2000 port=4 rpm=0.0 mv=-2476 ma=1005 rev=4.7133 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=2000 port=3 rpm=-6.2 mv=2476 ma=876 rev=-3.9667 faults=2 valid=1
+QUAL MOTOR DIAGONAL ms=2000 port=2 rpm=4.4 mv=-2489 ma=750 rev=3.9600 faults=2 valid=1
+QUAL DIAGONAL SAMPLE ms=2250 x=12.957 y=23.740 h=23.24 imu_raw=23.244 imu_delta=23.245 p7_cdeg=154828 p5_cdeg=-18536 cmdL=-8 cmdR=-8 valid=1
+QUAL MOTOR DIAGONAL ms=2250 port=6 rpm=24.8 mv=856 ma=211 rev=-4.5400 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=2250 port=4 rpm=-26.4 mv=-906 ma=410 rev=4.5433 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=2250 port=3 rpm=26.8 mv=930 ma=267 rev=-3.7900 faults=2 valid=1
+QUAL MOTOR DIAGONAL ms=2250 port=2 rpm=-26.6 mv=-887 ma=0 rev=3.7833 faults=2 valid=1
+QUAL DIAGONAL EXIT ms=2330 x=12.895 y=23.594 h=23.22 imu_raw=23.224 imu_delta=23.225 p7_cdeg=153905 p5_cdeg=-18536 cmdL=0 cmdR=0 valid=1
+QUAL MOTOR DIAGONAL ms=2330 port=6 rpm=17.8 mv=425 ma=0 rev=-4.5200 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=2330 port=4 rpm=-13.6 mv=-444 ma=556 rev=4.5200 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=2330 port=3 rpm=20.6 mv=437 ma=10 rev=-3.7733 faults=2 valid=1
+QUAL MOTOR DIAGONAL ms=2330 port=2 rpm=-15.8 mv=-271 ma=0 rev=3.7667 faults=2 valid=1
+QUAL DIAGONAL STOPPED ms=2350 x=12.892 y=23.586 h=23.22 imu_raw=23.220 imu_delta=23.221 p7_cdeg=153853 p5_cdeg=-18536 cmdL=0 cmdR=0 valid=1
+QUAL MOTOR DIAGONAL ms=2350 port=6 rpm=17.8 mv=18 ma=0 rev=-4.5200 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=2350 port=4 rpm=-13.6 mv=-31 ma=367 rev=4.5200 faults=0 valid=1
+QUAL MOTOR DIAGONAL ms=2350 port=3 rpm=21.2 mv=31 ma=0 rev=-3.7733 faults=2 valid=1
+QUAL MOTOR DIAGONAL ms=2350 port=2 rpm=-15.8 mv=-18 ma=0 rev=3.7667 faults=2 valid=1
+QUAL RESULT DIAGONAL elapsed_ms=2330 dx=12.892 dy=23.586 dh=23.22 xy_error=0.983 heading_error=-23.22 completed=1 reason=completed
+QUAL END: disable before approaching robot; measure physical endpoint; no further motion
+NORMAL DRIVER START: no calibration trigger required
+ROUTE START units=inches,degrees clock_ms=17386
+ROUTE KEYBOARD READY: Space or R2 marks a waypoint; tap Space at least 1.1s apart
+ROUTE SAMPLE id=0 ms=0 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=100 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=200 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=300 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=400 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=500 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=600 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=700 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=800 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=900 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1000 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1100 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1200 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1300 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1400 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1500 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1600 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1700 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1800 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1900 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2000 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2100 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2200 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2300 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2400 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2500 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2600 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2700 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2800 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2900 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3000 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3100 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3200 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3300 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3400 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3500 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3600 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3700 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3800 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3900 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=4000 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=4100 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=4200 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=4300 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=4400 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=4500 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=4600 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=4700 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=4800 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=4900 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=5000 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=5100 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=5200 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=5300 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=5400 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=5500 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=5600 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=5700 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=5800 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=5900 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=6000 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=6100 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=6200 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=6300 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=6400 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=6500 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=6600 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=6700 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=6800 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=6900 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=7000 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=7100 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=7200 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=7300 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=7400 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=7500 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=7600 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=7700 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=7800 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=7900 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=8000 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=8100 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=8200 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=8300 valid=1 x=12.891 y=23.583 h=23.21 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=8400 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=8500 valid=1 x=12.891 y=23.583 h=23.20 lift=0.00 claw=CLOSED toggle_cmd=0

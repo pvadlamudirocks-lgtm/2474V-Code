@@ -10,7 +10,7 @@ class Hardware {
 public:
     virtual ~Hardware()=default;
     virtual Mode mode()=0;
-    virtual bool healthy()=0; // all configured motors and P16, no optional devices
+    virtual bool healthy()=0; // lift motors and P16 only; Toggle checked by its writer
     virtual bool prepare_lift()=0; // configure native direction and BRAKE; no tare
     virtual bool reset_lift_position()=0;
     virtual double lift_position()=0;
@@ -55,5 +55,6 @@ private:
     ToggleResult toggle_result_=ToggleResult::idle;
     std::uint32_t last_=0,pulse_start_=0,pulse_duration_=0;
     bool pulse_active_=false,preset_accepted_=false;
+    bool lift_rearm_=false,toggle_rearm_=false;
 };
 }

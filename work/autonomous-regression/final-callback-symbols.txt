@@ -1,0 +1,5 @@
+0780b554 T autonomous
+0780b54a T competition_initialize
+0780b54c T disabled
+07807620 T initialize
+0780b574 T opcontrol

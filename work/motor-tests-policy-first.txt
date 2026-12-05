@@ -1,0 +1,3 @@
+PASS faults vs flags2/6, all masks, latches/API errors, no-motion uncertainty, thermal/current and bilateral/asymmetric/simultaneous degraded-drive qualification gates
+PASS actual runtime fault injection: locks, failed/partial motor writes, verified stop/recovery, heartbeat/A/controller/mode, quarantine, isolation, retained ledger/wrap
+PASS completed score retained after later service failure; cleanup stops remaining route without erasing score evidence

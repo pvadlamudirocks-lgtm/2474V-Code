@@ -1,0 +1,82 @@
+Established terminal connection
+WARNING - pros.serial.devices.vex.v5_user_device:read - Could not decode bytes: 766f6c746167653d362072706d3d302e30302063757272656e743d302074656d70657261747572653d34302e3020706f736974696f6e3d302e303030207265733b706f6e73655f6f627365727665643d3020756e6974733d3220676561723d31206572726e6f3d302f302f302f302f302f302f302f302f302f300a - pros-cli version:3.5.6
+WARNING - pros.serial.devices.vex.v5_user_device:read - Could not decode bytes: ff736f75744d4f544f525f4845414c5448206d733d3234333720706f72743d3139206465766963653d31206661756c74733d30206661756c743d4e4f4e4520666c6167733d3020666c61673d4e4f4e45206572726f72733d302073746174653d524541445554452053414d504c452069643d30206d733d3230302076616c69643d3120783d302e30303020793d2d302e30303020683d2d302e3030206c6966743d302e303020636c61773d434c4f53454420746f67676c655f636d643d300a - pros-cli version:3.5.6
+DRV ms=2677 y=0 x=0 mix=0,0 mv=0,0 active=0 armed=0 hh=0 corr=0 coast=0 fallback=0
+WARNING - pros.serial.devices.vex.v5_user_device:read - Could not decode bytes: 62736f7574524f5554452053414d504c452069643d30206d733d3330302076616c69643d3120783d302e3061636365707465643d302070656e64696e675f73746f703d30206f776e65723d3120726561736f6e3d6472697665720a - pros-cli version:3.5.6
+LOG_STATS dropped=0 truncated=0 write_failures=0 queued=2
+CONTINUITY id=competition.mode effect=3 first=2872 last=2877 count=2 duration=5 active=0 port=0 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=1 reason=driver
+CONTINUITY id=safety.stop effect=3 first=2357 last=2917 count=2 duration=560 active=0 port=0 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=1 reason=driver
+DRV ms=3037 y=0 x=0 mix=0,0 mv=0,0 active=1 armed=1 hh=0 corr=0 coast=0 fallback=0
+MOTOR_HEALTH ms=3037 port=14 device=1 faults=2 fault=HB flags=70 flag=?+ZVEL+ZPOS errors=0 state=ELECTRICAL control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=3037 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+ROUTE SAMPLE id=0 ms=100 valid=1 x=0.000 y=-0.000 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+DRV ms=3137 y=0 x=0 mix=0,0 mv=0,0 active=1 armed=1 hh=0 corr=0 coast=0 fallback=0
+ROUTE SAMPLE id=0 ms=200 valid=1 x=0.000 y=-0.000 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+DRV ms=3237 y=0 x=0 mix=0,0 mv=0,0 active=1 armed=1 hh=0 corr=0 coast=0 fallback=0
+ROUTE SAMPLE id=0 ms=300 valid=1 x=0.000 y=-0.000 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+DRV ms=3337 y=0 x=0 mix=0,0 mv=0,0 active=1 armed=1 hh=0 corr=0 coast=0 fallback=0
+ROUTE SAMPLE id=0 ms=400 valid=1 x=0.000 y=-0.000 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+MOTOR_HEALTH ms=3417 port=6 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=3417 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+DRV ms=3437 y=0 x=0 mix=0,0 mv=0,0 active=1 armed=1 hh=0 corr=0 coast=0 fallback=0
+WARNING - pros.serial.devices.vex.v5_user_device:read - Could not decode bytes: ff736f75744d4f544f525f4845414c5448206d733d3334333720706f72743d34206465766963653d31206661756c74733d30206661756c743d4e4f4e4520666c6167733d3020666c61673d61756c745f6163746976653d3020686973746f72795f6d61736b3d3020726571756573743d30206b696e643d3120726571756573745f6d733d3334333720726571756573745f6f6b3d3120766f6c746167653d302072706d3d302e30302063757272656e743d302074656d70657261747572653d34302e3020706f736974696f6e3d302e30303020726573706f6e73655f356f627365727665643d3020756e6974733d3120676561723d32206572726e6f3d302f302f302f302f302f302f302f302f302f300a - pros-cli version:3.5.6
+ROUTE SAMPLE id=0 ms=500 valid=1 x=0.000 y=-0.000 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+MOTOR_HEALTH ms=3457 port=3 device=1 faults=2 fault=HB flags=64 flag=? errors=0 state=ELECTRICAL control_fault_active=0 history_mask=2 request=0 kind=1 request_ms=3457 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=3477 port=2 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=3477 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=45.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+WARNING - pros.serial.devices.vex.v5_user_device:read - Could not decode bytes: ff736f75744d4f544f525f4845414c5448206d733d3334393720706f72743d3133206465766963653d31206661756c74733d30206661756c743d4e4f4e4520666c6167733d3620666c61673d5a56454c2b5a504f53206572726f72733d302073746174653d524541445920636f6e74726f6c5f6661756c745f6163746976653d3020686973746f72795f6d61736b3d3020726571756573743d30206b696e643d3120726571756573745f6d733d3334393720726571756573745f6f6b3d3120766f6c746167653d30207270627365727665643d3020756e6974733d3220676561723d31206572726e6f3d302f302f302f302f302f302f302f302f302f300a - pros-cli version:3.5.6
+DRV ms=3637 y=0 x=0 mix=0,0 mv=0,0 active=1 armed=1 hh=0 corr=0 coast=0 fallback=0
+WARNING - pros.serial.devices.vex.v5_user_device:read - Could not decode bytes: 62736f7574524f5554452053414d504c452069643d30206d733d3730302076616c69643d3120783d302e30303020793d2d302e30303020683d2d302e3030206c6966743d302e303020636c61773d434c4f5345592069643d636f6e74726f6c6c6572206566666563743d302066697273743d32333737206c6173743d3233373720636f756e743d31206475726174696f6e3d31363430206163746976653d3020706f72743d30207265636f766572795f617474656d707465643d30207265636f766572795f61636365707465643d302070656e64696e675f73746f703d30206f776e65723d3120726561736f6e3d6472697665720a - pros-cli version:3.5.6
+WARNING - pros.serial.devices.vex.v5_user_device:read - Could not decode bytes: 3f736f75744c4f475f53544154532064726f707065643d30207472756e63617465643d302077726974655f6661696c757265733d30207175657565643d6f72743d30207265636f766572795f617474656d707465643d30207265636f766572795f61636365707465643d302070656e64696e675f73746f703d30206f776e65723d3120726561736f6e3d6472697665720a - pros-cli version:3.5.6
+DRV ms=4037 y=0 x=0 mix=0,0 mv=0,0 active=1 armed=1 hh=0 corr=0 coast=0 fallback=0
+ROUTE SAMPLE id=0 ms=1100 valid=1 x=0.000 y=-0.000 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+DRV ms=4137 y=0 x=0 mix=0,0 mv=0,0 active=1 armed=1 hh=0 corr=0 coast=0 fallback=0
+ROUTE SAMPLE id=0 ms=1200 valid=1 x=0.000 y=-0.000 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+MOTOR_HEALTH ms=4157 port=14 device=1 faults=2 fault=HB flags=70 flag=?+ZVEL+ZPOS errors=0 state=ELECTRICAL control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=4157 request_ok=1 voltage=-6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+DRV ms=4237 y=0 x=0 mix=0,0 mv=0,0 active=1 armed=1 hh=0 corr=0 coast=0 fallback=0
+WARNING - pros.serial.devices.vex.v5_user_device:read - Could not decode bytes: 63736f7574524f5554452053414d504c452069643d306f7574445256206d733d3433333720793d3020783d30206d69783d302c30206d763d302c30206163746976653d312061726d65643d312068683d3020636f72723d3020636f6173743d302066616c6c6261636b3d300a - pros-cli version:3.5.6
+ROUTE SAMPLE id=0 ms=1400 valid=1 x=0.000 y=-0.000 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+DRV ms=4437 y=0 x=0 mix=0,0 mv=0,0 active=1 armed=1 hh=0 corr=0 coast=0 fallback=0
+ROUTE SAMPLE id=0 ms=1500 valid=1 x=0.000 y=-0.000 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+DRV ms=4537 y=0 x=0 mix=0,0 mv=0,0 active=1 armed=1 hh=0 corr=0 coast=0 fallback=0
+MOTOR_HEALTH ms=4537 port=6 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=4537 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+ROUTE SAMPLE id=0 ms=1600 valid=1 x=0.000 y=-0.000 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+MOTOR_HEALTH ms=4557 port=4 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=4557 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=4577 port=3 device=1 faults=2 fault=HB flags=64 flag=? errors=0 state=ELECTRICAL control_fault_active=0 history_mask=2 request=0 kind=1 request_ms=4577 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=4597 port=2 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=4597 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=45.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=4617 port=13 device=1 faults=0 fault=NONE flags=6 flag=ZVEL+ZPOS errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=4617 request_ok=1 voltage=6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+DRV ms=4637 y=0 x=0 mix=0,0 mv=0,0 active=1 armed=1 hh=0 corr=0 coast=0 fallback=0
+WARNING - pros.serial.devices.vex.v5_user_device:read - Could not decode bytes: 63736f7574524f5554452053414d504c452069643d30206d733d313730302076616c616c6c6261636b3d300a - pros-cli version:3.5.6
+ROUTE SAMPLE id=0 ms=2000 valid=1 x=0.000 y=-0.000 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+WARNING - pros.serial.devices.vex.v5_user_device:read - Could not decode bytes: b0736f7574434f4e54494e554954592069643d636f6e74726f6c6c6572206566666563743d302066697273743d32333737206c6173743d3233373720636f756e743d31206475726174696f6e3d32363430206163746976653d3020706f72743d30207265636f766572795f617474656d7072743d30207265636f766572795f617474656d707465643d30207265636f766572795f61636365707465643d302070656e64696e675f73746f703d30206f776e65723d3120726561736f6e3d6472697665720a - pros-cli version:3.5.6
+DRV ms=5037 y=0 x=0 mix=0,0 mv=0,0 active=1 armed=1 hh=0 corr=0 coast=0 fallback=0
+ROUTE SAMPLE id=0 ms=2100 valid=1 x=0.000 y=-0.000 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+DRV ms=5137 y=0 x=0 mix=0,0 mv=0,0 active=1 armed=1 hh=0 corr=0 coast=0 fallback=0
+ROUTE SAMPLE id=0 ms=2200 valid=1 x=0.000 y=-0.000 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+DRV ms=5237 y=0 x=0 mix=0,0 mv=0,0 active=1 armed=1 hh=0 corr=0 coast=0 fallback=0
+ROUTE SAMPLE id=0 ms=2300 valid=1 x=0.000 y=-0.000 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+WARNING - pros.serial.devices.vex.v5_user_device:read - Could not decode bytes: ff736f75744d4f544f525f4845414c5448206d733d74445256206d733d3534333720793d3020783d30206d69783d302c30206d763d302c30206163746976653d312061726d65643d312068683d3020636f72723d3020636f6173743d302066616c6c6261636b3d300a - pros-cli version:3.5.6
+ROUTE SAMPLE id=0 ms=2500 valid=1 x=0.000 y=-0.000 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+DRV ms=5537 y=0 x=0 mix=0,0 mv=0,0 active=1 armed=1 hh=0 corr=0 coast=0 fallback=0
+ROUTE SAMPLE id=0 ms=2600 valid=1 x=0.000 y=-0.000 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+DRV ms=5637 y=0 x=0 mix=0,0 mv=0,0 active=1 armed=1 hh=0 corr=0 coast=0 fallback=0
+ROUTE SAMPLE id=0 ms=2700 valid=1 x=0.000 y=-0.000 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+MOTOR_HEALTH ms=5657 port=6 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=5657 request_ok=1 voltage=6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=5677 port=4 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=5677 request_ok=1 voltage=6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=5697 port=3 device=1 faults=2 fault=HB flags=64 flag=? errors=0 state=ELECTRICAL control_fault_active=0 history_mask=2 request=0 kind=1 request_ms=5697 request_ok=1 voltage=6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=5717 port=2 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=5717 request_ok=1 voltage=-6 rpm=0.00 current=0 temperature=45.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+DRV ms=5737 y=0 x=0 mix=0,0 mv=0,0 active=1 armed=1 hh=0 corr=0 coast=0 fallback=0
+MOTOR_HEALTH ms=5737 port=13 device=1 faults=0 fault=NONE flags=6 flag=ZVEL+ZPOS errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=5737 request_ok=1 voltage=-6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+ROUTE SAMPLE id=0 ms=2800 valid=1 x=0.000 y=-0.000 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+WARNING - pros.serial.devices.vex.v5_user_device:read - Could not decode bytes: ff736f75744d4f544f525f4845414c5448206d733d3537373720706f72743d3135206465766963653d31206661756c74733d30206661756c743d4e4f4e4520666c6167733d3620666c61673d5a56454c2b5a504f53206572726f72733d302073746174653d524541445920636f6e74726f6c5f6661756c745f6163746976653d3020686973746f72795f6d61736b3d3020726571756573743d30206b696e302e30303020683d2d302e3030206c6966743d302e303020636c61773d434c4f53454420746f67676c655f636d643d300a - pros-cli version:3.5.6
+DRV ms=5937 y=0 x=0 mix=0,0 mv=0,0 active=1 armed=1 hh=0 corr=0 coast=0 fallback=0
+WARNING - pros.serial.devices.vex.v5_user_device:read - Could not decode bytes: 63736f7574524f5554452053414d504c452069643d30206d733d333030302076616c69643d3120783d302e30303020793d2d302e30303020683d2d302e3030206c6966743d302e303020636c61773d434c4f534544746f703d30206f776e65723d3120726561736f6e3d6472697665720a - pros-cli version:3.5.6
+CONTINUITY id=safety.stop effect=3 first=2357 last=2917 count=2 duration=560 active=0 port=0 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=1 reason=driver
+WARNING - pros.serial.devices.vex.v5_user_device:read - Could not decode bytes: 58736f7574445256206d733d3630333720794c452069643d30206d733d333230302076616c69643d3120783d2d302e30303020793d302e30303020683d302e3030206c6966743d302e303020636c61773d434c4f53454420746f67676c655f636d643d300a - pros-cli version:3.5.6
+DRV ms=6237 y=0 x=0 mix=0,0 mv=0,0 active=1 armed=1 hh=0 corr=0 coast=0 fallback=0
+WARNING - pros.serial.devices.vex.v5_user_device:read - Could not decode bytes: 63736f7574524f5554452053414d504c452069643d30206d733d333330302076616c69643d3120783d302e30303020793d2d3074445256206d733d3634333720793d3020783d30206d69783d302c30206d763d302c30206163746976653d312061726d65643d312068683d3020636f72723d3020636f6173743d302066616c6c6261636b3d300a - pros-cli version:3.5.6
+ROUTE SAMPLE id=0 ms=3500 valid=1 x=0.000 y=-0.000 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+DRV ms=6537 y=0 x=0 mix=0,0 mv=0,0 active=1 armed=1 hh=0 corr=0 coast=0 fallback=0
+ROUTE SAMPLE id=0 ms=3600 valid=1 x=0.000 y=-0.000 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+DRV ms=6637 y=0 x=0 mix=0,0 mv=0,0 active=1 armed=1 hh=0 corr=0 coast=0 fallback=0
+ROUTE SAMPLE id=0 ms=3700 valid=1 x=0.000 y=-0.000 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+DRV ms=6737 y=0 x=0 mix=0,0 mv=0,0 active=1 armed=1 hh=0 corr=0 coast=0 fallback=0
+ROUTE SAMPLE id=0 ms=3800 valid=1 x=0.000 y=-0.000 h=-0.00 lift=0.00 claw=CLOSED toggle_cmd=0
+MOTOR_HEALTH ms=6777 port=6 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=6777 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0

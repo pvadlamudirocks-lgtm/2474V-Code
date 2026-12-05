@@ -1,0 +1,97 @@
+{
+  "captured_logs": [
+    {
+      "file": "Historical-Pinnacle_V8_Working_Baseline_Log.txt",
+      "bytes": 107698,
+      "sha256": "1dfd4639e4079dd1fcb8cc3d856776d7ef99384f132f4f6ec7ef848f66625e9a",
+      "banner": null,
+      "compiled": null,
+      "samples": 0,
+      "transitions": [],
+      "autonomous_samples": 0,
+      "max_auton_callbacks": 0,
+      "decode_warnings": 0,
+      "classification": "Filename says ModeProbe but contents are main-app telemetry; not independent-probe evidence"
+    },
+    {
+      "file": "ModeProbe-20261205-055116.txt",
+      "bytes": 22769,
+      "sha256": "b460b49913af33ba648b0bd0746fc6a91fef1407cd7882c85fc73df2701a473c",
+      "banner": null,
+      "compiled": null,
+      "samples": 0,
+      "transitions": [],
+      "autonomous_samples": 0,
+      "max_auton_callbacks": 0,
+      "decode_warnings": 19,
+      "classification": "Filename says ModeProbe but contents are main-app telemetry; not independent-probe evidence"
+    },
+    {
+      "file": "ModeProbe-20261205-060538.txt",
+      "bytes": 8062,
+      "sha256": "b9f997e4c9260bc6f3f70ac7c2ecb4e5d9c6adc743119ae76b0c73c92212c938",
+      "banner": "Version:\u001b[1m        4.2.1\u001b[0m     Platform:  \u001b[1mV1.1.5 (b18)\u001b[0m     Uptime:\u001b[1m    0.000 s\u001b[0m",
+      "compiled": "Compiled:   \u001b[1mDec  5 2026 05:49:44\u001b[0m     Directory:  \u001b[1m                      \u001b[0m",
+      "samples": 36,
+      "last_ms": 8667,
+      "transitions": [
+        {
+          "ms": 2,
+          "status": 0,
+          "disabled": 0,
+          "auton": 0,
+          "connected": 0,
+          "field": 0,
+          "switch": 0,
+          "callbacks_init": 1,
+          "callbacks_compinit": 0,
+          "callbacks_disabled": 0,
+          "callbacks_auton": 0,
+          "callbacks_driver": 1
+        },
+        {
+          "ms": 2887,
+          "status": 5,
+          "disabled": 1,
+          "auton": 0,
+          "connected": 1,
+          "field": 0,
+          "switch": 1,
+          "callbacks_init": 1,
+          "callbacks_compinit": 1,
+          "callbacks_disabled": 0,
+          "callbacks_auton": 0,
+          "callbacks_driver": 1
+        },
+        {
+          "ms": 2947,
+          "status": 0,
+          "disabled": 0,
+          "auton": 0,
+          "connected": 0,
+          "field": 0,
+          "switch": 0,
+          "callbacks_init": 1,
+          "callbacks_compinit": 1,
+          "callbacks_disabled": 0,
+          "callbacks_auton": 0,
+          "callbacks_driver": 2
+        }
+      ],
+      "autonomous_samples": 0,
+      "max_auton_callbacks": 0,
+      "decode_warnings": 1,
+      "classification": "Actual ModeProbe capture"
+    }
+  ],
+  "decision_replay": "PASS 0->5 compinit;5->0 driver; genuine autonomous statuses2/6/14 select autonomous",
+  "compiled_sources_verified": 643,
+  "saved_and_root_binaries_verified": 3,
+  "robot_source_changes_this_followup": 0,
+  "uploads": 0,
+  "limitations": [
+    "20ms observer sampling does not exclude sub-sample pulses; kernel callback count also remains zero.",
+    "Available physical capture ends at8667ms, not the15167ms in the user narrative.",
+    "competition connected bit is not controller radio link connectivity."
+  ]
+}

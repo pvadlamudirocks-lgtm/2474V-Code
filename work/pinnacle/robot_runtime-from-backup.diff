@@ -1,0 +1,194 @@
+diff --git a/work/pinnacle/baseline/src/robot_runtime.cpp b/src/robot_runtime.cpp
+index 8b22959..ea0aec0 100644
+--- a/work/pinnacle/baseline/src/robot_runtime.cpp
++++ b/src/robot_runtime.cpp
+@@ -1,4 +1,7 @@
+-#include "robot_runtime.hpp"
++#include "robot_runtime.hpp"
++#include "pinnacle_config.hpp"
++#include "pinnacle_logger.hpp"
++#include "native_stationarity.hpp"
+ #include "auton_commands.hpp"
+ #include "recorded_preload.hpp"
+ #include "v8_lift_service.hpp"
+@@ -190,21 +193,29 @@ bool native_health(bool capture=false,bool open_trace=false){
+ // Keyboard input is diagnostic-only. The separate low-priority reader may
+ // block on serial stdin without blocking the route recorder or motor control.
+ std::atomic<unsigned> route_keyboard_session{0};
+-std::atomic<unsigned> route_keyboard_pending{0};
++std::atomic<unsigned> route_keyboard_pending{0};
++std::atomic<unsigned> calibration_control_session{0};
++std::atomic<int> calibration_control{0};
+ void route_keyboard_reader(void*){
+     unsigned previous_space=0;
+     bool seen_space=false;
+     unsigned last_session=0;
+     for(;;){
+         unsigned char key=0;
+-        const auto n=::read(STDIN_FILENO,&key,1);
+-        if(n!=1){pros::delay(20);continue;}
++        const unsigned read_session=route_keyboard_session.load();
++        const auto n=::read(STDIN_FILENO,&key,1);
++        if(n!=1){pros::delay(20);continue;}
++        if(robot::pinnacle::config::calibration_mode!=robot::pinnacle::Mode::off){
++            if(!read_session||read_session!=route_keyboard_session.load())continue;
++            if(key=='c'||key=='r'){calibration_control.store(key);calibration_control_session.store(read_session);continue;}
++        }
+         if(key!=' ')continue;
+         const unsigned now=pros::millis();
+         const unsigned session=route_keyboard_session.load();
+         // Suppress OS key-repeat bursts; brief taps over 1.1 s apart mark.
+         if(session!=last_session){seen_space=false;last_session=session;}
+-        const bool fresh=!seen_space || now-previous_space>=1100u;
++        const unsigned debounce=robot::pinnacle::config::calibration_mode==robot::pinnacle::Mode::off?1100u:80u;
++        const bool fresh=!seen_space || now-previous_space>=debounce;
+         previous_space=now;seen_space=true;
+         if(session!=0 && fresh)route_keyboard_pending.store(session);
+     }
+@@ -228,6 +239,8 @@ void route_recorder(void*){
+             driver_mode();
+ 
+         if(!active){
++            robot::pinnacle::calibrationEnd();
++            calibration_control_session.store(0);
+             route_keyboard_session.store(0);
+             route_keyboard_pending.store(0);
+             if(recording){
+@@ -268,6 +281,20 @@ void route_recorder(void*){
+ 
+         previous_r2 = !button_valid || r2 == 1;
+ 
++        if(robot::pinnacle::config::calibration_mode!=robot::pinnacle::Mode::off){
++            const auto q=chassis.getPose();
++            int commanded_claw=-1;
++            double commanded_lift=robot::pinnacle::unknown;
++            if(mechanism_mutex.take(0)){
++                const auto st=mechanism_controller.status();
++                commanded_lift=st.lift.target;
++                if(st.claw_known)commanded_claw=st.claw_open?1:0;
++                mechanism_mutex.give();
++            }
++            const int control=calibration_control_session.exchange(0)==session?calibration_control.exchange(0):0;
++            robot::pinnacle::calibrationTick(session,now,mark,control,{q.x,q.y,q.theta},mechanism_hw.lift_position(),commanded_claw,commanded_lift);
++            pros::delay(20);continue;
++        }
+         if(now - last_sample >= 100 || mark){
+             last_sample = now;
+ 
+@@ -1090,7 +1117,36 @@ public:
+         std::printf("LIFT TEST START clearance=authored score=0.00 cap_mv=6000 kp=80.00 ki=500.00 tolerance=4.00 settle_ms=200\n");
+         return true;
+     }
+-    void enableSecondScoreHomeHold(){
++    // New Pinnacle path only. Existing home-release and V8 paths are unchanged.
++    bool pinnacleStationary(){
++        NativeStationarity s;
++        s.authorized=acquired_&&strict_overlap_&&owner==Owner::autonomous&&ready&&!faulted&&
++            overlap_mode_ok()&&emergency_clear()&&now()-started_<deadline_;
++        s.feedback_valid=true;s.motion_active=chassis.isInMotion();
++        s.left_command=left_command.load();s.right_command=right_command.load();
++        const auto q=chassis.getPose();s.pose={q.x,q.y,q.theta};unsigned i=0;
++        for(int port:{6,4,3,2}){errno=0;s.rpm[i++]=pros::c::motor_get_actual_velocity(port);s.feedback_valid&=!errno;}
++        return stationaryFeedback(s)&&owner==Owner::autonomous&&!faulted&&overlap_mode_ok()&&emergency_clear();
++    }
++    bool pinnacleOpen(Pose release,double target,double xy,double heading,double lift_tolerance){
++        Lock transition(transition_mutex);Lock mechanism(mechanism_mutex);
++        if(!strict_overlap_||!pinnacle::config::native_review_approved||!pinnacleStationary())return false;
++        const double lift=mechanism_hw.lift_position();const auto q=chassis.getPose();
++        if(!healthy_lift()||!std::isfinite(lift)||!std::isfinite(target)||!lift_.status().settled||
++            std::abs(lift-target)>lift_tolerance||std::hypot(q.x-release.x,q.y-release.y)>xy||
++            std::abs(pinnacle::headingError(q.theta,release.heading))>heading)return false;
++        return mechanism_controller.pinnacle_claw(true);
++    }
++    void pinnacleStopMotion(){
++        Lock transition(transition_mutex);
++        {Lock output(output_mutex);owner=Owner::none;if(!raw_zero())faulted=true;}
++        drain_native(); // revoked outputs until the canceled native writer has drained
++        {Lock output(output_mutex);
++         if(acquired_&&!faulted&&strict_overlap_&&overlap_mode_ok()&&emergency_clear()&&now()-started_<deadline_)
++            owner=Owner::autonomous;
++        }
++    }
++    void enableSecondScoreHomeHold(){
+         second_score_home_hold_=true;
+         home_hold_={};
+         std::printf("SECOND SCORE HOME HOLD enabled: target=0, engage<=1.25, release>=2.5, support=1000..1800 mV; lower guard unchanged\n");
+@@ -1223,7 +1279,71 @@ public:
+     }
+ };
+ }
+-void runAutonomous(std::initializer_list<Command> commands){
++// Composition keeps the new experimental contract out of the old executor.
++class PinnacleNativeAdapter final : public pinnacle::Port {
++    NativePort native_{pinnacle::config::plan.deadline,true};
++    bool loader_armed_=false,latest_lift_settled_=false;
++public:
++    bool begin() override {return pinnacle::config::native_review_approved&&native_.begin();}
++    unsigned now() override{return native_.now();}
++    void delay10() override{native_.delay10();}
++    bool service(Sample& s) override{
++        // New loaded infrastructure never inherits the legacy trace fault allowance.
++        for(int p:{6,4,3,2}){errno=0;const auto bits=pros::c::motor_get_faults(p);if(errno||bits!=0)return false;}
++        const bool ok=native_.service(s);latest_lift_settled_=ok&&s.settled;return ok;
++    }
++    bool setPose(Pose p) override{return native_.setPose(p);}
++    bool claw(bool open,Pose p={}) override{return !open&&native_.claw(false,p);}
++    bool motion(const Command& c) override{return native_.motion(c);}
++    bool lift(double d,unsigned ms) override{return native_.lift(d,ms);}
++    void stage(int n) override{loader_armed_=false;native_.stage(n);}
++    void finish(const char* e) override{native_.finish(e);}
++    bool stationary() override{return native_.pinnacleStationary();}
++    bool openAt(Pose p,double z,double xy,double h,double lt) override{return native_.pinnacleOpen(p,z,xy,h,lt);}
++    bool loaderClear() override{
++        if(!pinnacle::config::loader_confirmation_enabled||!stationary())return false;
++        errno=0;const int r2=hw::controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2);
++        if(errno||(r2!=0&&r2!=1)){loader_armed_=false;return false;}
++        if(r2==0){loader_armed_=true;return false;}
++        if(!loader_armed_)return false;
++        loader_armed_=false;
++        std::printf("PINNACLE LOADER CLEAR: fresh operator R2 confirmation; human observed, not sensor inferred\n");
++        return true;
++    }
++    pinnacle::Range range(int index) override{return pinnacle::readRange(index);}
++    bool geometryValid(int index,double lift) override{
++        if(index<0||index>=3)return false;
++        const auto& g=pinnacle::config::geometry[index];
++        if(g.lift_mounted&&!g.stack_visibility_qualified){
++            Lock mechanism(mechanism_mutex);const auto st=mechanism_controller.status();
++            if(!st.claw_known||!st.claw_open)return false;
++        }
++        return g.calibrated&&std::isfinite(g.x)&&std::isfinite(g.y)&&std::isfinite(g.yaw)&&
++            (!g.lift_mounted||(latest_lift_settled_&&std::isfinite(g.lift)&&std::isfinite(g.lift_tolerance)&&g.lift_tolerance>=0&&std::abs(lift-g.lift)<=g.lift_tolerance));
++    }
++    void stopMotion() override{native_.pinnacleStopMotion();}
++    bool checkpoint(const pinnacle::Stage& stage,const Sample&) override{
++        if(stage.sensor<0||stage.sensor>=3)return false;
++        std::array<pinnacle::Range,3> readings;Sample current{};
++        for(auto& r:readings){
++            if(!service(current)||!stationary())return false;
++            r=range(stage.sensor);delay10();
++        }
++        if(!service(current)||!stationary())return false;
++        const auto correction=pinnacle::wallCorrection(current.pose,pinnacle::config::geometry[stage.sensor],stage.wall,
++            readings,now(),0,current.lift,current.settled,!geometryValid(stage.sensor,current.lift));
++        if(!correction){std::printf("PINNACLE WALL SKIP reason=%s\n",correction.reason);return true;}
++        // Explicit stationary checkpoint only; never a boot or arbitrary sensor reset.
++        return setPose(correction.pose);
++    }
++};
++void runConfiguredPinnacle(){
++    if(!pinnacle::config::native_review_approved){std::printf("PINNACLE LOCKED: native review, calibration and loader-clear input pending\n");return;}
++    PinnacleNativeAdapter port;
++    const auto r=pinnacle::execute(pinnacle::config::plan,port);
++    std::printf("PINNACLE OFFLINE ROUTE result=%s stage=%u\n",r?"complete":r.error,(unsigned)r.command);
++}
++void runAutonomous(std::initializer_list<Command> commands){
+     NativePort port;
+     const auto result=execute(commands.begin(),commands.size(),port);
+     if(!result)std::printf("AUTON COMMAND STOP index=%u reason=%s\n",(unsigned)result.command,result.error);
+@@ -1563,3 +1683,5 @@ void runRecordedPreload(const RecordedPreload& route,const RecordedStack* stack,
+ }
+ 
+ }
++
++namespace robot::pinnacle { void runConfigured(){robot::auton::runConfiguredPinnacle();} }

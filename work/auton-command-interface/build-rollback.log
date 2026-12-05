@@ -1,0 +1,63 @@
+Compiled auton_commands.cpp
+In file included from include/lemlib/logger/logger.hpp:9,
+                 from include/lemlib/api.hpp:8,
+                 from include/chassis.hpp:2,
+                 from C:\Users\vadla\Downloads\2474V-LemLib-2E\src\autons.cpp:3:
+include/lemlib/logger/baseSink.hpp: In member function 'void lemlib::BaseSink::log(lemlib::Level, fmt::v10::format_string<T ...>, T&& ...)':
+include/lemlib/logger/baseSink.hpp:80:78: warning: missing initializer for member 'lemlib::Message::message' [-Wmissing-field-initializers]
+   80 |             Message message = Message {.level = level, .time = pros::millis()};
+      |                                                                              ^
+Compiled autons.cpp
+In file included from include/lemlib/logger/logger.hpp:9,
+                 from include/lemlib/api.hpp:8,
+                 from include/chassis.hpp:2,
+                 from C:\Users\vadla\Downloads\2474V-LemLib-2E\src\chassis.cpp:1:
+include/lemlib/logger/baseSink.hpp: In member function 'void lemlib::BaseSink::log(lemlib::Level, fmt::v10::format_string<T ...>, T&& ...)':
+include/lemlib/logger/baseSink.hpp:80:78: warning: missing initializer for member 'lemlib::Message::message' [-Wmissing-field-initializers]
+   80 |             Message message = Message {.level = level, .time = pros::millis()};
+      |                                                                              ^
+Compiled chassis.cpp
+Compiled driver_control.cpp
+Compiled driver_pros_adapter.cpp
+In file included from include/lemlib/logger/logger.hpp:9,
+                 from include/lemlib/api.hpp:8,
+                 from include/chassis.hpp:2,
+                 from C:\Users\vadla\Downloads\2474V-LemLib-2E\src\driver_runtime.cpp:2:
+include/lemlib/logger/baseSink.hpp: In member function 'void lemlib::BaseSink::log(lemlib::Level, fmt::v10::format_string<T ...>, T&& ...)':
+include/lemlib/logger/baseSink.hpp:80:78: warning: missing initializer for member 'lemlib::Message::message' [-Wmissing-field-initializers]
+   80 |             Message message = Message {.level = level, .time = pros::millis()};
+      |                                                                              ^
+Compiled driver_runtime.cpp
+Compiled lift_control.cpp
+Compiled main.cpp
+Compiled mechanisms_pros_adapter.cpp
+Compiled mechanisms.cpp
+In file included from include/lemlib/logger/logger.hpp:9,
+                 from include/lemlib/api.hpp:8,
+                 from include/chassis.hpp:2,
+                 from C:\Users\vadla\Downloads\2474V-LemLib-2E\src\motion_log.cpp:3:
+include/lemlib/logger/baseSink.hpp: In member function 'void lemlib::BaseSink::log(lemlib::Level, fmt::v10::format_string<T ...>, T&& ...)':
+include/lemlib/logger/baseSink.hpp:80:78: warning: missing initializer for member 'lemlib::Message::message' [-Wmissing-field-initializers]
+   80 |             Message message = Message {.level = level, .time = pros::millis()};
+      |                                                                              ^
+Compiled motion_log.cpp
+In file included from include/lemlib/logger/logger.hpp:9,
+                 from include/lemlib/api.hpp:8,
+                 from include/chassis.hpp:2,
+                 from C:\Users\vadla\Downloads\2474V-LemLib-2E\src\robot_runtime.cpp:5:
+include/lemlib/logger/baseSink.hpp: In member function 'void lemlib::BaseSink::log(lemlib::Level, fmt::v10::format_string<T ...>, T&& ...)':
+include/lemlib/logger/baseSink.hpp:80:78: warning: missing initializer for member 'lemlib::Message::message' [-Wmissing-field-initializers]
+   80 |             Message message = Message {.level = level, .time = pros::millis()};
+      |                                                                              ^
+C:\Users\vadla\Downloads\2474V-LemLib-2E\src\robot_runtime.cpp: In function 'void robot::initialize_robot()':
+C:\Users\vadla\Downloads\2474V-LemLib-2E\src\robot_runtime.cpp:335:5: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  335 |     if(attempted)return;attempted=true;
+      |     ^~
+C:\Users\vadla\Downloads\2474V-LemLib-2E\src\robot_runtime.cpp:335:25: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  335 |     if(attempted)return;attempted=true;
+      |                         ^~~~~~~~~
+Compiled robot_runtime.cpp
+   text	   data	    bss	    dec	    hex	filename
+2329595	   6542	60017181	62353318	3b76fa6	C:\Users\vadla\Downloads\2474V-LemLib-2E\work\auton-command-interface\build-0\cold.package.elf
+  31122	     24	48235755	48266901	2e07e95	C:\Users\vadla\Downloads\2474V-LemLib-2E\work\auton-command-interface\build-0\hot.package.elf
+PASS installed PROS ARM compile/link, V5 binaries, Commands=0; no upload

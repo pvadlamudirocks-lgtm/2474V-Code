@@ -1,0 +1,6 @@
+PASS actual main dispatch: Timed Run/switch/field, disabled, driver veto, live signal fallback, duplicate/stale callbacks, retained AUTON disable, entry rejection, callback and driver transition
+In file included from tests/autonomous_entry_regression_test.cpp:18:
+work/autonomous-regression/entry_under_test.hpp: In function 'bool entry_under_test()':
+work/autonomous-regression/entry_under_test.hpp:13:44: error: 'mechanisms' has not been declared
+   13 |         if(status.fault||status.lift.mode==mechanisms::LiftMode::fault||!status.claw_known)return false;
+      |                                            ^~~~~~~~~~

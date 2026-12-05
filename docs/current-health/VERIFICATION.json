@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-04",
+  "backup": "C:\\Users\\vadla\\Downloads\\2474V-LemLib-2E\\backups\\current-health-20261204-170937\\current-project.zip",
+  "backup_files_sha_verified": 1103,
+  "backup_sha256": "8548340EA28E9527283347B769C71F696811580965FC1F4D648928DD46A24605",
+  "runtime_changes": [
+    {
+      "file": "include/continuity.hpp",
+      "status": "modified",
+      "before": "BABAEAB8A1DF6D2306259C22C6EC0AAEEE15BB86AA2CE01C644AC394FB61AF2A",
+      "after": "5398399C2E0C943D4D9BB573317D03FD78DDA4471226B16FE023E4A69345AB76"
+    },
+    {
+      "file": "include/motor_health.hpp",
+      "status": "modified",
+      "before": "D70A531F50576CAE58561F50FFAB2F6BF3E90DACBBE0F45D1BD1178ECF78BEAE",
+      "after": "65DB027E2360052BACC07665734CD01057C914334E82389293A6E7846B8FD193"
+    },
+    {
+      "file": "include/robot_runtime.hpp",
+      "status": "modified",
+      "before": "9520B7FBC86E8F168CA11DB640B99A1A04810EA2A299EF995BB0ACEE81528C16",
+      "after": "2111CE6484683C897AB6BD9153DDF1AA71BB6A4CED25FC79BEF8D67F58F06BAD"
+    },
+    {
+      "file": "src/driver_runtime.cpp",
+      "status": "modified",
+      "before": "F8FE49B1DC9CD0F377741A67C85EEA141051A8B048C69C64C2F59A8848DCBA80",
+      "after": "49C5EB2FEC13A7BD6538F5FEC5910595D96F27154EF21445E29FB2374B66EFFF"
+    },
+    {
+      "file": "src/mechanisms_pros_adapter.cpp",
+      "status": "modified",
+      "before": "5B3E357DBDF23B8345C981B2C631F0A7C72ABC836634773627354BF99588D50C",
+      "after": "14BD352598AC115E666AFC663314A76DAC73503E9D96500D369B4F15CADB9904"
+    },
+    {
+      "file": "src/motion_log.cpp",
+      "status": "modified",
+      "before": "51EA53F891D2DE397419A0BF1FABF5C4003C353BB557A7EE81E0BE54073443ED",
+      "after": "DF3C03D98681C1F5A7024E24D2E6FCC5F58CF3D16616815703B3F42295EB2472"
+    },
+    {
+      "file": "src/motor_health.cpp",
+      "status": "modified",
+      "before": "BE7920BCBB03EF0C3755922B3867D140E352126DC6166755F90EB29A3B8D47EF",
+      "after": "86356DC3CE672414EC69190117CCCD1BE9133EA18C74BA498AA1BA93B7E35854"
+    },
+    {
+      "file": "src/robot_runtime.cpp",
+      "status": "modified",
+      "before": "0945AAF54C62697C8A5143F6AB4AE71BA69C073FF15085154717A3D79EF072AA",
+      "after": "F2C3F92C6DB8C7DF995394374FA3A428EBC20A8A573A62741457CC228BB9812F"
+    }
+  ],
+  "protected_runtime_files_preserved": true,
+  "original_reference_files_unchanged": 423,
+  "compiled_interface": 9,
+  "build_exit": 0,
+  "focused_exit": 0,
+  "runtime_suite_exit": 0,
+  "source_header_files": 642,
+  "source_binary_hashes_match": true,
+  "permanent_motor_repair_latch_removed": true,
+  "current_health_recovery_no_restart_tested": true,
+  "physical_fault_resolution_verified": false,
+  "uploaded": false,
+  "committed_or_pushed": false,
+  "evidence": [
+    {
+      "file": "work/current-health-tests-final.txt",
+      "sha256": "7AC5B48CA571D4B61725302D88A17E87049D1B4C5E51B68BB8836D4A22690DAA"
+    },
+    {
+      "file": "work/current-health-focused.txt",
+      "sha256": "853E38D561D100A01979DD7E2E8400A926D03932D35F0699F35046A306D1B6D2"
+    },
+    {
+      "file": "work/current-health-interface9-build.txt",
+      "sha256": "A5550F2FD1BC09EC12DACF229147B4B787B8C5D4CBCB79C0F6679C222B4F75DF"
+    }
+  ]
+}
