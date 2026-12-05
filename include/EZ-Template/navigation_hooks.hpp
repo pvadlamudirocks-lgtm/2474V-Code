@@ -2,6 +2,9 @@
 #include "geometry_turn_deadline.hpp"
 namespace ez {
 class Drive;
+// Observation AFTER each existing move_voltage call. No hardware reads, output,
+// waits, allocation or locks in this callback. Implemented by drive_diagnostics.cpp.
+void drive_motor_write_observe(Drive*, int signed_port, int millivolts, int result, int error) noexcept;
 using DriveTelemetryObserver = void (*)(Drive*, int left, int right);
 void drive_telemetry_observer_set(DriveTelemetryObserver observer);
 using WaitService = bool (*)(Drive*);

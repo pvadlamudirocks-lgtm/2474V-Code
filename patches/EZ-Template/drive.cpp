@@ -5,6 +5,7 @@ file, You can obtain one at http://mozilla.org/MPL/2.0/.
 */
 
 #include <list>
+#include <cerrno>
 
 #include "EZ-Template/api.hpp"
 #include "EZ-Template/motion_output_safety.hpp"
@@ -241,10 +242,20 @@ void Drive::private_drive_set(int left, int right) {
   if (pros::millis() < 1500 && (left!=0 || right!=0)) return;
 
   for (auto i : left_motors) {
-    if (!pto_check(i)) i.move_voltage(left * (12000.0 / 127.0));  // If the motor is in the pto list, don't do anything to the motor.
+    if (!pto_check(i)) {
+      const auto result = i.move_voltage(left * (12000.0 / 127.0)); // Original output expression unchanged.
+      const int write_error = errno;
+      drive_motor_write_observe(this, i.get_port(), static_cast<int>(left * (12000.0 / 127.0)), result, write_error);
+      errno = write_error; // Observation must preserve the motor API's errno.
+    }
   }
   for (auto i : right_motors) {
-    if (!pto_check(i)) i.move_voltage(right * (12000.0 / 127.0));  // If the motor is in the pto list, don't do anything to the motor.
+    if (!pto_check(i)) {
+      const auto result = i.move_voltage(right * (12000.0 / 127.0)); // Original output expression unchanged.
+      const int write_error = errno;
+      drive_motor_write_observe(this, i.get_port(), static_cast<int>(right * (12000.0 / 127.0)), result, write_error);
+      errno = write_error; // Observation must preserve the motor API's errno.
+    }
   }
 }
 
