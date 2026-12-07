@@ -205,6 +205,7 @@ function selfTest(g){
  const d=blank();d.status="synthetic_test";d.field.width=140.5;d.field.length=140.5;d.waypoints=[{id:"start",kind:"red_dot",x:30,y:30,h:90},{id:"end",kind:"center",x:70,y:50,h:180}];d.obstacles=[{id:"test",minX:45,maxX:55,minY:35,maxY:55}];
  const a=prepare(d,g);check(a.draft.findings.length>0,"obstacle screen");check(a.draft.actuation_authorized===false,"no authorization");let i=importPDJ(pdjFile(a.meta),field(d.field));check(close(i[0].segments[0].controls[1].x,70)&&close(i[0].segments[0].controls[1].y,50)&&i[0].segments[0].controls[1].h===180,"metadata round trip");
  check(a.meta.gc.uol===2.54&&a.meta.paths[0].segments[0].controls[0].__type==="end-point","schema");
+ check(close(a.meta.gc.robotWidth,14.25)&&close(a.meta.gc.robotHeight,15.5),"corrected symmetric longitudinal footprint");
  check(rejects(()=>importPDJ("1,2,3",field(d.field))),"reject raw follow data");
  const f=field(d.field),row={wall:"left",red_dot:{x:12.65,y:30,h:0},ruler_in:12,raw_mm:[304,305,305,306,305],clear:true,wall_height_in:11.5};
  const z=analyzeRange(row,g,f);check(z.axis==="x"&&close(z.survey_geometry_residual_in,0),"left P8 offset");check(Math.abs(z.diagnostic_red_dot_axis_from_range-12.65)<.02,"left reset estimate");
