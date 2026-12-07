@@ -88,6 +88,11 @@ bool secondCycleAllowed(const Plan& p,unsigned elapsed){
  return p.second_enabled&&p.second_qualified&&p.second_measured_ms&&p.second_margin_ms&&elapsed<p.deadline&&
  p.second_measured_ms<p.deadline-elapsed&&p.second_margin_ms<=p.deadline-elapsed-p.second_measured_ms;
 }
+namespace {
+const ScoreProfile& scoreProfile(const Plan& p,unsigned completed){
+ return completed==0?p.preload:(completed>=2&&p.separate_third_profile?p.third:p.stack);
+}
+}
 const char* validate(const Plan& p){
  if(!p.qualified||!p.frame_verified)return "route/frame not physically qualified";
  if(!finite(p.start)||!p.stages||!p.count||p.count>64||p.deadline==0||p.deadline>15000||p.stable_ms<200||
@@ -97,8 +102,9 @@ const char* validate(const Plan& p){
  if(p.second_enabled&&(!p.second_start||p.second_start>=p.count||!secondCycleAllowed(p,0)))return "unqualified second cycle";
  if(!p.preload_only)for(double distance:{p.goal_retreat_before_lower,p.goal_retreat_before_turn,p.extraction_before_raise,p.extraction_before_turn})
   if(!std::isfinite(distance)||distance<=0)return "unmeasured retreat/extraction clearance";
- for(unsigned profile_index=0;profile_index<(p.preload_only?1u:2u);++profile_index){
-  const auto& profile=profile_index?p.stack:p.preload;
+ if(p.separate_third_profile&&(p.preload_only||!p.second_start))return "third score profile requires optional cycle boundary";
+ for(unsigned profile_index=0;profile_index<(p.preload_only?1u:(p.separate_third_profile?3u:2u));++profile_index){
+  const auto& profile=scoreProfile(p,profile_index);
   if(!std::isfinite(profile.gap)||profile.gap<=0||!std::isfinite(profile.clearance_lift)||profile.clearance_lift<0||profile.clearance_lift>400||
    !std::isfinite(profile.score_lift)||profile.score_lift<0||profile.score_lift>400)return "unmeasured scoring profile";
  }
@@ -123,7 +129,7 @@ const char* validate(const Plan& p){
    field_clamped=scores&&s.collection_source==CollectionSource::field_stack;
    clear=field_clamped;collection_ready=false;}
   if(s.action==Action::loader_handoff){if(!closed||!scores||field_clamped)return "handoff requires clamped Match Loader stack after preload";clear=true;}
-  if(s.action==Action::score_open){if(!closed||!finite(s.target)||!std::isfinite(s.lift)||s.lift!=(scores?p.stack.score_lift:p.preload.score_lift))return "invalid score/profile";closed=false;++scores;}
+  if(s.action==Action::score_open){if(!closed||!finite(s.target)||!std::isfinite(s.lift)||s.lift!=scoreProfile(p,scores).score_lift)return "invalid score/profile";closed=false;++scores;}
   if(s.action==Action::collection_open&&(!scores||closed||!finite(s.target)))return "invalid collection phase";
   if(s.action==Action::collection_open&&s.lift!=p.collection_lift)return "collection target/profile mismatch";
   if(s.action==Action::collection_open)collection_ready=true;
@@ -138,7 +144,7 @@ const char* validate(const Plan& p){
   }
   if(s.action==Action::transit_raise&&(!std::isfinite(s.trigger)||s.trigger<=0||s.trigger>=std::hypot(s.target.x-s.from.x,s.target.y-s.from.y)||!std::isfinite(s.clearance)||s.clearance<0||s.clearance>s.lift||!std::isfinite(s.entry_lift)||s.entry_lift<0||s.entry_lift>s.lift))return "unmeasured progress/clearance";
   if(s.action==Action::transit_raise&&!relative(s.from,s.target,.1,.05).straight)return "transit must be surveyed straight at fixed heading";
-  if(s.action==Action::transit_raise&&s.lift<(scores?p.stack.clearance_lift:p.preload.clearance_lift))return "transit target below calibrated clearance";
+  if(s.action==Action::transit_raise&&s.lift<scoreProfile(p,scores).clearance_lift)return "transit target below calibrated clearance";
   if(s.action==Action::dock&&(!std::isfinite(s.docking.stable_spread_mm)||s.docking.stable_spread_mm<0||s.speed>30||s.speed>s.docking.speed))return "invalid docking speed/stability";
  }
  if(p.preload_only)return scores==1?nullptr:"preload diagnostic requires one score";
