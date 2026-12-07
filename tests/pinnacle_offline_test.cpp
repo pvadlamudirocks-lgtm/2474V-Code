@@ -11,7 +11,7 @@ int checks=0;
 #define CHECK(x) do{++checks;if(!(x)){std::printf("FAIL line %d: %s\n",__LINE__,#x);std::fflush(stdout);std::abort();}}while(0)
 bool near(double a,double b){return std::abs(a-b)<.001;}
 struct Fake:Port{
- unsigned t=0,started=0,last_claw_at=0,min_claw_gap=100000;int closes=0;int begin_count=0,finish_count=0,opens=0,moves=0,lifts=0,stop_count=0;
+ unsigned t=0,started=0,last_claw_at=0,min_claw_gap=100000;unsigned loader_calls=0,reports=0,failed_reports=0;int closes=0;int begin_count=0,finish_count=0,opens=0,moves=0,lifts=0,stop_count=0;
  bool fail_service=false,clear=true,bad_stop=false,bad_heading=false,bad_lift=false,reject_open=false;
  bool drift=false,active=false,bad_range=false,near_range=false,loss_after_raise=false,fail_begin=false;Pose pose{},from{},target{};double z=0;std::string failure;
  bool begin()override{++begin_count;return !fail_begin;}unsigned now()override{return t;}void delay10()override{t+=10;}
@@ -31,7 +31,8 @@ struct Fake:Port{
  bool stationary()override{return !active&&!bad_stop;}
  bool openAt(Pose,double,double,double,double)override{if(reject_open)return false;++opens;last_claw_at=t;return true;}
  bool closeAt(Pose p,double lift,double xy,double h,double lt)override{++closes;last_claw_at=t;return stationary()&&std::hypot(pose.x-p.x,pose.y-p.y)<=xy&&std::abs(headingError(pose.heading,p.heading))<=h&&std::abs(z-lift)<=lt;}
- bool loaderClear()override{min_claw_gap=std::min(min_claw_gap,t-last_claw_at);return clear;}
+ void stageResult(unsigned,const Stage&,unsigned,const char* error)override{++reports;if(error)++failed_reports;}
+ bool loaderClear()override{++loader_calls;min_claw_gap=std::min(min_claw_gap,t-last_claw_at);return clear;}
  bool checkpoint(const Stage&,const robot::auton::Sample&)override{return true;}
  Range range(int)override{return {near_range?254:500,63,50,0,t,true,!bad_range};}
  bool geometryValid(int,double)override{return true;}
@@ -119,5 +120,19 @@ int main(){
  auto sequence=stages();sequence[7]=action(Action::lift,{},10);auto sequence_plan=plan(sequence);CHECK(validate(sequence_plan));
  sequence=stages();sequence[5]=action(Action::wall_checkpoint);sequence_plan=plan(sequence);CHECK(validate(sequence_plan));
  robot::auton::NativeStationarity ns;CHECK(!robot::auton::stationaryFeedback(ns));ns.authorized=ns.feedback_valid=true;ns.motion_active=false;CHECK(robot::auton::stationaryFeedback(ns));ns.rpm[2]=NAN;CHECK(!robot::auton::stationaryFeedback(ns));
+ // Explicit field pickups must not require a Match Loader human-clear signal.
+ auto field=stages();field[6]=author::fieldCollectionClose({0,-4,0},0,100,1000);field.erase(field.begin()+7);
+ auto fp=plan(field);Fake unqualifiedField;CHECK(validate(fp)&&!execute(fp,unqualifiedField)&&unqualifiedField.begin_count==0);
+ fp.field_pickup_qualified=true;Fake fieldRun;fieldRun.clear=false;CHECK(!validate(fp));CHECK(execute(fp,fieldRun));
+ CHECK(fieldRun.loader_calls==0&&fieldRun.opens==3&&fieldRun.closes==2&&fieldRun.reports==field.size()&&fieldRun.failed_reports==0);
+ auto wrongField=field;wrongField[0].collection_source=CollectionSource::field_stack;auto wrongPlan=plan(wrongField);wrongPlan.field_pickup_qualified=true;CHECK(validate(wrongPlan));
+ wrongField=field;wrongField.insert(wrongField.begin()+7,action(Action::loader_handoff));wrongPlan=plan(wrongField);wrongPlan.field_pickup_qualified=true;CHECK(validate(wrongPlan));
+ auto tooShort=field;tooShort[7].target.y=-5;auto shortPlan=plan(tooShort);shortPlan.field_pickup_qualified=true;Fake shortField;CHECK(!execute(shortPlan,shortField));CHECK(shortField.loader_calls==0&&shortField.failed_reports==1&&shortField.finish_count==1);
+ // Legacy loader route must still wait on an explicit human-clear signal.
+ auto legacy=stages();auto legacyPlan=plan(legacy);legacyPlan.field_pickup_qualified=true;Fake legacyRun;legacyRun.clear=false;CHECK(!execute(legacyPlan,legacyRun));CHECK(legacyRun.loader_calls>0&&legacyRun.failed_reports==1);
+ // A qualified optional field cycle can score a third time in the synthetic model.
+ auto three=field;const auto fieldBoundary=three.size();three.insert(three.end(),field.begin()+3,field.end());auto threePlan=plan(three);threePlan.field_pickup_qualified=true;threePlan.second_start=fieldBoundary;threePlan.second_enabled=threePlan.second_qualified=true;threePlan.second_measured_ms=4000;threePlan.second_margin_ms=500;Fake threeRun;threeRun.clear=false;CHECK(!validate(threePlan));CHECK(execute(threePlan,threeRun));CHECK(threeRun.opens==5&&threeRun.closes==3&&threeRun.loader_calls==0&&threeRun.reports==three.size());
+ auto skipPlan=threePlan;skipPlan.second_measured_ms=14000;Fake skipRun;CHECK(execute(skipPlan,skipRun));CHECK(skipRun.opens==3&&skipRun.reports==fieldBoundary);
+ constexpr auto transitBuilder=author::transitRaise({0,0,0},{0,10,0},1000,20,.5,0,10,8,2);static_assert(transitBuilder.action==Action::transit_raise&&transitBuilder.trigger==2&&transitBuilder.entry_lift==0);
  std::printf("PASS Pinnacle offline checks=%d (synthetic fixtures, no physical qualification)\n",checks);
 }
