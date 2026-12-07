@@ -23,6 +23,11 @@ int main(){
  assert(near(toCenter(horizontal.position_r).x,-1.125)&&near(toCenter(horizontal.position_r).y,1));
  const auto r=toRedDot(toCenter({3,8}));assert(r.x==3&&r.y==8);
  assert(near(chassis_corners_r[1].y-chassis_corners_r[2].y,longitudinal_bound));
+ assert(near(chassis_corners_r[0].y,chassis_corners_r[1].y));
+ assert(near(chassis_corners_r[2].y,chassis_corners_r[3].y));
+ assert(near(longitudinal_bound,15.50));
+ assert(near(toCenter(chassis_corners_r[0]).y,7.75));
+ assert(near(toCenter(chassis_corners_r[2]).y,-7.75));
  assert(near(drive_wheels_r[1].y-center_from_red_dot.y,2));
  constexpr Point expected_c[]={{14.125,21.25},{11.25,15.875},{5.875,18.75},{8.75,24.125}};
  constexpr Point expected_pin_center[]={{100.375,191.125},{91.125,199.625},{99.625,208.875},{108.875,200.375}};
