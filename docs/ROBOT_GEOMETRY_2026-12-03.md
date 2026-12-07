@@ -1,4 +1,9 @@
 # Valkyrie Robot Geometry
+Historical December3 record. Current surveyed values and their qualification
+status are centralized in `include/robot_geometry.hpp` and documented in
+`docs/GEOMETRY_CALIBRATION_2026-12-06.md`. Old coordinates below must not override
+the new R/C survey; active tracking still defaults to the existing offset pair.
+
 Measured December 3, 2026
 
 ## Coordinate Convention

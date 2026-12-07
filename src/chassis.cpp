@@ -1,5 +1,6 @@
 #include "chassis.hpp"
 #include "robot_config.hpp"
+#include "robot_geometry.hpp"
 namespace r=robot_config;
 namespace hw {
 DriveMotors left({-6,4},pros::MotorGears::blue,pros::MotorUnits::rotations);
@@ -15,10 +16,11 @@ pros::Rotation lift_rotation(16);
 lemlib::ControllerSettings lateral_controller(24,0.2,12,1.5,0.5,150,0.5,300,3);
 lemlib::ControllerSettings angular_controller(3.5,0,10,0,1.5,150,3,300,0);
 // 11.25in track, 2.75in wheel, 450 wheel RPM; horizontal drift remains provisional 2.
-lemlib::Drivetrain drivetrain(&hw::left,&hw::right,11.25,2.75,450,2);
+lemlib::Drivetrain drivetrain(&hw::left,&hw::right,robot::geometry::track_width,robot::geometry::drive_diameter,robot::geometry::drive_wheel_rpm,2);
 // Positive vertical offset is RIGHT; positive horizontal offset is FRONT.
 // Both verified Rotation directions remain non-reversed. Horizontal measurement is left-positive.
-lemlib::TrackingWheel vertical_tracker(&hw::vertical,1.9585,1.200,1);
-lemlib::TrackingWheel horizontal_tracker(&hw::horizontal,2.000,2.000,1);
+// Default remains the current 1.200/2.000 pair. Candidate requires an explicit build.
+lemlib::TrackingWheel vertical_tracker(&hw::vertical,robot::geometry::vertical.effective_diameter,robot::geometry::selected_offsets.vertical,1);
+lemlib::TrackingWheel horizontal_tracker(&hw::horizontal,robot::geometry::horizontal.effective_diameter,robot::geometry::selected_offsets.horizontal,1);
 lemlib::OdomSensors odometry(&vertical_tracker,nullptr,&horizontal_tracker,nullptr,&hw::imu);
 lemlib::Chassis chassis(drivetrain,lateral_controller,angular_controller,odometry);

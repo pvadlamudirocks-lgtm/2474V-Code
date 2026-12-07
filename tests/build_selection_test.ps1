@@ -35,6 +35,9 @@ try{
  Invoke-Selection @{Interface=2} 2
  Invoke-Selection @{Calibration=16} 2
  Invoke-Selection @{Calibration=16;Alliance=1} 2
+ Invoke-Selection @{Calibration=16;Alliance=1;TrackingGeometry=1} 2
+ Invoke-Selection @{Calibration=16;Alliance=1;TrackingGeometry=1} 1
+ Invoke-Selection @{Calibration=16;Alliance=1;TrackingGeometry=0} 2
  Set-Content (Join-Path $fixture 'bin/hot.package.bin') 'external replacement'
  Invoke-Selection @{Calibration=16;Alliance=1} 2
  Invoke-Selection @{Calibration=16;Alliance=1;Clean=$true} 2

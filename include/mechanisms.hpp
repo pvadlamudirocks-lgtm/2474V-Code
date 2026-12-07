@@ -34,6 +34,7 @@ public:
     bool begin(Mode mode,std::uint32_t now);
     bool driver_tick(DriverInput in,std::uint32_t now);
     bool auton_target(double deg,std::uint32_t timeout,Finish finish,std::uint32_t now);
+    bool auton_target_height(double inches,geometry::HeightReference reference,std::uint32_t timeout,Finish finish,std::uint32_t now);
     bool pinnacle_claw(bool open); // Dedicated bounded route owns lift; caller holds mechanism lock.
     bool auton_claw(bool open); // later scoring helper must authorize based on actual arrival
     bool auton_toggle(std::uint32_t duration,std::uint32_t now);

@@ -106,6 +106,11 @@ bool Mechanisms::auton_target(double d,std::uint32_t timeout,Finish finish,std::
     if(lift_.status().mode==LiftMode::fault)return fail();
     return accepted;
 }
+bool Mechanisms::auton_target_height(double inches,geometry::HeightReference reference,std::uint32_t timeout,Finish finish,std::uint32_t now){
+    const auto d=geometry::liftDegrees(inches,reference);
+    if(!d||*d>geometry::height_command_ceiling_deg)return false;
+    return auton_target(*d,timeout,finish,now); // same authority, overlap, health and degree-based policy
+}
 bool Mechanisms::pinnacle_claw(bool open){
     if(!initialized_||fault_||owner_!=Mode::disabled||hw_.mode()!=Mode::autonomous||!claw_known_)return false;
     if(!hw_.write_claw(open)){claw_known_=false;return fail();}

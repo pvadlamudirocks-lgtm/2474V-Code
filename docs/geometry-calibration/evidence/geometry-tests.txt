@@ -1,0 +1,4 @@
+PASS surveyed frames, cardinal headings, pin inverse, sensor rays, tracking selections, five-point/inverse lift interpolation, invalid inputs and unchanged degree control/envelopes
+PASS surveyed frames, cardinal headings, pin inverse, sensor rays, tracking selections, five-point/inverse lift interpolation, invalid inputs and unchanged degree control/envelopes
+PASS measured geometry, shadow-only rejection/proposal, immutable odometry input, independent preload and 400-degree boundary
+PASS measured geometry selections 0/1 and existing shadow/fallback/envelope regression

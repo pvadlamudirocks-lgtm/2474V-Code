@@ -53,9 +53,11 @@ void competition_service(void*){
                         seen=next;
                         if(auton_serviced)break;
                         auton_serviced=true;
+                        telemetry::begin_auton_capture();
                         telemetry::printf("MODE DISPATCH AUTON ms=%u\n",(unsigned)pros::millis());
                         if(!robot::prepare_new_autonomous_period()){
                             telemetry::printf("AUTON ENTRY BLOCK: previous fault not safely cleared: %s\n",robot::stop_reason());
+                            telemetry::end_auton_capture();
                             break;
                         }
                         if(autons::scoring_calibration_mode()){
@@ -69,6 +71,7 @@ void competition_service(void*){
                             else telemetry::printf("CALIBRATION TIMED RUN FAILED: %s\n",robot::stop_reason());
                         }else autons::run_selected();
                         telemetry::printf("MODE AUTON RETURN ms=%u status=%u reason=%s\n",(unsigned)pros::millis(),(unsigned)pros::competition::get_status(),robot::stop_reason());
+                        telemetry::end_auton_capture();
                     }
                     break;
                 case Mode::driver:

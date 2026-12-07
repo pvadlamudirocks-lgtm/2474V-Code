@@ -38,6 +38,12 @@ bool LiftControl::target(double d,std::uint32_t timeout,Finish finish,bool hold_
     status_.target=d;status_.mode=LiftMode::moving;status_.result=LiftResult::running;
     status_.settled=false;settling_=false;finish_=finish;start_=last_=now;timeout_=timeout;return true;
 }
+bool LiftControl::target_height(double inches,geometry::HeightReference reference,std::uint32_t timeout,
+                               Finish finish,bool hold_qualified,double p,std::uint32_t now) {
+    const auto d=geometry::liftDegrees(inches,reference);
+    if(!d||*d>geometry::height_command_ceiling_deg)return false;
+    return target(*d,timeout,finish,hold_qualified,p,now);
+}
 LiftOutput LiftControl::limited(LiftOutput out) {
     if((out.value>0&&status_.position>=c::max_deg)||(out.value<0&&status_.position<=c::lower_stop_deg)) {
         // A manual limit stop is normal. An automatic target may settle within tolerance at a limit.

@@ -1,4 +1,5 @@
 #include "pinnacle_offline.hpp"
+#include "robot_geometry.hpp"
 #include <algorithm>
 namespace robot::pinnacle {
 const SensorGeometry* frontGeometry(const std::array<SensorGeometry,3>& profiles,FrontProfile profile,double lift,double velocity,bool settled){
@@ -55,8 +56,10 @@ Correction wallCorrection(Pose p,const SensorGeometry& g,const Wall& w,const std
     now-r.timestamp>w.max_age_ms||(i&&(r.timestamp-previous==0||r.timestamp-previous>w.max_age_ms)))return out;
   previous=r.timestamp;lo=std::min(lo,double(r.mm));hi=std::max(hi,double(r.mm));total+=r.mm;
  }if(hi-lo>w.stable_spread_mm)return out;
- const double h=p.heading*radians,b=(p.heading+g.yaw)*radians;
- const double offset=w.x_axis?g.x*std::cos(h)+g.y*std::sin(h):-g.x*std::sin(h)+g.y*std::cos(h);
+ const double b=(p.heading+g.yaw)*radians;
+ const auto sensor_offset=robot::geometry::rotateToField({g.x,g.y},p.heading);
+ if(!sensor_offset){out.reason="invalid sensor transform";return out;}
+ const double offset=w.x_axis?sensor_offset->x:sensor_offset->y;
  const double beam=w.x_axis?std::sin(b):std::cos(b);
  out.reason="wrong beam/incidence";if(beam*w.direction<w.min_incidence)return out;
  const double corrected=w.coordinate-offset-total/3./25.4*beam;

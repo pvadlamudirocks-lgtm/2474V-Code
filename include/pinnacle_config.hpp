@@ -1,5 +1,6 @@
 #pragma once
 #include "pinnacle_offline.hpp"
+#include "robot_geometry.hpp"
 namespace robot::pinnacle::config {
 #ifndef VALKYRIE_AUTON_COMMAND_INTERFACE
 #define VALKYRIE_AUTON_COMMAND_INTERFACE 2
@@ -29,30 +30,24 @@ constexpr bool uniquePorts(){
  }return true;
 }
 static_assert(uniquePorts(),"Distance port collision with active or reserved device");
-// Measured December 3, 2026.
-// Coordinates in inches relative to odometry center.
-// Mount geometry measured; sensor performance not yet qualified.
+// December 6 surveyed mounting, expressed relative to geometric C.
+// Legacy odometry's physical reference is not newly qualified as C.
+// All corrections remain disabled; P10 awaits the new survey and P9 is absent.
 inline constexpr std::array<SensorGeometry,3> geometry{{
     // P8 - Left, height 10.50 inches
     {
         .calibrated = false,
         .lift_mounted = false,
-        .x = -4.50,
-        .y = 5.00,
-        .yaw = 270.0
+        .x = robot::geometry::toCenter(robot::geometry::left_sensor.position_r).x,
+        .y = robot::geometry::toCenter(robot::geometry::left_sensor.position_r).y,
+        .yaw = robot::geometry::left_sensor.yaw
     },
 
     // P9 - Front, not installed
     {},
 
-    // P10 - Right, height 11.00 inches
-    {
-        .calibrated = false,
-        .lift_mounted = false,
-        .x = 4.00,
-        .y = 2.75,
-        .yaw = 90.0
-    }
+    // P10 - pending new measurement. No invented replacement coordinates.
+    {}
 }};
 // Front: collection, preload score, stack score. Each is independently measured.
 inline constexpr std::array<SensorGeometry,3> front_geometry{};

@@ -15,6 +15,12 @@ constexpr Stage boomerang(Pose from,Pose to,unsigned ms,Navigation navigation,Re
 constexpr Stage lift(double angle,unsigned ms,Region goal={},Region loader={}){
  Stage s;s.action=Action::lift;s.lift=angle;s.timeout=ms;s.goal_clear_region=goal;s.loader_clear_region=loader;return s;
 }
+// Uses the same Action::lift executor and its existing <=400-degree envelope.
+// Invalid/unmeasured heights become an invalid target rejected by preflight.
+inline Stage liftHeight(double inches,geometry::HeightReference ref,unsigned ms,Region goal={},Region loader={}){
+ const auto d=geometry::liftDegrees(inches,ref);
+ return lift(d&&*d<=geometry::height_command_ceiling_deg?*d:unknown,ms,goal,loader);
+}
 constexpr Stage claw(Action action,Pose at,double angle,unsigned dwell,unsigned ms){
  Stage s;s.action=action;s.target=at;s.lift=angle;s.claw_dwell_ms=dwell;s.timeout=ms;return s;
 }

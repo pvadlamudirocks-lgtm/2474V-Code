@@ -19,6 +19,10 @@
 #include "pros/rotation.h"
 
 namespace autons {
+// Measured height authoring (examples only; no existing route is changed):
+//   robot::auton::raiseLiftHeight(6.0, robot::geometry::HeightReference::lower)
+//   robot::pinnacle::author::liftHeight(13.25, robot::geometry::HeightReference::upper, 4000)
+// Both convert to existing degree commands; preflight/ownership/travel checks remain.
 // SELECT A TEST HERE. Ordinary pros make; no commissioning build flags.
 enum class Test { straight24, straight48, short_move, reverse24, turn90, turn_minus90,
                   turn180, small_turn, wraparound, diagonal, boomerang, reverse_boomerang,

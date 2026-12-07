@@ -1,0 +1,2 @@
+PASS Pinnacle offline checks=138 (synthetic fixtures, no physical qualification)
+PASS Pinnacle navigation checks=32 (scripted feedback only)

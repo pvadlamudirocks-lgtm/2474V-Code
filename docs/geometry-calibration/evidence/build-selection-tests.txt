@@ -1,0 +1,13 @@
+Cleaning for verified build selection: Interface=2 Calibration=0 Alliance=0 TrackingGeometry=0
+Cleaning for verified build selection: Interface=9 Calibration=0 Alliance=0 TrackingGeometry=0
+Cleaning for verified build selection: Interface=2 Calibration=0 Alliance=0 TrackingGeometry=0
+Cleaning for verified build selection: Interface=2 Calibration=16 Alliance=0 TrackingGeometry=0
+Cleaning for verified build selection: Interface=2 Calibration=16 Alliance=1 TrackingGeometry=0
+Cleaning for verified build selection: Interface=2 Calibration=16 Alliance=1 TrackingGeometry=1
+Cleaning for verified build selection: Interface=2 Calibration=16 Alliance=1 TrackingGeometry=0
+Cleaning for verified build selection: Interface=2 Calibration=16 Alliance=1 TrackingGeometry=0
+Cleaning for verified build selection: Interface=2 Calibration=16 Alliance=1 TrackingGeometry=0
+Cleaning for verified build selection: Interface=2 Calibration=0 Alliance=2 TrackingGeometry=0
+Cleaning for verified build selection: Interface=2 Calibration=0 Alliance=2 TrackingGeometry=0
+Cleaning for verified build selection: Interface=2 Calibration=0 Alliance=2 TrackingGeometry=0
+PASS actual build wrapper: unknown/same/changed Interface, Calibration, Alliance; external binary change; forced clean; failed-build state; retry and corrupt state

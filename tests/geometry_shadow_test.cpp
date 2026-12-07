@@ -4,16 +4,16 @@
 #include <cstdio>
 using namespace robot::pinnacle;
 int main(){
- assert(config::geometry[0].x==-4.5&&config::geometry[0].y==5&&config::geometry[0].yaw==270);
- assert(config::geometry[2].x==4&&config::geometry[2].y==2.75&&config::geometry[2].yaw==90);
+ assert(std::abs(config::geometry[0].x+4.775)<1e-9&&config::geometry[0].y==2.25&&config::geometry[0].yaw==270);
+ assert(!std::isfinite(config::geometry[2].x)&&!std::isfinite(config::geometry[2].y)); // P10 pending survey
  assert(!config::geometry[0].calibrated&&!config::geometry[2].calibrated&&!config::apply_distance_corrections);
  std::array<Range,3> r{{{254,63,20,0,100,true,true},{254,63,20,0,110,true,true},{254,63,20,0,120,true,true}}};
  Wall w;w.configured=w.unobstructed=true;w.x_axis=true;w.coordinate=-30;w.direction=-1;w.min_mm=20;w.max_mm=1000;w.min_incidence=.9;w.max_discrepancy=2;w.max_speed=0;w.stable_spread_mm=1;
  Pose original{-15,7,0};auto p=shadowCorrection(original,config::geometry[0],w,r,130,0,0,true,false);
- assert(p&&std::abs(p.pose.x+15.5)<.001&&p.pose.y==7&&original.x==-15&&!config::geometry[0].calibrated);
+ assert(p&&std::abs(p.pose.x+15.225)<.001&&p.pose.y==7&&original.x==-15&&!config::geometry[0].calibrated);
  assert(!wallCorrection(original,config::geometry[0],w,r,130,0,0,true,false));
- w.coordinate=30;w.direction=1;p=shadowCorrection({15.5,7,180},config::geometry[0],w,r,130,0,0,true,false);assert(p&&std::abs(p.pose.x-15.5)<.001);
- p=shadowCorrection({16,7,0},config::geometry[2],w,r,130,0,0,true,false);assert(p&&std::abs(p.pose.x-16)<.001);
+ w.coordinate=30;w.direction=1;p=shadowCorrection({15.225,7,180},config::geometry[0],w,r,130,0,0,true,false);assert(p&&std::abs(p.pose.x-15.225)<.001);
+ p=shadowCorrection({16,7,0},config::geometry[2],w,r,130,0,0,true,false);assert(!p);
  auto missing=r;missing[1].device=false;assert(!shadowCorrection(original,config::geometry[0],w,missing,130,0,0,true,false));
  assert(!shadowCorrection(original,config::geometry[0],w,r,900,0,0,true,false));
  assert(!shadowCorrection(original,config::geometry[0],w,r,130,10,0,true,false));

@@ -2,6 +2,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <initializer_list>
+#include <limits>
+#include "robot_geometry.hpp"
 
 // Hardware-free authoring, validation and execution. No tasks or motor writers.
 namespace robot::auton {
@@ -32,6 +34,14 @@ constexpr Command requireLiftClearance(double deg){Command c{Kind::clearance};c.
 constexpr Command requireApproach(Pose p){return {Kind::approach,p};}
 constexpr Command checkFinalPosition(Pose p){return {Kind::finalPosition,p};}
 constexpr Command lowerLift(double deg=0,unsigned timeout=4000){Command c{Kind::lower};c.degrees=deg;c.timeout=timeout;return c;}
+inline Command raiseLiftHeight(double inches,geometry::HeightReference ref,unsigned timeout=4000){
+ const auto d=geometry::liftDegrees(inches,ref);
+ return raiseLift(d&&*d<=geometry::height_command_ceiling_deg?*d:std::numeric_limits<double>::quiet_NaN(),timeout);
+}
+inline Command lowerLiftHeight(double inches,geometry::HeightReference ref,unsigned timeout=4000){
+ const auto d=geometry::liftDegrees(inches,ref);
+ return lowerLift(d&&*d<=geometry::height_command_ceiling_deg?*d:std::numeric_limits<double>::quiet_NaN(),timeout);
+}
 constexpr Command holdForRelease(unsigned ms=200){Command c{Kind::releaseHold};c.timeout=ms;return c;}
 constexpr Command verifyRelease(Pose p){return {Kind::releaseCheck,p};}
 constexpr Command openClaw(){return {Kind::open};}

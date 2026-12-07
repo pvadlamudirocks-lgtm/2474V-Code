@@ -1,5 +1,11 @@
 # Pinnacle offline progress — 2026-12-01
 
+## December 6 measured geometry milestone
+- Pre-change source checkpoint pushed/verified: `pre-geometry-calibration-2026-12-06`, `e56965ce9fd4b95465fee3c6dffd58c7a16a8a62`.
+- New R/C survey, collection claw transforms, P8 mounting and five-knot lift-height/inverse model implemented on separate `geometry-calibration-2026-12-06` branch. See `docs/GEOMETRY_CALIBRATION_2026-12-06.md` and `docs/geometry-calibration/VERIFICATION.md`.
+- Default tracking remains +1.200/+2.000; +.475/+1.000 is explicit experimental selection only. Actual corrections and unqualified autonomous remain disabled. P9 absent/P10 pending.
+- Focused geometry, autonomous, navigation and recorder tests pass; clean native default and experimental calibration-only builds linked. Default build artifacts restored; no upload or new physical qualification. Historical sections below retain their original dates/selectors and must not override this milestone.
+
 ## Baseline
 - Authoritative brief: Downloads/2474V_Pinnacle_Codex_Implementation_Brief.md.
 - Verified SHA-256 backup: backups/pinnacle-offline-20261201-205407/original-source-config.zip (788 entries), manifest.csv and Git status/HEAD alongside.

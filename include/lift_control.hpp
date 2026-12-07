@@ -1,5 +1,6 @@
 #pragma once
 #include "mechanism_config.hpp"
+#include "robot_geometry.hpp"
 #include <optional>
 namespace robot::mechanisms {
 enum class LiftMode { idle, manual, moving, holding, fault };
@@ -15,6 +16,10 @@ public:
     // Adopt a previously initialized P16 coordinate without moving or re-zeroing.
     bool adopt_existing_reference(double position, std::uint32_t now);
     bool target(double degrees, std::uint32_t timeout, Finish finish, bool hold_qualified, double position, std::uint32_t now);
+    // Height conversion only; retains target() lifecycle, limit and timeout checks.
+    // Does not authorize the full measured 594.93-degree range for powered use.
+    bool target_height(double inches, geometry::HeightReference reference, std::uint32_t timeout,
+                       Finish finish, bool hold_qualified, double position, std::uint32_t now);
     LiftOutput manual(bool up,bool down,double position,std::uint32_t now);
     LiftOutput update(double position,std::uint32_t now);
     void stop(LiftResult reason=LiftResult::cancelled);

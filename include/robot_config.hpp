@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <optional>
 #include "pros/abstract_motor.hpp"
+#include "robot_geometry.hpp"
 
 // Source settings, not physical certification. See docs/HARDWARE_CONFIGURATION.md.
 namespace robot_config {
@@ -16,28 +17,28 @@ inline constexpr std::array<std::int8_t, 2> left_ports{-6, 4};
 inline constexpr std::array<std::int8_t, 2> right_ports{-3, 2};
 inline constexpr auto cartridge = pros::v5::MotorGears::blue;
 inline constexpr float cartridge_rpm = 600.0F;
-inline constexpr float wheel_rpm = 450.0F;
+inline constexpr float wheel_rpm = robot::geometry::drive_wheel_rpm;
 inline constexpr float external_motor_to_wheel_ratio = cartridge_rpm / wheel_rpm;
-inline constexpr float wheel_diameter_in = 2.75F;
+inline constexpr float wheel_diameter_in = robot::geometry::drive_diameter;
 // Measured geometric track width; effective turning geometry remains unqualified.
-inline constexpr std::optional<float> track_width_in = 11.25F;
+inline constexpr std::optional<float> track_width_in = robot::geometry::track_width;
 inline constexpr std::optional<float> horizontal_drift = std::nullopt; // Needs tuning.
 }
 namespace odometry {
 inline constexpr std::int8_t vertical_port = 7;
 inline constexpr std::int8_t horizontal_port = 5;
 inline constexpr std::int8_t imu_port = 20;
-inline constexpr float vertical_diameter_in = 1.9585F;
-inline constexpr float horizontal_diameter_in = 2.000F;
+inline constexpr float vertical_diameter_in = robot::geometry::vertical.effective_diameter;
+inline constexpr float horizontal_diameter_in = robot::geometry::horizontal.effective_diameter;
 inline constexpr float tracker_ratio = 1.0F;
 // Audit evidence only, NOT qualified LemLib geometry.
 inline constexpr float source_vertical_offset_magnitude_in = 0.125F;
 inline constexpr float source_horizontal_offset_magnitude_in = 2.000F;
 inline constexpr bool source_vertical_reversed = false;
 inline constexpr bool source_horizontal_reversed = false;
-// Physical measurement: P7 RIGHT 0.500 in; P5 FRONT 1.375 in.
-inline constexpr std::optional<float> vertical_offset_in = 0.500F;
-inline constexpr std::optional<float> horizontal_offset_in = 1.375F;
+// Same selection as the live chassis; older +.500/+1.375 values are history only.
+inline constexpr std::optional<float> vertical_offset_in = robot::geometry::selected_offsets.vertical;
+inline constexpr std::optional<float> horizontal_offset_in = robot::geometry::selected_offsets.horizontal;
 // LemLib requires forward-positive vertical and LEFT-positive horizontal travel.
 inline constexpr std::optional<bool> vertical_reversed = false;
 inline constexpr std::optional<bool> horizontal_reversed = false;
