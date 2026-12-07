@@ -1,0 +1,9 @@
+> 00000000 <competition_get_status>:
+     0:	b508      	push	{r3, lr}
+     2:	f7ff fffe 	bl	0 <vexCompetitionStatus>
+  			2: R_ARM_THM_CALL	vexCompetitionStatus
+     6:	b2c0      	uxtb	r0, r0
+     8:	bd08      	pop	{r3, pc}
+  
+  Disassembly of section .text.competition_is_disabled:
+  

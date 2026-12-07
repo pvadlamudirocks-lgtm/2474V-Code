@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-04",
+  "physically_identified_compile": "Dec 1 2026 00:03:50",
+  "identified_060745_log_located": false,
+  "corroborating_original_061427_log_located": true,
+  "binary_source_hash_binding_proven": false,
+  "v2_source_patch_dec1_runtime_match": true,
+  "v2_dec2_driver_match": true,
+  "runtime_changed_files": [
+    {
+      "file": "src/robot_runtime.cpp",
+      "status": "modified",
+      "before": "F2C3F92C6DB8C7DF995394374FA3A428EBC20A8A573A62741457CC228BB9812F",
+      "after": "01CE149A392472FD93B7BA5CE17CEE251D088FF55C8B7336954EE072BEAFCBDE"
+    }
+  ],
+  "pid_odometry_recorder_dashboard_authoring_preserved": true,
+  "backup_files_sha_verified": 1084,
+  "backup": "C:\\Users\\vadla\\Downloads\\2474V-LemLib-2E\\backups\\verified-baseline-review-20261204-174311\\current-project.zip",
+  "backup_sha256": "3E44314DEA458CA13037E861073936B3B14A68BD4F437AA49008742492ACF500",
+  "original_ez_files_unchanged": 423,
+  "runtime_tests_exit": 0,
+  "isolation_16_cases_exit": 0,
+  "focused_tests_exit": 0,
+  "interface9_build_exit": 0,
+  "current_source_binary_match": true,
+  "reduced_drive_output_enabled": false,
+  "electrical_block_resolved": false,
+  "uploaded": false,
+  "committed_or_pushed": false
+}

@@ -1,0 +1,1 @@
+PASS checkpoint driver, chassis/PID/odometry, main, mechanism settings and LemLib binary preserved

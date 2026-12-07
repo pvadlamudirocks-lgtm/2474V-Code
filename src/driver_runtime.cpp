@@ -7,6 +7,7 @@
 #include <cmath>
 #include <cerrno>
 #include <cstdio>
+#include <cstring>
 namespace robot {
 namespace {
 using commissioning::DriveInput;using commissioning::DriveOutput;
@@ -43,14 +44,61 @@ private:
 
 bool button(pros::controller_digital_e_t key,bool& value){errno=0;const int v=hw::controller.get_digital(key);if(errno||(v!=0&&v!=1))return false;value=v==1;return true;}
 }
+// Same neutral requirement at entry and automatic current-health recovery.
+bool health_recovery_neutral(){
+    errno=0;const int connected=hw::controller.is_connected();if(errno||(connected!=1&&connected!=2))return false;
+    errno=0;const int y=hw::controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);if(errno||y< -5||y>5)return false;
+    errno=0;const int x=hw::controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);if(errno||x< -5||x>5)return false;
+    for(auto key:{pros::E_CONTROLLER_DIGITAL_A,pros::E_CONTROLLER_DIGITAL_L1,pros::E_CONTROLLER_DIGITAL_L2,
+                  pros::E_CONTROLLER_DIGITAL_R1,pros::E_CONTROLLER_DIGITAL_DOWN,pros::E_CONTROLLER_DIGITAL_B,pros::E_CONTROLLER_DIGITAL_X}){
+        bool held=false;if(!button(key,held)||held)return false;
+    }
+    return true;
+}
 void run_driver(){
-    if(!begin_driver())return;
+    telemetry::printf("LEMLIB MATCH CONTINUITY V9: Vedant arcade; heading hold OFF; brake kp=2; sustained stall guard; neutral recovery\n");
+    if(!begin_driver()){
+        while(driver_recovery_pending()&&!pros::competition::is_disabled()&&!pros::competition::is_autonomous()){
+            driver_heartbeat();
+            if(health_recovery_neutral()&&begin_driver())break;
+            pros::delay(100);
+        }
+        if(std::strcmp(stop_reason(),"driver")!=0)return;
+    }
     DirectDrivePolicy policy;commissioning::HeadingHold heading;
     bool previous_r1=false,previous_down=false;
     bool arcade_fallback=!driver_feedback_available(), armed=false, mechanisms_available=driver_mechanisms_available(), odom_failed=false;
-    unsigned recoveries=0;
+    unsigned last_recovery_attempt=0,last_mechanism_retry=0;
+    bool waiting_recovery=false;
+    bool stationary_armed=false;
+    unsigned last_driver_trace=0;
     while(!pros::competition::is_disabled()&&!pros::competition::is_autonomous()){
         const auto now=pros::millis();driver_heartbeat();
+        if(waiting_recovery){
+            // Stay in the driver period. No powered output while faulted;
+            // do not consume a finite retry budget or resume a held command.
+            if(!driver_recovery_pending())break;
+            if(now-last_recovery_attempt>=100u&&health_recovery_neutral()){
+                last_recovery_attempt=now;
+                if(recover_driver_output()){
+                    waiting_recovery=false;armed=false;policy.reset();heading.reset();
+                    previous_r1=previous_down=false;
+                    mechanisms_available=driver_mechanisms_available();
+                }
+            }
+            if(waiting_recovery&&driver_health_recovery_pending()){
+                bool a=false,l1=false,l2=false,r1=false,down=false,b=false,x=false;
+                errno=0;const int c=hw::controller.is_connected();
+                bool ok=!errno&&(c==1||c==2)&&button(pros::E_CONTROLLER_DIGITAL_A,a)&&button(pros::E_CONTROLLER_DIGITAL_L1,l1)&&button(pros::E_CONTROLLER_DIGITAL_L2,l2)&&button(pros::E_CONTROLLER_DIGITAL_R1,r1)&&button(pros::E_CONTROLLER_DIGITAL_DOWN,down)&&button(pros::E_CONTROLLER_DIGITAL_B,b)&&button(pros::E_CONTROLLER_DIGITAL_X,x);
+                const bool neutral=!l1&&!l2&&!r1&&!down&&!b&&!x;
+                if(!ok||a)stationary_armed=false;else if(neutral)stationary_armed=true;
+                const bool allowed=ok&&!a&&stationary_armed;
+                const bool serviced=stationary_mechanism_tick({l1,l2,down&&!previous_down,r1&&!previous_r1,b,x},allowed,neutral);
+                previous_r1=serviced&&allowed?r1:false;previous_down=serviced&&allowed?down:false;
+                if(!serviced)stationary_armed=false;
+            }
+            pros::delay(10);continue;
+        }
         // A recovered sensor can still leave an invalid integrated pose. Do not
         // re-enable heading hold mid-period on the strength of one valid sample.
         if(!odom_failed&&!sensors_healthy()){
@@ -95,7 +143,7 @@ void run_driver(){
             }
         }
         DriveOutput output=*base;
-        if(!odom_failed&&!arcade_fallback)output=heading.apply(input,output,chassis.getPose().theta,now);
+        if(commissioning::HeadingHold::enabled&&!odom_failed&&!arcade_fallback)output=heading.apply(input,output,chassis.getPose().theta,now);
         else heading.reset();
         if(driver_telemetry_paused()){
             armed=false;policy.reset();heading.reset();previous_r1=previous_down=false;
@@ -103,21 +151,35 @@ void run_driver(){
             output={}; // release is followed by the existing policy's neutral rebase
         }
         if(!driver_output(output,!arcade_fallback&&policy.coast())){
-            // Up to three recoveries per driver period, only when stopped outputs
-            // and ownership are verified. New input must pass neutral rearm.
-            if(recoveries>=3||!recover_driver_output())break;
-            ++recoveries;armed=false;policy.reset();heading.reset();
-            previous_r1=false;previous_down=false;pros::delay(10);continue;
+            stop_mechanisms(); // do not leave a previously powered mechanism running during recovery
+            armed=false;policy.reset();heading.reset();previous_r1=previous_down=false;
+            if(!driver_recovery_pending())break;
+            waiting_recovery=true;stationary_armed=false;last_recovery_attempt=now;
+            telemetry::printf("DRIVER HOLD: %s; neutral + verified fresh health for recovery\n",stop_reason());
+            pros::delay(10);continue;
         }
-        const bool allow=ok&&!a&&output.active&&mechanism_input_ok;
+        // Observational only. Log accepted logical group voltages and raw inputs together.
+        if(now-last_driver_trace>=100u){
+            last_driver_trace=now;
+            const auto mixed=legacy::arcade_mix(input.forward,input.turn);
+            telemetry::printf("DRV ms=%u y=%d x=%d mix=%d,%d mv=%d,%d active=%d armed=%d hh=%d corr=%d coast=%d fallback=%d\n",
+                (unsigned)now,input.forward,input.turn,mixed?mixed->left:0,mixed?mixed->right:0,
+                output.active?output.left:0,output.active?output.right:0,int(output.active),int(armed),
+                int(heading.engaged()),heading.correction(),int(!arcade_fallback&&policy.coast()),int(arcade_fallback));
+        }
+        const bool allow=ok&&!a&&armed&&!driver_telemetry_paused()&&mechanism_input_ok;
         const mechanisms::DriverInput buttons{l1,l2,down&&!previous_down,r1&&!previous_r1,b,x};
         if(mechanisms_available&&!driver_mechanisms(buttons,allow,!l1&&!l2&&!down&&!r1&&!b&&!x)){
             // The mechanism session is quarantined; do not keep retrying a failed lift.
             mechanisms_available=false;
-            if(!quarantine_driver_mechanisms()){telemetry::printf("DRIVER STOP: mechanism zero write failed\n");break;}
+            if(!quarantine_driver_mechanisms()){telemetry::printf("DRIVER HOLD: mechanism zero write failed\n");waiting_recovery=true;last_recovery_attempt=now;armed=false;policy.reset();heading.reset();pros::delay(10);continue;}
             telemetry::printf("DRIVER WARNING: mechanism fault; lift/toggle stopped; drivetrain remains available\n");
         }
-        if(!mechanisms_available&&!driver_isolated_toggle(buttons,allow)){telemetry::printf("DRIVER STOP: isolated mechanism zero unconfirmed\n");break;}
+        if(!mechanisms_available&&allow&&!l1&&!l2&&!down&&!r1&&!b&&!x&&now-last_mechanism_retry>=250u){
+            last_mechanism_retry=now;
+            mechanisms_available=retry_driver_mechanisms();
+        }
+        if(!mechanisms_available&&!driver_isolated_toggle(buttons,allow)){telemetry::printf("DRIVER HOLD: isolated mechanism zero unconfirmed\n");waiting_recovery=true;last_recovery_attempt=now;armed=false;policy.reset();heading.reset();pros::delay(10);continue;}
         previous_r1=allow?r1:false;previous_down=allow?down:false;
         pros::delay(10);
     }

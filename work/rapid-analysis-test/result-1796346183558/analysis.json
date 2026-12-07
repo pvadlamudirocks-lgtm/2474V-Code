@@ -1,0 +1,297 @@
+{
+  "captures": [
+    {
+      "source": "1:1:1",
+      "session": 1,
+      "trial": 1,
+      "id": 1,
+      "ms": 100,
+      "step": 0,
+      "name": "goal_base",
+      "accepted": true,
+      "reason": "accepted",
+      "x": 0,
+      "y": 0,
+      "h": 359,
+      "lift": 42,
+      "claw_command": "0",
+      "stationary": true,
+      "line": 2,
+      "undone": false,
+      "detail": {
+        "id": "1",
+        "ms": "100",
+        "p5_cdeg": "0",
+        "p7_cdeg": "0",
+        "p16_cdeg": "4200",
+        "imu_deg": "0",
+        "raw_errors": "0/0/0/0",
+        "rpm6": "0",
+        "rpm4": "0",
+        "rpm3": "0",
+        "rpm2": "0",
+        "rpm_errors": "0/0/0/0"
+      },
+      "raw_valid": true,
+      "usable": true,
+      "source_log_sha256": "36bbd4ddb630fdaa1893183c613aae93f88953466c635bc548963fbf81399c2d"
+    },
+    {
+      "source": "1:1:2",
+      "session": 1,
+      "trial": 1,
+      "id": 2,
+      "ms": 200,
+      "step": 0,
+      "name": "preload_score_pose",
+      "accepted": true,
+      "reason": "accepted",
+      "x": 0,
+      "y": -3,
+      "h": 1,
+      "lift": 42,
+      "claw_command": "0",
+      "stationary": true,
+      "line": 4,
+      "undone": true,
+      "detail": {
+        "id": "2",
+        "ms": "200",
+        "p5_cdeg": "0",
+        "p7_cdeg": "0",
+        "p16_cdeg": "4200",
+        "imu_deg": "0",
+        "raw_errors": "0/0/0/0",
+        "rpm6": "0",
+        "rpm4": "0",
+        "rpm3": "0",
+        "rpm2": "0",
+        "rpm_errors": "0/0/0/0"
+      },
+      "raw_valid": true,
+      "usable": false,
+      "source_log_sha256": "36bbd4ddb630fdaa1893183c613aae93f88953466c635bc548963fbf81399c2d"
+    },
+    {
+      "source": "1:1:3",
+      "session": 1,
+      "trial": 1,
+      "id": 3,
+      "ms": 300,
+      "step": 0,
+      "name": "safe_lower",
+      "accepted": true,
+      "reason": "accepted",
+      "x": 0,
+      "y": 0,
+      "h": 0,
+      "lift": 42,
+      "claw_command": "0",
+      "stationary": true,
+      "line": 7,
+      "undone": false,
+      "detail": {
+        "id": "3",
+        "ms": "300",
+        "p5_cdeg": "0",
+        "p7_cdeg": "0",
+        "p16_cdeg": "4200",
+        "imu_deg": "0",
+        "raw_errors": "0/1/0/0",
+        "rpm6": "0",
+        "rpm4": "0",
+        "rpm3": "0",
+        "rpm2": "0",
+        "rpm_errors": "0/0/0/0"
+      },
+      "raw_valid": false,
+      "usable": false,
+      "source_log_sha256": "36bbd4ddb630fdaa1893183c613aae93f88953466c635bc548963fbf81399c2d"
+    },
+    {
+      "source": "1:1:4",
+      "session": 1,
+      "trial": 1,
+      "id": 4,
+      "ms": 400,
+      "step": 0,
+      "name": "safe_turn",
+      "accepted": true,
+      "reason": "accepted",
+      "x": 0,
+      "y": 0,
+      "h": 0,
+      "lift": 42,
+      "claw_command": "0",
+      "stationary": true,
+      "line": 10,
+      "undone": false,
+      "raw_valid": false,
+      "usable": false,
+      "source_log_sha256": "36bbd4ddb630fdaa1893183c613aae93f88953466c635bc548963fbf81399c2d"
+    }
+  ],
+  "issues": [
+    {
+      "line": 6,
+      "reason": "duplicate capture",
+      "source": "1:1:2"
+    },
+    {
+      "line": 9,
+      "reason": "corrupted serial line"
+    },
+    {
+      "line": 12,
+      "reason": "corrupted serial line"
+    },
+    {
+      "line": 7,
+      "source": "1:1:3",
+      "reason": "invalid raw sensor/motor detail"
+    },
+    {
+      "line": 10,
+      "source": "1:1:4",
+      "reason": "missing matching raw detail (id AND timestamp)"
+    }
+  ],
+  "missing": [
+    {
+      "group": "1:1",
+      "name": "preload_clearance",
+      "optional": false
+    },
+    {
+      "group": "1:1",
+      "name": "preload_score_lift",
+      "optional": false
+    },
+    {
+      "group": "1:1",
+      "name": "preload_score_pose",
+      "optional": false
+    },
+    {
+      "group": "1:1",
+      "name": "goal_retreat",
+      "optional": false
+    },
+    {
+      "group": "1:1",
+      "name": "safe_lower",
+      "optional": false
+    },
+    {
+      "group": "1:1",
+      "name": "safe_turn",
+      "optional": false
+    },
+    {
+      "group": "1:1",
+      "name": "loader_collection",
+      "optional": false
+    },
+    {
+      "group": "1:1",
+      "name": "stack_extraction",
+      "optional": false
+    },
+    {
+      "group": "1:1",
+      "name": "stack_clearance",
+      "optional": false
+    },
+    {
+      "group": "1:1",
+      "name": "stack_score_lift",
+      "optional": false
+    },
+    {
+      "group": "1:1",
+      "name": "unloaded_raise_start",
+      "optional": false
+    },
+    {
+      "group": "1:1",
+      "name": "unloaded_raise_end",
+      "optional": false
+    },
+    {
+      "group": "1:1",
+      "name": "unloaded_lower_start",
+      "optional": false
+    },
+    {
+      "group": "1:1",
+      "name": "unloaded_lower_end",
+      "optional": false
+    },
+    {
+      "group": "1:1",
+      "name": "loaded_raise_start",
+      "optional": false
+    },
+    {
+      "group": "1:1",
+      "name": "loaded_raise_end",
+      "optional": false
+    },
+    {
+      "group": "1:1",
+      "name": "loaded_lower_start",
+      "optional": false
+    },
+    {
+      "group": "1:1",
+      "name": "loaded_lower_end",
+      "optional": false
+    },
+    {
+      "group": "1:1",
+      "name": "claw_open_start",
+      "optional": false
+    },
+    {
+      "group": "1:1",
+      "name": "claw_open_end",
+      "optional": false
+    },
+    {
+      "group": "1:1",
+      "name": "claw_close_start",
+      "optional": false
+    },
+    {
+      "group": "1:1",
+      "name": "claw_close_end",
+      "optional": false
+    },
+    {
+      "group": "1:1",
+      "name": "driver_lower_preset",
+      "optional": false
+    },
+    {
+      "group": "1:1",
+      "name": "distance_optional",
+      "optional": true
+    }
+  ],
+  "pairs": [],
+  "timings": [],
+  "recommendations": [
+    {
+      "name": "goal_base",
+      "source": "1:1:1",
+      "p16_degrees": 42,
+      "local_odom_x": 0,
+      "local_odom_y": 0,
+      "local_odom_heading": 359,
+      "status": "UNQUALIFIED REVIEW CANDIDATE; not field target; never auto-applied",
+      "source_log_sha256": "36bbd4ddb630fdaa1893183c613aae93f88953466c635bc548963fbf81399c2d"
+    }
+  ],
+  "legacy": [],
+  "stats": []
+}

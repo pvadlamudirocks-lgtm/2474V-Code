@@ -1,0 +1,11 @@
+Compiled src/autons.cpp [OK]
+Compiled src/pinnacle_executor.cpp [OK]
+Compiled src/pinnacle_logger.cpp [OK]
+Compiled src/pinnacle_offline.cpp [OK]
+Compiled src/robot_runtime.cpp [OK]
+Adding timestamp [OK]
+Linking hot project with ./bin/cold.package.elf and LemLib,libc,liblvgl,libm,libpros [OK]
+Section sizes:
+   text	   data	    bss	  total	    hex	filename
+37.75KB  28.00B  46.01MB  46.04MB 2e09c37 bin/hot.package.elf
+Creating bin/hot.package.bin for VEX EDR V5 [DONE]

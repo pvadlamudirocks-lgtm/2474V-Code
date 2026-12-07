@@ -18,6 +18,12 @@ bool LiftControl::establish_home(double p,std::uint32_t now) {
     if(!std::isfinite(p)||std::abs(p)>c::tolerance_deg) {fault(LiftResult::invalid_feedback);return false;}
     homed_=true; status_.position=p; last_=now; return true;
 }
+bool LiftControl::adopt_existing_reference(double p,std::uint32_t now) {
+    if(homed_ || status_.mode==LiftMode::fault) return false;
+    if(!sample(p))return false;
+    if(p<c::min_deg-c::tolerance_deg||p>c::max_deg)return false;
+    homed_=true; last_=now; return true;
+}
 void LiftControl::stop(LiftResult reason) {
     if(status_.mode==LiftMode::fault)return;
     status_.mode=LiftMode::idle; status_.result=reason; status_.settled=false; settling_=false;
@@ -46,7 +52,7 @@ LiftOutput LiftControl::manual(bool up,bool down,double p,std::uint32_t now) {
     if(!up&&!down){if(status_.mode==LiftMode::manual)stop();return update(p,now);}
     if(status_.mode!=LiftMode::idle && now-last_>c::update_gap_ms){stop(LiftResult::update_gap);return {};}
     status_.mode=LiftMode::manual;status_.result=LiftResult::running;status_.settled=false;settling_=false;last_=now;
-    return limited({true,up?c::up_rpm:-c::down_rpm});
+    return limited({false,up?c::up_power:-c::down_power,true});
 }
 LiftOutput LiftControl::update(double p,std::uint32_t now) {
     if(!ready()||!sample(p))return {};

@@ -1,0 +1,6 @@
+2474V LemLib driver V8 (Vedant-style driver baseline)
+Requires installed V7. Keep V7 ZIP as backup. No changes to autonomous route, chassis/odometry, mechanism source or V7 current thresholds.
+Driver heading assist default OFF; restore with a clean build using EXTRA_CXXFLAGS=-DVALKYRIE_HEADING_HOLD=1. Active brake gain 2.0. Arcade map unchanged (deadzone 5, turn 1.30). No new slew or speed cap. D-pad Up coast/recovery retained. Driver brake mode written on change and first driver write after a verified stop; all stop/brake acknowledgments retained. Native autonomous brake writes invalidate the driver cache.
+DRV telemetry every 100 ms: raw y/x, logical mixed commands, accepted logical group mV (not actual motor voltage), active, armed, heading engagement/correction, coast, fallback. Repeated driver-only current and fault diagnostic messages throttled; periodic motor health telemetry and all stop logs retained.
+Host C++ syntax check: PASS (existing narrowing warnings). 65,025 arcade cases, brake gain, coast, heading bypass and V7 current transient host tests PASS. No full PROS build or robot test in this environment. Exact EZ-Template behavior not claimed.
+Stop robot and allow drive motors to cool before testing. Full clean PROS build required.

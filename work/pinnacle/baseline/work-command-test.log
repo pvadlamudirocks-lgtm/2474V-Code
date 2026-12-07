@@ -1,0 +1,50 @@
+src/auton_commands.cpp: In function 'robot::auton::Result robot::auton::validate(const Command*, std::size_t)':
+src/auton_commands.cpp:85:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+   85 |             if(i!=count-1||lift!=0)return bad("stop must be final with lift home target");break;
+      |             ^~
+src/auton_commands.cpp:85:91: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+   85 |             if(i!=count-1||lift!=0)return bad("stop must be final with lift home target");break;
+      |                                                                                           ^~~~~
+src/auton_commands.cpp: In function 'robot::auton::Result robot::auton::execute(const Command*, std::size_t, Port&)':
+src/auton_commands.cpp:129:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  129 |             if(!position(sample.pose,c.target,2)||angle(sample.pose,c.target)>8)result.error="raise pose";break;
+      |             ^~
+src/auton_commands.cpp:129:107: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  129 |             if(!position(sample.pose,c.target,2)||angle(sample.pose,c.target)>8)result.error="raise pose";break;
+      |                                                                                                           ^~~~~
+src/auton_commands.cpp:132:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  132 |             if(!port.lift(c.degrees,c.timeout))result.error="lift target rejected";break;
+      |             ^~
+src/auton_commands.cpp:132:84: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  132 |             if(!port.lift(c.degrees,c.timeout))result.error="lift target rejected";break;
+      |                                                                                    ^~~~~
+src/auton_commands.cpp:137:13: warning: this 'else' clause does not guard... [-Wmisleading-indentation]
+  137 |             else clearance=c.degrees;break;
+      |             ^~~~
+src/auton_commands.cpp:137:38: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'else'
+  137 |             else clearance=c.degrees;break;
+      |                                      ^~~~~
+src/auton_commands.cpp:139:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  139 |             if(!position(sample.pose,c.target,2)||angle(sample.pose,c.target)>8||!sample.settled||std::abs(sample.lift-clearance)>4)
+      |             ^~
+src/auton_commands.cpp:140:64: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  140 |                 result.error="approach alignment or clearance";break;
+      |                                                                ^~~~~
+src/auton_commands.cpp:148:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+  148 |             if(!sample.settled)result.error="lower hold drift";break;
+      |             ^~
+src/auton_commands.cpp:148:64: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  148 |             if(!sample.settled)result.error="lower hold drift";break;
+      |                                                                ^~~~~
+src/auton_commands.cpp:152:13: warning: this 'else' clause does not guard... [-Wmisleading-indentation]
+  152 |             else if(c.kind==Kind::open&&!port.claw(true,final))result.error="claw open rejected";break;
+      |             ^~~~
+src/auton_commands.cpp:152:98: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'else'
+  152 |             else if(c.kind==Kind::open&&!port.claw(true,final))result.error="claw open rejected";break;
+      |                                                                                                  ^~~~~
+PASS command sequence, edits, validation, faults, cleanup, deadlines, V8 PI
+PASS suite=commands
+PASS: 65025 joystick pairs
+PASS: 65365 total assertions (includes 65,025 joystick cases)
+PASS suite=driver
+Assertion failed: bad.status().mode==LiftMode::fault, file tests/lift_control_test.cpp, line 18

@@ -1,0 +1,36 @@
+{
+  "logs": [
+    {
+      "file": "Historical-Pinnacle_V8_Working_Baseline_Log.txt",
+      "samples": 0,
+      "transitions": []
+    },
+    {
+      "file": "ModeProbe-20261205-055116.txt",
+      "samples": 0,
+      "transitions": []
+    },
+    {
+      "file": "ModeProbe-20261205-060538.txt",
+      "samples": 36,
+      "last_ms": 8667,
+      "transitions": [
+        {
+          "ms": 2,
+          "status": 0
+        },
+        {
+          "ms": 2887,
+          "status": 5
+        },
+        {
+          "ms": 2947,
+          "status": 0
+        }
+      ]
+    }
+  ],
+  "compiled_sources_verified": 643,
+  "decision_replay": "PASS",
+  "root_binary_match": "PASS"
+}

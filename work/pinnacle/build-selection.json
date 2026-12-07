@@ -1,0 +1,7 @@
+{
+    "binaries":  {
+                     "hot.package.bin":  "FC01797B046033A8EEB9D8B45D14072C872056035ACFDA60201CE398B6EEFB58",
+                     "cold.package.bin":  "FDBA499F9AECE5E94C3CF1E1807F9482ED8495EFF1EA29D2145C9E8B075E14F6"
+                 },
+    "signature":  "{\"version\":1,\"interface\":2,\"calibration\":0,\"alliance\":0,\"cli\":\"C:\\\\Users\\\\vadla\\\\AppData\\\\Roaming\\\\Code\\\\User\\\\globalStorage\\\\sigbots.pros\\\\install\\\\pros-cli-windows\\\\pros.exe\",\"flags\":\"EXTRA_CXXFLAGS=-DVALKYRIE_AUTON_COMMAND_INTERFACE=2 -DVALKYRIE_PINNACLE_CALIBRATION_MODE=0 -DVALKYRIE_ALLIANCE=0\"}"
+}

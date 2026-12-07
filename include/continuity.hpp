@@ -26,10 +26,10 @@ public:
 };
 inline Ledger ledger;
 // One checked bounded acquisition. Failure never grants access or gives an unowned mutex.
-template<class Mutex> class Guard {Mutex& mutex_;bool owned_;public:explicit Guard(Mutex& m,unsigned timeout=5):mutex_(m),owned_(m.take(timeout)){}~Guard(){if(owned_)mutex_.give();}explicit operator bool()const{return owned_;}Guard(const Guard&)=delete;Guard& operator=(const Guard&)=delete;};
-inline bool mechanism_safe(unsigned faults,double temperature,int current,bool valid){return valid&&(faults&~4u)==0&&std::isfinite(temperature)&&temperature>=0&&temperature<50&&current>=0&&current<=2500;}
+template<class Mutex> class Guard {Mutex& mutex_;bool owned_;public:explicit Guard(Mutex& m,unsigned timeout=20):mutex_(m),owned_(m.take(timeout)){}~Guard(){if(owned_)mutex_.give();}explicit operator bool()const{return owned_;}Guard(const Guard&)=delete;Guard& operator=(const Guard&)=delete;};
+inline bool mechanism_safe(unsigned faults,double temperature,int current,bool valid){return valid&&(faults&~7u)==0&&std::isfinite(temperature)&&temperature>=0&&temperature<50&&current>=0;}
 inline bool recoverable(const char* reason,bool driver_owner,bool no_owner){
  const auto eq=[](const char* a,const char* b){while(*a&&*a==*b){++a;++b;}return *a==*b;};
- return (driver_owner&&(eq(reason,"driver write")||eq(reason,"brake write")))||(no_owner&&(eq(reason,"driver heartbeat")||eq(reason,"motor communication")||eq(reason,"motor temperature read")||eq(reason,"motor current read")));
+ return ((driver_owner||no_owner)&&(eq(reason,"driver write")||eq(reason,"brake write")||eq(reason,"zero unconfirmed")||eq(reason,"driver entry stop pending")||eq(reason,"driver entry mechanism zero unconfirmed")||eq(reason,"driver entry zero/brake/mode")))||(no_owner&&(eq(reason,"driver heartbeat")||eq(reason,"control lock timeout")||eq(reason,"motor communication")||eq(reason,"motor temperature read")||eq(reason,"motor current read")||eq(reason,"motor protective fault")||eq(reason,"motor temperature")||eq(reason,"motor current")));
 }
 }

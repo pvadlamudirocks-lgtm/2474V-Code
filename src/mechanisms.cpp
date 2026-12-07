@@ -1,4 +1,5 @@
 #include "mechanisms.hpp"
+#include "telemetry_queue.hpp"
 namespace robot::mechanisms {
 namespace c=config;
 bool Mechanisms::fail(){fault_=true;if(lift_.status().mode!=LiftMode::fault)lift_.fault(LiftResult::hardware_fault);pulse_active_=false;toggle_result_=ToggleResult::fault;owner_=Mode::disabled;const bool a=hw_.write_lift({});const bool b=hw_.write_toggle(0);(void)a;(void)b;return false;}
@@ -19,21 +20,26 @@ bool Mechanisms::initialize_hardware_once(std::uint32_t now){
     attempted_=true;
     // One startup call, under the owner lock; no re-zero on session changes.
     const bool a=hw_.write_lift({});const bool b=hw_.write_toggle(0);
-    if(!a||!b||!hw_.healthy()||!hw_.prepare_lift()||!hw_.reset_lift_position()||!lift_.establish_home(hw_.lift_position(),now))return fail();
+    if(!a||!b||!hw_.prepare_lift()||!hw_.reset_lift_position()||!lift_.establish_home(hw_.lift_position(),now))return fail();
     if(!hw_.write_claw(false))return fail();
     claw_known_=true;claw_open_=false;initialized_=true;last_=now;return true;
 }
 bool Mechanisms::begin(Mode mode,std::uint32_t now){
     if(!initialized_||fault_||owner_!=Mode::disabled||mode==Mode::disabled||(commissioning_only_&&mode!=Mode::driver&&!auton_enabled_)||hw_.mode()!=mode)return false;
-    if(!hw_.healthy())return fail();
+    if(mode==Mode::autonomous&&!hw_.healthy())return fail();
     const bool a=hw_.write_lift({}),b=hw_.write_toggle(0);
-    if(!a||!b)return fail();
-    owner_=mode;last_=now;return true;
+    if(!a||!b){
+        // The caller quarantines and verifies zeros before a new driver session.
+        // A failed zero write is not proof that the P16 reference was lost.
+        if(mode==Mode::driver)return false;
+        return fail();
+    }
+    owner_=mode;last_=now;lift_rearm_=false;toggle_rearm_=false;return true;
 }
 bool Mechanisms::authorized(Mode mode){
     if(!initialized_||fault_||owner_!=mode||mode==Mode::disabled)return false;
     if(hw_.mode()!=mode){stop();return false;}
-    if(!hw_.healthy())return fail();
+    if(mode==Mode::autonomous&&!hw_.healthy())return fail();
     return true;
 }
 bool Mechanisms::output(LiftOutput out){
@@ -55,17 +61,43 @@ bool Mechanisms::claw(bool open){
 }
 bool Mechanisms::driver_tick(DriverInput in,std::uint32_t now){
     if(!authorized(Mode::driver))return false;
-    if(now-last_>c::update_gap_ms){stop();return false;}last_=now;
+    if(now-last_>c::update_gap_ms){
+        // A missed update stops both outputs; require fresh neutral input, not a reboot.
+        lift_.stop(); lift_rearm_=true; toggle_rearm_=true; last_=now;
+        const bool l=hw_.write_lift({}),t=hw_.write_toggle(0);return l&&t;
+    }
+    last_=now;
     const double p=hw_.lift_position();
-    // Driver-only supervised commissioning of existing preset hold; this is not physical qualification.
-    if(in.down_edge&&!in.l1&&!in.l2){
-        if(lift_.status().mode==LiftMode::manual)lift_.stop();
-        preset_accepted_=lift_.target(c::intake_deg,c::driver_preset_timeout_ms,Finish::hold,(commissioning_only_||c::driver_preset_hold_validated),p,now);
-    } else if(in.down_edge) preset_accepted_=false;
-    if(!output(lift_.manual(in.l1,in.l2,p,now)))return false;
-    if(in.r1_edge&&!claw(!claw_open_))return false;
+    if(lift_rearm_){
+        if(!hw_.write_lift({}))return false;
+        if(!in.l1&&!in.l2&&!in.down_edge&&hw_.healthy())lift_rearm_=false;
+    }else if(lift_.ready()){
+        if(in.down_edge&&!in.l1&&!in.l2){
+            if(lift_.status().mode==LiftMode::manual)lift_.stop();
+            preset_accepted_=lift_.target(c::intake_deg,c::driver_preset_timeout_ms,Finish::hold,(commissioning_only_||c::driver_preset_hold_validated),p,now);
+        }else if(in.down_edge)preset_accepted_=false;
+        const auto command=lift_.manual(in.l1,in.l2,p,now);
+        if(!hw_.write_lift(command)){
+            lift_.stop();lift_rearm_=true;preset_accepted_=false;
+            telemetry::printf("DRIVER LIFT STOP: command rejected; release and fresh healthy reading required\n");
+            if(!hw_.write_lift({}))return false;
+        }
+    }else if(!hw_.write_lift({}))return false; // invalid P16 remains a local latched fault
+    if(in.r1_edge&&claw_known_){
+        if(hw_.write_claw(!claw_open_))claw_open_=!claw_open_;
+        else {claw_known_=false;telemetry::printf("DRIVER CLAW STOP: write failed\n");}
+    }
     const int automatic=(in.automatic_toggle==127||in.automatic_toggle==-127)?in.automatic_toggle:0;
-    return toggle(in.b||in.x?(in.b==in.x?0:(in.b?c::toggle_power:-c::toggle_power)):automatic);
+    const int command=in.b||in.x?(in.b==in.x?0:(in.b?c::toggle_power:-c::toggle_power)):automatic;
+    if(toggle_rearm_){
+        if(!hw_.write_toggle(0))return false;
+        if(!in.b&&!in.x&&!automatic)toggle_rearm_=false;
+    }else if(!hw_.write_toggle(command)){
+        toggle_rearm_=true;toggle_result_=ToggleResult::fault;
+        telemetry::printf("DRIVER TOGGLE STOP: command rejected; release to rearm\n");
+        if(!hw_.write_toggle(0))return false;
+    }
+    return true;
 }
 bool Mechanisms::auton_target(double d,std::uint32_t timeout,Finish finish,std::uint32_t now){
     if(!authorized(Mode::autonomous)||pulse_active_||lift_.status().mode!=LiftMode::idle)return false;

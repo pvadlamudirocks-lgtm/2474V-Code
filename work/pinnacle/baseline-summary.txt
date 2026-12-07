@@ -1,0 +1,4 @@
+lift BASELINE_EXIT=3
+mechanisms BASELINE_EXIT=3
+commands BASELINE_EXIT=3
+diagnostics BASELINE_EXIT=3

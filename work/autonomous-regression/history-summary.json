@@ -1,0 +1,48 @@
+{
+  "logs": 132,
+  "empty": 17,
+  "positive_trace": 32,
+  "source_main_versions": 12,
+  "positive_examples": [
+    {
+      "file": "Pinnacle_Auto_Lift_Timing_07.txt",
+      "result": "LIFT TEST PASS reason=complete"
+    },
+    {
+      "file": "Pinnacle_Startup_Diagnosis.txt",
+      "result": "PINNACLE CLAW OPEN command | PINNACLE TRACE COMPLETE warnings=3 lift_available=1 reason=complete (not scoring qualification)"
+    },
+    {
+      "file": "Pinnacle_Approach_V1_7.txt",
+      "result": "PINNACLE CLAW OPEN command | PINNACLE TRACE COMPLETE warnings=4 lift_available=1 reason=complete (not scoring qualification)"
+    },
+    {
+      "file": "Pinnacle_Approach_V1_8.txt",
+      "result": "PINNACLE CLAW OPEN command | PINNACLE TRACE COMPLETE warnings=4 lift_available=1 reason=complete (not scoring qualification)"
+    },
+    {
+      "file": "Pinnacle_New_Route_V3.txt",
+      "result": "PINNACLE TRACE COMPLETE warnings=1 lift_available=1 reason=complete (not scoring qualification)"
+    },
+    {
+      "file": "Pinnacle_New_Route_V4.txt",
+      "result": "PINNACLE TRACE COMPLETE warnings=0 lift_available=1 reason=complete (not scoring qualification)"
+    },
+    {
+      "file": "Pinnacle_New_Route_V6.txt",
+      "result": "PINNACLE CLAW OPEN ms=10000 lift=-0.35 | PINNACLE TRACE COMPLETE warnings=0 lift_available=1 reason=complete (not scoring qualification)"
+    },
+    {
+      "file": "Pinnacle_New_Route_V7.txt",
+      "result": "PINNACLE CLAW OPEN ms=9980 lift=-0.17 | PINNACLE TRACE COMPLETE warnings=0 lift_available=1 reason=complete (not scoring qualification)"
+    },
+    {
+      "file": "Pinnacle_V8_Working_Baseline_Log.txt",
+      "result": "PINNACLE CLAW OPEN ms=9100 lift=-0.44 | PINNACLE TRACE COMPLETE warnings=0 lift_available=1 reason=complete (not scoring qualification)"
+    },
+    {
+      "file": "Pinnacle_V8_Retest.txt",
+      "result": "PINNACLE CLAW OPEN ms=9500 lift=0.09 | PINNACLE TRACE COMPLETE warnings=0 lift_available=1 reason=complete (not scoring qualification)"
+    }
+  ]
+}

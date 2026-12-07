@@ -1,0 +1,1 @@
+PASS all16 availability masks: no-side/asymmetric rejection; matched pairs remain qualification candidates only; reduced output stays OFF

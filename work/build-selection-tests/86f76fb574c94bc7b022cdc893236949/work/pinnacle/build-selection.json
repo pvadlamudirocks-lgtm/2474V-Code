@@ -1,0 +1,7 @@
+{
+  "binaries": {
+    "hot.package.bin": "52B4B308C96C707312152AC5774B586EA5FDDEBFF89B4E7454655F641B50E2C1",
+    "cold.package.bin": "DED823A6E78B6F0155D3245969704E38483247D5D16197DF113D07242AF9E10F"
+  },
+  "signature": "{\"version\":1,\"interface\":2,\"calibration\":0,\"alliance\":2,\"cli\":\"C:\\\\Users\\\\vadla\\\\Downloads\\\\2474V-LemLib-2E\\\\work\\\\build-selection-tests\\\\86f76fb574c94bc7b022cdc893236949\\\\mock-pros.ps1\",\"flags\":\"EXTRA_CXXFLAGS=-DVALKYRIE_AUTON_COMMAND_INTERFACE=2 -DVALKYRIE_PINNACLE_CALIBRATION_MODE=0 -DVALKYRIE_ALLIANCE=2\"}"
+}

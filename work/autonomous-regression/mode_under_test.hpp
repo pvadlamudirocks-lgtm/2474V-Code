@@ -1,0 +1,1 @@
+bool mode_under_test(bool stationary_preload,bool school_preload){return auton_mode()&&(!(stationary_preload||school_preload)||(!standalone_calibration.load()&&(school_preload||!pros::competition::is_field_control())));}

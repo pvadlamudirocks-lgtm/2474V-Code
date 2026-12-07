@@ -8,7 +8,7 @@ namespace {
 constexpr double pi = 3.14159265358979323846;
 constexpr double nominal_counts_per_motor_rev = 300.0;
 constexpr double ticks_per_inch = (300.0 * (600.0 / 450.0)) / (2.75 * pi);
-constexpr double brake_kp = 3.0;
+constexpr double brake_kp = 2.0; // Vedant driver baseline; autonomous PID is separate
 int deadzone(int value) { return value >= -5 && value <= 5 ? 0 : value; }
 int clamp_command(double value) { // callers establish finite input
     return static_cast<int>(std::clamp(value, -127.0, 127.0));

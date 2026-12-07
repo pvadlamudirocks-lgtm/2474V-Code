@@ -1,0 +1,210 @@
+Established terminal connection
+
+
+
+         [1;33m_+=+_[0m
+     [1;33m .-`  .  `-. [0m         8888888b.  8888888b.   .d88888b.   .d8888b.
+  [1;33m _+`     "     `+_ [0m      888   Y88b 888   Y88b d88P" "Y88b d88P  Y88b
+  [1;33m\\\sssssssssssss///[0m      888    888 888    888 888     888 Y88b.
+     [1;33m.ss\  [37m*[33m  /ss.[0m         888   d88P 888   d88P 888     888  "Y888b.
+ [1;33m.+bm[0m  [1;33m.s[37m  *  [33ms.[0m  [1;33mmd+.[0m     8888888P"  8888888P"  888     888     "Y88b.
+[1;33m.hMMMMs[0m [1;33m.[37m  *  [33m.[0m [1;33msMMMMh.[0m    888        888 T88b   888     888       "888
+ [1;33m`\hMMMb[0m [1;33m\[37m | [33m/[0m [1;33mdMMMh:[0m      888        888  T88b  Y88b. .d88P Y88b  d88P
+   [1;33m-SNMNo[0m  [1;33m-[0m  [1;33moNMNs-[0m       888        888   T88b  "Y88888P"   "Y8888P"
+     [1;33m`+dMh\./dMd/[0m
+        [1;33m`:yNy:`[0m                      [1;33mPowered by PROS for VEX V5[0m
+           [1;33m"[0m                Copyright (c) Purdue University ACM SIGBots
+Version:[1m        4.2.1[0m     Platform:  [1mV1.1.5 (b18)[0m     Uptime:[1m    0.000 s[0m
+Compiled:   [1mDec  1 2026 00:03:50[0m     Directory:  [1m                      [0m
+
+
+2474V BOOT: keep stationary; lift physically at verified home
+READY 2474V: drive=1 odom=1 mechanisms=1; autonomous uses src/autons.cpp
+OFFSET CALIBRATION CW; EMPTY FIELD; lift home; max=40; A/disable stops
+OFFSET MOTOR WARNING port=3 flags=2; runtime current/temperature guards retained
+OFFSET MOTOR WARNING port=2 flags=2; runtime current/temperature guards retained
+DRIVE NATIVE CURRENT port=6 limit_ma=2500 draw_ma=0
+DRIVE NATIVE CURRENT port=4 limit_ma=2500 draw_ma=0
+MOTOR WARNING port=3 faults=2
+DRIVE NATIVE CURRENT port=3 limit_ma=2500 draw_ma=0
+MOTOR WARNING port=2 faults=2
+DRIVE NATIVE CURRENT port=2 limit_ma=2500 draw_ma=0
+OFFSET START imu=-0.004 p7=0 p5=0 x=0.000 y=0.000
+OFFSET SAMPLE stage=1 ms=250 imu=7.879 p7=0 p5=-905
+OFFSET SAMPLE stage=1 ms=510 imu=27.268 p7=0 p5=-4737
+OFFSET SAMPLE stage=1 ms=770 imu=50.493 p7=0 p5=-10776
+OFFSET SAMPLE stage=1 ms=1030 imu=74.713 p7=0 p5=-17745
+OFFSET SAMPLE stage=1 ms=1290 imu=87.699 p7=0 p5=-21674
+OFFSET QUARTER stage=1 delta_deg=87.674 total_deg=87.674 p7_offset=-0.0000 p5_offset=+2.4721 x=1.335 y=-0.834
+OFFSET SAMPLE stage=2 ms=2120 imu=98.472 p7=0 p5=-23089
+OFFSET SAMPLE stage=2 ms=2380 imu=120.849 p7=0 p5=-26930
+OFFSET SAMPLE stage=2 ms=2640 imu=143.787 p7=0 p5=-32678
+OFFSET SAMPLE stage=2 ms=2900 imu=168.426 p7=0 p5=-40386
+OFFSET SAMPLE stage=2 ms=3160 imu=177.737 p7=0 p5=-44060
+OFFSET QUARTER stage=2 delta_deg=90.051 total_deg=177.726 p7_offset=-0.0000 p5_offset=+2.4869 x=0.409 y=-2.117
+OFFSET SAMPLE stage=3 ms=3970 imu=188.081 p7=0 p5=-45765
+OFFSET SAMPLE stage=3 ms=4230 imu=209.670 p7=0 p5=-50581
+OFFSET SAMPLE stage=3 ms=4490 imu=233.497 p7=-35 p5=-58799
+OFFSET SAMPLE stage=3 ms=4750 imu=258.281 p7=-35 p5=-67219
+OFFSET SAMPLE stage=3 ms=5010 imu=267.771 p7=-35 p5=-70945
+OFFSET QUARTER stage=3 delta_deg=90.032 total_deg=267.758 p7_offset=+0.0038 p5_offset=+2.9851 x=-1.430 y=-0.709
+OFFSET SAMPLE stage=4 ms=5840 imu=278.793 p7=-35 p5=-73002
+OFFSET SAMPLE stage=4 ms=6100 imu=300.148 p7=-35 p5=-79058
+OFFSET SAMPLE stage=4 ms=6360 imu=323.698 p7=-35 p5=-87443
+OFFSET SAMPLE stage=4 ms=6620 imu=347.949 p7=-35 p5=-95537
+OFFSET SAMPLE stage=4 ms=6880 imu=357.657 p7=-26 p5=-99888
+OFFSET QUARTER stage=4 delta_deg=89.863 total_deg=357.621 p7_offset=-0.0010 p5_offset=+3.2208 x=0.104 y=1.451
+OFFSET RESULT direction=CW angle_deg=357.621 p7_delta_cdeg=-26 p5_delta_cdeg=-99888 p7_offset=+0.0007 p5_offset=+2.7931 elapsed_ms=7500
+OFFSET END: estimates only; disable before measuring physical center shift; compare both directions; no config changed
+NORMAL DRIVER START: no calibration trigger required
+ROUTE START units=inches,degrees clock_ms=17357
+ROUTE KEYBOARD READY: Space or R2 marks a waypoint; tap Space at least 1.1s apart
+ROUTE SAMPLE id=0 ms=0 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=100 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=200 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=300 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=400 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=500 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=600 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=700 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=800 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=900 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1000 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1100 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1200 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1300 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1400 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1500 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1600 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1700 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1800 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1900 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2000 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2100 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2200 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2300 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2400 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2500 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2600 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2700 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2800 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2900 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3000 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3100 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3200 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3300 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3400 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3500 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3600 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3700 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3800 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3900 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=4000 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=4100 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=4200 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=4300 valid=1 x=0.104 y=1.451 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+Established terminal connection
+
+
+
+         [1;33m_+=+_[0m
+     [1;33m .-`  .  `-. [0m         8888888b.  8888888b.   .d88888b.   .d8888b.
+  [1;33m _+`     "     `+_ [0m      888   Y88b 888   Y88b d88P" "Y88b d88P  Y88b
+  [1;33m\\\sssssssssssss///[0m      888    888 888    888 888     888 Y88b.
+     [1;33m.ss\  [37m*[33m  /ss.[0m         888   d88P 888   d88P 888     888  "Y888b.
+ [1;33m.+bm[0m  [1;33m.s[37m  *  [33ms.[0m  [1;33mmd+.[0m     8888888P"  8888888P"  888     888     "Y88b.
+[1;33m.hMMMMs[0m [1;33m.[37m  *  [33m.[0m [1;33msMMMMh.[0m    888        888 T88b   888     888       "888
+ [1;33m`\hMMMb[0m [1;33m\[37m | [33m/[0m [1;33mdMMMh:[0m      888        888  T88b  Y88b. .d88P Y88b  d88P
+   [1;33m-SNMNo[0m  [1;33m-[0m  [1;33moNMNs-[0m       888        888   T88b  "Y88888P"   "Y8888P"
+     [1;33m`+dMh\./dMd/[0m
+        [1;33m`:yNy:`[0m                      [1;33mPowered by PROS for VEX V5[0m
+           [1;33m"[0m                Copyright (c) Purdue University ACM SIGBots
+Version:[1m        4.2.1[0m     Platform:  [1mV1.1.5 (b18)[0m     Uptime:[1m    0.000 s[0m
+Compiled:   [1mDec  1 2026 00:03:50[0m     Directory:  [1m                      [0m
+
+
+2474V BOOT: keep stationary; lift physically at verified home
+READY 2474V: drive=1 odom=1 mechanisms=1; autonomous uses src/autons.cpp
+OFFSET CALIBRATION CW; EMPTY FIELD; lift home; max=40; A/disable stops
+OFFSET MOTOR WARNING port=3 flags=2; runtime current/temperature guards retained
+OFFSET MOTOR WARNING port=2 flags=2; runtime current/temperature guards retained
+DRIVE NATIVE CURRENT port=6 limit_ma=2500 draw_ma=0
+DRIVE NATIVE CURRENT port=4 limit_ma=2500 draw_ma=0
+MOTOR WARNING port=3 faults=2
+DRIVE NATIVE CURRENT port=3 limit_ma=2500 draw_ma=0
+MOTOR WARNING port=2 faults=2
+DRIVE NATIVE CURRENT port=2 limit_ma=2500 draw_ma=0
+OFFSET START imu=-0.000 p7=0 p5=0 x=0.000 y=0.000
+OFFSET SAMPLE stage=1 ms=250 imu=7.195 p7=0 p5=-1626
+OFFSET SAMPLE stage=1 ms=510 imu=26.300 p7=0 p5=-6521
+OFFSET SAMPLE stage=1 ms=770 imu=48.722 p7=0 p5=-12876
+OFFSET SAMPLE stage=1 ms=1030 imu=71.752 p7=0 p5=-19960
+OFFSET SAMPLE stage=1 ms=1290 imu=88.198 p7=0 p5=-25339
+OFFSET SAMPLE stage=1 ms=1550 imu=88.160 p7=0 p5=-25365
+OFFSET QUARTER stage=1 delta_deg=88.133 total_deg=88.133 p7_offset=+0.0010 p5_offset=+2.8780 x=1.823 y=-1.121
+OFFSET SAMPLE stage=2 ms=2200 imu=99.504 p7=-9 p5=-27413
+OFFSET SAMPLE stage=2 ms=2460 imu=122.693 p7=-9 p5=-32889
+OFFSET SAMPLE stage=2 ms=2720 imu=146.273 p7=-9 p5=-39348
+OFFSET SAMPLE stage=2 ms=2980 imu=171.437 p7=-9 p5=-46617
+OFFSET SAMPLE stage=2 ms=3240 imu=178.157 p7=-281 p5=-49816
+OFFSET QUARTER stage=2 delta_deg=90.012 total_deg=178.144 p7_offset=+0.0306 p5_offset=+2.7174 x=0.799 y=-2.696
+OFFSET SAMPLE stage=3 ms=4030 imu=188.417 p7=-290 p5=-52233
+OFFSET SAMPLE stage=3 ms=4290 imu=208.681 p7=-290 p5=-58087
+OFFSET SAMPLE stage=3 ms=4550 imu=232.617 p7=-290 p5=-66472
+OFFSET SAMPLE stage=3 ms=4810 imu=258.202 p7=-290 p5=-74434
+OFFSET SAMPLE stage=3 ms=5070 imu=268.097 p7=-290 p5=-78530
+OFFSET QUARTER stage=3 delta_deg=89.949 total_deg=268.094 p7_offset=-0.0000 p5_offset=+3.1912 x=-1.377 y=-1.258
+OFFSET SAMPLE stage=4 ms=5880 imu=279.354 p7=-290 p5=-80921
+OFFSET SAMPLE stage=4 ms=6140 imu=300.119 p7=-290 p5=-87161
+OFFSET SAMPLE stage=4 ms=6400 imu=323.557 p7=-290 p5=-94983
+OFFSET SAMPLE stage=4 ms=6660 imu=348.440 p7=-290 p5=-103298
+OFFSET SAMPLE stage=4 ms=6920 imu=358.149 p7=-299 p5=-107393
+OFFSET QUARTER stage=4 delta_deg=90.042 total_deg=358.136 p7_offset=+0.0010 p5_offset=+3.2055 x=0.109 y=0.892
+OFFSET RESULT direction=CW angle_deg=358.136 p7_delta_cdeg=-299 p5_delta_cdeg=-107393 p7_offset=+0.0082 p5_offset=+2.9987 elapsed_ms=7500
+OFFSET END: estimates only; disable before measuring physical center shift; compare both directions; no config changed
+NORMAL DRIVER START: no calibration trigger required
+ROUTE START units=inches,degrees clock_ms=17377
+ROUTE KEYBOARD READY: Space or R2 marks a waypoint; tap Space at least 1.1s apart
+ROUTE SAMPLE id=0 ms=0 valid=1 x=0.110 y=0.891 h=358.10 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=100 valid=1 x=0.110 y=0.891 h=358.10 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=200 valid=1 x=0.110 y=0.891 h=358.10 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=300 valid=1 x=0.110 y=0.891 h=358.10 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=400 valid=1 x=0.110 y=0.891 h=358.10 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=500 valid=1 x=0.110 y=0.891 h=358.10 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=600 valid=1 x=0.110 y=0.891 h=358.11 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=700 valid=1 x=0.110 y=0.891 h=358.10 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=800 valid=1 x=0.110 y=0.891 h=358.10 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=900 valid=1 x=0.110 y=0.891 h=358.10 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1000 valid=1 x=0.110 y=0.891 h=358.10 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1100 valid=1 x=0.110 y=0.891 h=358.10 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1200 valid=1 x=0.110 y=0.891 h=358.10 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1300 valid=1 x=0.110 y=0.891 h=358.10 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1400 valid=1 x=0.110 y=0.891 h=358.10 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1500 valid=1 x=0.110 y=0.891 h=358.10 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1600 valid=1 x=0.109 y=0.891 h=358.12 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1700 valid=1 x=0.107 y=1.262 h=358.02 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1800 valid=1 x=0.147 y=2.687 h=357.32 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=1900 valid=1 x=0.182 y=3.325 h=357.55 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2000 valid=1 x=0.183 y=3.348 h=357.57 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2100 valid=1 x=0.183 y=3.348 h=357.57 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2200 valid=1 x=0.183 y=3.348 h=357.58 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2300 valid=1 x=0.183 y=3.348 h=357.57 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2400 valid=1 x=0.183 y=3.348 h=357.57 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2500 valid=1 x=0.183 y=3.348 h=357.57 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2600 valid=1 x=0.183 y=3.348 h=357.58 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2700 valid=1 x=0.183 y=3.348 h=357.58 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2800 valid=1 x=0.183 y=3.348 h=357.58 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=2900 valid=1 x=0.183 y=3.348 h=357.58 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3000 valid=1 x=0.182 y=3.348 h=357.58 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3100 valid=1 x=0.182 y=3.348 h=357.60 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3200 valid=1 x=0.182 y=3.348 h=357.61 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3300 valid=1 x=0.183 y=3.348 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3400 valid=1 x=0.183 y=3.348 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3500 valid=1 x=0.183 y=3.348 h=357.63 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3600 valid=1 x=0.183 y=3.348 h=357.63 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3700 valid=1 x=0.183 y=3.348 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3800 valid=1 x=0.183 y=3.348 h=357.63 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=3900 valid=1 x=0.183 y=3.348 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=4000 valid=1 x=0.183 y=3.348 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=4100 valid=1 x=0.183 y=3.348 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0
+ROUTE SAMPLE id=0 ms=4200 valid=1 x=0.183 y=3.348 h=357.62 lift=0.00 claw=CLOSED toggle_cmd=0

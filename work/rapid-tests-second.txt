@@ -1,0 +1,3 @@
+PASS bounded queue overflow/wrap, free/guided/reject/undo/reset/history and canonical dashboard projection
+PASS producer works without writer/terminal; bounded full/contention/truncation failures counted
+PASS analysis missing/duplicate/conflicting/corrupt/invalid/retry/wrap/provenance and raw-byte preservation

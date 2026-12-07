@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-01",
+  "verified_source_entries": 842,
+  "source_zip": "C:\\Users\\vadla\\Documents\\Codex\\2026-11-25\\before-making-any-changes-verify-your\\outputs\\2474V_Pinnacle_Offline_Source_Evidence_2026-12-01.zip",
+  "source_bytes": 24912066,
+  "source_sha256": "54910D8068122530353196EC79AEB9E11979D5C44C22943249F32E88FC8A0701",
+  "original_backup": "C:\\Users\\vadla\\Documents\\Codex\\2026-11-25\\before-making-any-changes-verify-your\\outputs\\2474V_Pinnacle_Original_Source_Config_2026-12-01.zip",
+  "backup_bytes": 12427313,
+  "backup_sha256": "68F4DB55C1C09F9C090869CC66C028B9150AD9F23C408A7803BC5065F4CD01F3",
+  "all_entry_hashes_match": true,
+  "coverage_verified": true
+}

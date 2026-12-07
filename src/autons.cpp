@@ -1,4 +1,5 @@
 #include "telemetry_queue.hpp"
+#include "motor_health.hpp"
 #include "pinnacle_authoring.hpp"
 #include "autons.hpp"
 #include "pinnacle_offline.hpp"
@@ -21,7 +22,7 @@ namespace autons {
 // SELECT A TEST HERE. Ordinary pros make; no commissioning build flags.
 enum class Test { straight24, straight48, short_move, reverse24, turn90, turn_minus90,
                   turn180, small_turn, wraparound, diagonal, boomerang, reverse_boomerang,
-                  swing, chaining, return_to_origin, low_power_short, pinnacle, pinnacle_commands, lift_timing, powered_diagnostics, pinnacle_v3, pinnacle_calibration, pinnacle_optimized, pinnacle_skills, pinnacle_second_score, lift_drive_overlap, pinnacle_offline };
+                  swing, chaining, return_to_origin, low_power_short, pinnacle, pinnacle_commands, lift_timing, powered_diagnostics, pinnacle_v3, pinnacle_calibration, pinnacle_optimized, pinnacle_skills, pinnacle_second_score, lift_drive_overlap, pinnacle_offline, stationary_preload, school_preload };
 
 
 // Default stays on the physically tested rollback. A build flag selects the new
@@ -38,7 +39,8 @@ enum class Test { straight24, straight48, short_move, reverse24, turn90, turn_mi
 constexpr int diagnostic_case = 4; // 0..5 isolated; 6/7 powered offsets; 8 passive offsets (standalone or disabled)
 static_assert(diagnostic_case >= 0 && diagnostic_case <= 8, "invalid diagnostic case");
 #if VALKYRIE_AUTON_COMMAND_INTERFACE == 2
-constexpr Test selected = Test::lift_drive_overlap;
+// Supervised full school preload; stationary_preload selects the isolated diagnostic.
+constexpr Test selected = Test::school_preload;
 #elif VALKYRIE_AUTON_COMMAND_INTERFACE == 1
 constexpr Test selected = Test::pinnacle_commands;
 #elif VALKYRIE_AUTON_COMMAND_INTERFACE == 0
@@ -516,11 +518,11 @@ void offset_calibration() {
             errno=0;const double rpm=pros::c::motor_get_actual_velocity(port);const int er=errno;
             // Bits 2 and 4 are reports of experienced faults; do not abort solely
             // on these reports. Runtime still enforces its current/temperature limits.
-            if(ef||er||(flags&~6u)!=0u||!std::isfinite(rpm)){
+            if(er||!std::isfinite(rpm)||robot::motor_health::blocking_report(flags,!ef&&flags!=unsigned(PROS_ERR))){
                 telemetry::printf("OFFSET BLOCK drive port=%d flags=%lu telemetry_errno=%d/%d\n",port,(unsigned long)flags,ef,er);
                 return false;
             }
-            if(flags!=reported_flags[port]){
+            if(!ef&&flags!=unsigned(PROS_ERR)&&flags!=reported_flags[port]){
                 telemetry::printf("OFFSET MOTOR WARNING port=%d flags=%lu; runtime current/temperature guards retained\n",port,(unsigned long)flags);
                 reported_flags[port]=flags;
             }
@@ -665,6 +667,8 @@ void start_passive_offset_recorder(){
     static pros::Task task(passive_offset_recorder,nullptr,"passive offsets");(void)task;
 }
 
+bool school_preload_mode() { return selected==Test::school_preload; }
+
 bool scoring_calibration_mode() { return selected==Test::pinnacle_calibration || selected==Test::pinnacle_optimized || selected==Test::pinnacle_skills || selected==Test::pinnacle_second_score; }
 bool pinnacle_optimization_mode() { return selected==Test::pinnacle_optimized || selected==Test::pinnacle_skills || selected==Test::pinnacle_second_score; }
 
@@ -678,6 +682,19 @@ void run_selected() {
     if(selected==Test::pinnacle_optimized||selected==Test::pinnacle_skills||selected==Test::pinnacle_second_score){pinnacle_optimized();return;}
     if(selected==Test::powered_diagnostics){if constexpr(diagnostic_case>=6)offset_calibration();else powered_diagnostics();return;}
     if(selected==Test::lift_drive_overlap){robot::auton::runLiftDriveOverlapDiagnostic();return;}
+    if(selected==Test::stationary_preload){robot::run_stationary_preload_test(211.73,82.27);return;}
+    if(selected==Test::school_preload){
+        constexpr robot::PinnacleRoute school{
+            {0.0f,0.0f,1000,60},
+            {270.64f,1800,65},
+            {-3.728f,14.872f,3000,55},
+            {270.64f,1200,50},
+            126.47,
+            {270.64f,1200,50},
+            {-3.728f,14.872f,3500,55}
+        };
+        robot::run_school_preload(school,0.0);return;
+    }
     if(selected==Test::lift_timing){robot::run_lift_timing_test();return;}
     if(selected==Test::pinnacle){pinnacle();return;}
     const bool low=selected==Test::low_power_short;
@@ -712,6 +729,8 @@ void run_selected() {
     case Test::pinnacle_skills:break;
     case Test::pinnacle_second_score:break;
     case Test::lift_drive_overlap:break;
+    case Test::stationary_preload:break;
+    case Test::school_preload:break;
     case Test::lift_timing:break;
     case Test::powered_diagnostics:break;
     }

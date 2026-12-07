@@ -1,0 +1,8 @@
+Assertion failed: autons::runs==2&&robot::stops>=1, file tests/autonomous_dispatch_regression_test.cpp, line 22
+Exception: C:\Users\vadla\Downloads\2474V-LemLib-2E\tools\test_autonomous_regression.ps1:13
+Line |
+  13 |   if($LASTEXITCODE){throw "$name regression failed"}
+     |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | dispatch regression failed
+
+

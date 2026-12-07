@@ -1,0 +1,246 @@
+Established terminal connection
+WARNING - pros.serial.devices.vex.v5_user_device:read - Could not decode bytes: 73743d30206b696e643d3020726571756573745f6d733d3020726571756573745f6f6b3d3020766f6c746167653d302072706d3d302e30302063757272656e743d302074656d70657261747572653d33352e3020706f736974696f6e3d302e30303020726573706f6e73655f6f62337365727665643d3020756e6974733d3220676561723d31206572726e6f3d302f302f302f302f302f302f302f302f302f300a - pros-cli version:3.5.6
+WARNING - pros.serial.devices.vex.v5_user_device:read - Could not decode bytes: 3f736f75744c4f475f53544154532064726f707065643d30207472756e63617465643d302077726974655f6661696c757265733d30207175657565643d3045414c5448206d733d3233353720706f72743d32206465766963653d31206661756c74733d30206661756c743d4e4f4e4520666c6167733d3020666c61673d4e4f4e45206572726f72733d302073746174653d524541445920636f6e74726f6c5f6661756c745f6163746976653d3020686973746f72795f6d61736b3d3020726571756573743d30206b696e643d3120726571756573745f6d733d3233353720726571756573745f6f6b3d3120766f6c746167653d362072706d3d302e30302063757272656e743d302074656d70657261747572653d34302e3020706f736974414c5448206d733d3234313720706f72743d3135206465766963653d31206661756c74733d30206661756c743d4e4f4e4520666c6167733d3020666c61673d4e4f4e45206572726f72733d302073746174653d524541445920636f6e74726f6c5f6661756c745f6163746976653d3020686973746f72795f6d61736b3d3020726571756573743d30206b696e643d3120726571756573745f6d733d3233373720726571756573745f6f6b3d3120766f6c746167653d31322072706d3d302e30302063757272656e743d302074656d70657261747572653d33352e3020706f736974696f6e3d302e30303020726573706f6e7337655f6f627365727665643d3020756e6974733d3220676561723d31206572726e6f3d302f302f302f302f302f302f302f302f302f300a - pros-cli version:3.5.6
+MOTOR_HEALTH ms=2437 port=19 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=2377 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+CONTINUITY id=safety.stop effect=3 first=2357 last=3017 count=4 duration=660 active=0 port=0 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=0 reason=transition
+LOG_STATS dropped=0 truncated=0 write_failures=0 queued=1
+CONTINUITY id=drive.electrical effect=2 first=2377 last=2967 count=3 duration=640 active=1 port=3 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=0 reason=transition
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR_HEALTH ms=3417 port=6 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=3387 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=3437 port=4 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=3437 request_ok=1 voltage=6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR_HEALTH ms=3457 port=3 device=1 faults=2 fault=HB flags=64 flag=? errors=0 state=ELECTRICAL control_fault_active=1 history_mask=2 request=0 kind=1 request_ms=3457 request_ok=1 voltage=-6 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=3477 port=2 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=3457 request_ok=1 voltage=6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=3497 port=13 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=3457 request_ok=1 voltage=6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+WARNING - pros.serial.devices.vex.v5_user_device:read - Could not decode bytes: ff736f75744d4f544f525f4845414c5448206d733d3335313720706f72743d3134206465766963653d31206661756c74733d30206661756c743d4e4f4e4520666c6167733d363420666c61673d3f206572726f72733d302073746174653d524541445920636f6e74726f6c5f6661756c745f6163746976653d3020686973746f72795f6d61736b3d3020726571756573743d30206b696e643d3120726571756573745f6d733d3335303720726571756573745f6f6b3d3120766f6c746167653d2d362072706d3d302e30302063757272656e743d302074656d70657261747572653d33352e3020706f736974696f6e3d302e30303020726573706f4e4f4e45206572726f72733d302073746174653d524541445920636f6e74726f6c5f6661756c745f6163746976653d3020686973746f72795f6d61736b3d3020726571756573743d30206b696e643d3120726571756573745f6d733d3335323720726571756573745f6f6b3d3120766f6c746167653d302072706d3d302e30302063757272656e743d302074656d70657261747572653d33352e3020706f736974696f6e3d302e30303020726573706f6e7365365f6f627365727665643d3020756e6974733d3220676561723d31206572726e6f3d302f302f302f302f302f3061736b3d3020726571756573743d30206b696e643d3120726571756573745f6d733d3335323720726571756573745f6f6b3d3120766f6c746167653d302072706d3d302e30302063757272656e743d302074656d70657261747572653d33352e3020706f736974696f6e3d302e30303020726573706f6e7365365f6f627365727665643d3020756e6974733d3220676561723d31206572726e6f3d302f302f302f302f302f302f302f302f302f300a - pros-cli version:3.5.6
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+LOG_STATS dropped=0 truncated=0 write_failures=0 queued=2
+CONTINUITY id=safety.stop effect=3 first=2357 last=3997 count=18 duration=1640 active=0 port=0 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=0 reason=motor protective fault
+CONTINUITY id=drive.electrical effect=2 first=2377 last=4017 count=18 duration=1640 active=1 port=3 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=0 reason=motor protective fault
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR_HEALTH ms=4537 port=6 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=4507 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=4557 port=4 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=4557 request_ok=1 voltage=6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR_HEALTH ms=4577 port=3 device=1 faults=2 fault=HB flags=64 flag=? errors=0 state=ELECTRICAL control_fault_active=1 history_mask=2 request=0 kind=1 request_ms=4577 request_ok=1 voltage=6 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=4597 port=2 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=4577 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=4617 port=13 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=4577 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=4637 port=14 device=1 faults=0 fault=NONE flags=64 flag=? errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=4627 request_ok=1 voltage=6 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR_HEALTH ms=4657 port=15 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=4647 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=4677 port=19 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=4647 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+CONTINUITY id=safety.stop effect=3 first=2357 last=4977 count=32 duration=2620 active=0 port=0 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=0 reason=motor protective fault
+LOG_STATS dropped=0 truncated=0 write_failures=0 queued=1
+CONTINUITY id=drive.electrical effect=2 first=2377 last=4997 count=32 duration=2640 active=1 port=3 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=0 reason=motor protective fault
+MOTOR_HEALTH ms=5657 port=6 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=4997 request_ok=1 voltage=-6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=5677 port=4 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=4997 request_ok=1 voltage=6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=5697 port=3 device=1 faults=2 fault=HB flags=64 flag=? errors=0 state=ELECTRICAL control_fault_active=1 history_mask=2 request=0 kind=1 request_ms=4997 request_ok=1 voltage=-6 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=5717 port=2 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=4997 request_ok=1 voltage=-6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=5737 port=13 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=4997 request_ok=1 voltage=6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=5757 port=14 device=1 faults=0 fault=NONE flags=64 flag=? errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=4997 request_ok=1 voltage=6 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=5777 port=15 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=4997 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=5797 port=19 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=4997 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+CONTINUITY id=safety.stop effect=3 first=2357 last=5987 count=35 duration=3630 active=0 port=0 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=0 reason=motor protective fault
+CONTINUITY id=drive.electrical effect=2 first=2377 last=6007 count=35 duration=3640 active=1 port=3 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=0 reason=motor protective fault
+LOG_STATS dropped=0 truncated=0 write_failures=0 queued=0
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR_HEALTH ms=6777 port=6 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=6427 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=6797 port=4 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=6427 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=6817 port=3 device=1 faults=2 fault=HB flags=64 flag=? errors=0 state=ELECTRICAL control_fault_active=1 history_mask=2 request=0 kind=1 request_ms=6427 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=6837 port=2 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=6427 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=6857 port=13 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=6427 request_ok=1 voltage=12 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=6877 port=14 device=1 faults=0 fault=NONE flags=64 flag=? errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=6877 request_ok=1 voltage=6 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR_HEALTH ms=6897 port=15 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=6897 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=6917 port=19 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=6897 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+CONTINUITY id=safety.stop effect=3 first=2357 last=7017 count=44 duration=4660 active=0 port=0 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=0 reason=transition
+CONTINUITY id=drive.electrical effect=2 first=2377 last=6967 count=43 duration=4640 active=1 port=3 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=0 reason=transition
+LOG_STATS dropped=0 truncated=0 write_failures=0 queued=0
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR_HEALTH ms=7897 port=6 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=7807 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=7917 port=4 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=7807 request_ok=1 voltage=6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=7937 port=3 device=1 faults=2 fault=HB flags=64 flag=? errors=0 state=ELECTRICAL control_fault_active=1 history_mask=2 request=0 kind=1 request_ms=7807 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=7957 port=2 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=7807 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=7977 port=13 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=7807 request_ok=1 voltage=6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=7997 port=14 device=1 faults=0 fault=NONE flags=64 flag=? errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=7807 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=8017 port=15 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=7807 request_ok=1 voltage=12 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+CONTINUITY id=safety.stop effect=3 first=2357 last=7787 count=50 duration=5430 active=0 port=0 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=0 reason=motor protective fault
+CONTINUITY id=drive.electrical effect=2 first=2377 last=7807 count=50 duration=5640 active=1 port=3 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=0 reason=motor protective fault
+LOG_STATS dropped=0 truncated=0 write_failures=0 queued=0
+MOTOR_HEALTH ms=8037 port=19 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=7807 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR_HEALTH ms=9017 port=6 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=8987 request_ok=1 voltage=-6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+CONTINUITY id=safety.stop effect=3 first=2357 last=8967 count=54 duration=6610 active=0 port=0 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=0 reason=motor protective fault
+CONTINUITY id=drive.electrical effect=2 first=2377 last=8987 count=54 duration=6640 active=1 port=3 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=0 reason=motor protective fault
+MOTOR_HEALTH ms=9037 port=4 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=8987 request_ok=1 voltage=6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+LOG_STATS dropped=0 truncated=0 write_failures=0 queued=0
+MOTOR_HEALTH ms=9057 port=3 device=1 faults=2 fault=HB flags=64 flag=? errors=0 state=ELECTRICAL control_fault_active=1 history_mask=2 request=0 kind=1 request_ms=8987 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=9077 port=2 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=8987 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=9097 port=13 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=8987 request_ok=1 voltage=12 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=9117 port=14 device=1 faults=0 fault=NONE flags=64 flag=? errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=8987 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=9137 port=15 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=8987 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=9157 port=19 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=8987 request_ok=1 voltage=12 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+CONTINUITY id=safety.stop effect=3 first=2357 last=10017 count=59 duration=7660 active=0 port=0 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=0 reason=transition
+CONTINUITY id=drive.electrical effect=2 first=2377 last=9817 count=58 duration=7640 active=1 port=3 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=0 reason=transition
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+LOG_STATS dropped=0 truncated=0 write_failures=0 queued=0
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR_HEALTH ms=10137 port=6 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=10107 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=10157 port=4 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=10107 request_ok=1 voltage=6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=10177 port=3 device=1 faults=2 fault=HB flags=64 flag=? errors=0 state=ELECTRICAL control_fault_active=1 history_mask=2 request=0 kind=1 request_ms=10107 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=10197 port=2 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=10107 request_ok=1 voltage=-6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=10217 port=13 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=10107 request_ok=1 voltage=6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=10237 port=14 device=1 faults=0 fault=NONE flags=64 flag=? errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=10107 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=10257 port=15 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=10107 request_ok=1 voltage=-6 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=10277 port=19 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=10107 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+CONTINUITY id=safety.stop effect=3 first=2357 last=10997 count=68 duration=8640 active=0 port=0 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=0 reason=motor protective fault
+CONTINUITY id=drive.electrical effect=2 first=2377 last=11017 count=68 duration=8640 active=1 port=3 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=0 reason=motor protective fault
+LOG_STATS dropped=0 truncated=0 write_failures=0 queued=0
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR_HEALTH ms=11257 port=6 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=11257 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=11277 port=4 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=11257 request_ok=1 voltage=6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=11297 port=3 device=1 faults=2 fault=HB flags=64 flag=? errors=0 state=ELECTRICAL control_fault_active=1 history_mask=2 request=0 kind=1 request_ms=11257 request_ok=1 voltage=-6 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=11317 port=2 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=11317 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR_HEALTH ms=11337 port=13 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=11327 request_ok=1 voltage=6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=11357 port=14 device=1 faults=0 fault=NONE flags=64 flag=? errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=11327 request_ok=1 voltage=6 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=11377 port=15 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=11327 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=11397 port=19 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=11327 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+CONTINUITY id=safety.stop effect=3 first=2357 last=11957 count=76 duration=9600 active=0 port=0 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=0 reason=motor protective fault
+CONTINUITY id=drive.electrical effect=2 first=2377 last=11977 count=76 duration=9640 active=1 port=3 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=0 reason=motor protective fault
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+LOG_STATS dropped=0 truncated=0 write_failures=0 queued=0
+MOTOR_HEALTH ms=12377 port=6 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=12047 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=12397 port=4 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=12047 request_ok=1 voltage=6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=12417 port=3 device=1 faults=2 fault=HB flags=64 flag=? errors=0 state=ELECTRICAL control_fault_active=1 history_mask=2 request=0 kind=1 request_ms=12047 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=12437 port=2 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=12047 request_ok=1 voltage=6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=12457 port=13 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=12047 request_ok=1 voltage=12 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=12477 port=14 device=1 faults=0 fault=NONE flags=64 flag=? errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=12047 request_ok=1 voltage=-6 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=12497 port=15 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=12047 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=12517 port=19 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=12047 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+CONTINUITY id=safety.stop effect=3 first=2357 last=13017 count=84 duration=10660 active=0 port=0 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=0 reason=transition
+CONTINUITY id=drive.electrical effect=2 first=2377 last=12967 count=83 duration=10640 active=1 port=3 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=0 reason=transition
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+LOG_STATS dropped=0 truncated=0 write_failures=0 queued=0
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR_HEALTH ms=13497 port=6 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=13457 request_ok=1 voltage=-6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=13517 port=4 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=13517 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR_HEALTH ms=13537 port=3 device=1 faults=2 fault=HB flags=64 flag=? errors=0 state=ELECTRICAL control_fault_active=1 history_mask=2 request=0 kind=1 request_ms=13527 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=13557 port=2 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=13527 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=13577 port=13 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=13577 request_ok=1 voltage=12 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR_HEALTH ms=13597 port=14 device=1 faults=0 fault=NONE flags=64 flag=? errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=13597 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+WARNING - pros.serial.devices.vex.v5_user_device:read - Could not decode bytes: ff736f75744d4f544f525f4845414c5448206d733d313336313720706f72743d3135206465766963653d31206661756c74733d30206661756c743d4e4f4e4520666c6167733d3020666c61673d4e4f4e45206572726f72733d302073746174653d524541445920636f6e74726f6c5f6661756c745f6163746976653d3020686973746f72795f6d61736b3d3020726571756573743d30206b696e643d3120726571756573745f6d733d313335393720726571756573745f6f6b3d3120766f6c746167653d362072706d3d302e30302063757272656e743d302074656d70657261747572653d726571756573745f6d733d313335393720726571756573745f6f6b3d3120766f6c746167653d302072706d3d302e30302063757272656e743d302074656d70657261747572653d33352e3020706f736974696f6e3d302e30303020726573706f6e3873655f6f627365727665643d3020756e6974733d3220676561723d31206572726e6f3d302f302f302f302f302f302f302f302f302f300a - pros-cli version:3.5.6
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+CONTINUITY id=safety.stop effect=3 first=2357 last=13997 count=98 duration=11640 active=0 port=0 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=0 reason=motor protective fault
+CONTINUITY id=drive.electrical effect=2 first=2377 last=14017 count=98 duration=11640 active=1 port=3 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=0 reason=motor protective fault
+LOG_STATS dropped=0 truncated=0 write_failures=0 queued=0
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR_HEALTH ms=14617 port=6 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=14577 request_ok=1 voltage=-6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=14637 port=4 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=14637 request_ok=1 voltage=6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR_HEALTH ms=14657 port=3 device=1 faults=2 fault=HB flags=64 flag=? errors=0 state=ELECTRICAL control_fault_active=1 history_mask=2 request=0 kind=1 request_ms=14647 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=35.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=14677 port=2 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=14647 request_ok=1 voltage=-6 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=1 gear=2 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR_HEALTH ms=14697 port=13 device=1 faults=0 fault=NONE flags=0 flag=NONE errors=0 state=READY control_fault_active=0 history_mask=0 request=0 kind=1 request_ms=14697 request_ok=1 voltage=0 rpm=0.00 current=0 temperature=40.0 position=0.000 response_observed=0 units=2 gear=1 errno=0/0/0/0/0/0/0/0/0/0
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+WARNING - pros.serial.devices.vex.v5_user_device:read - Could not decode bytes: ff736f75744d4f544f525f4845414c5448206d733d313437313720706f72743d3134206465766963653d31206661756c74733d30206661756c743d4e4f4e4520666c6167733d363420666c61673d3f206572726f72733d302073746174653d524541445920636f6e74726f6c5f6661756c745f6163746976653d3020686973746f72795f6d61736b3d3020726571756573743d30206b696e643d3120726571756573745f6d733d313437313720726571756573745f6f6b3d3120766f6c746167653d302072706d3d302e30302063757272656e743d302074656d70657261747572653d33352e3020706f736974696f6e3d302e30303020726573706f6e736536445920636f6e74726f6c5f6661756c745f6163746976653d3020686973746f72795f6d61736b3d3020726571756573743d30206b696e643d3120726571756573745f6d733d313437313720726571756573745f6f6b3d3120766f6c746167653d302072706d3d302e30302063757272656e743d302074656d70657261747572653d33352e3020706f736974696f6e3d302e30303020726573706f6e3873655f6f627365727665643d3020756e6974733d3220676561723d31206572726e6f3d302f302f302f302f302f302f302f302f302f300a - pros-cli version:3.5.6
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+WARNING - pros.serial.devices.vex.v5_user_device:read - Could not decode bytes: c5736f7575726174696f6e3d3132363230206163746976653d3020706f72743d30207265636f766572795f617474656d707465643d30207265636f766572795f61636365707465643d302070656e64696e675f73746f703d30206f776e65723d3020726561736f6e3d6d6f746f722070726f74656374697665206661756c740a - pros-cli version:3.5.6
+CONTINUITY id=drive.electrical effect=2 first=2377 last=14997 count=112 duration=12640 active=1 port=3 recovery_attempted=0 recovery_accepted=0 pending_stop=0 owner=0 reason=motor protective fault
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+LOG_STATS dropped=0 truncated=0 write_failures=0 queued=0
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+MOTOR PROTECTIVE FAULT port=3 faults=2 temp_c=35.00
+WARNING - pros.serial.terminal.terminal:stop - Stopping terminal - pros-cli version:3.5.6

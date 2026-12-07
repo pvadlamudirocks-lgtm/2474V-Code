@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-04",
+  "project": "C:\\Users\\vadla\\Downloads\\2474V-LemLib-2E",
+  "backup": "C:\\Users\\vadla\\Downloads\\2474V-LemLib-2E\\backups\\minimal-runtime-20261204-165035\\current-project.zip",
+  "backup_files_verified": 1087,
+  "backup_sha256": "812A2B4E8E4F6B56B09070DE72D4857665E813E3E04439797A31F43E2FC1FFB1",
+  "runtime_changes": [
+    {
+      "file": "include/continuity.hpp",
+      "status": "modified",
+      "before": "BDC39F3B1936B998921B3F7970A194328C7CABF98E7C1CF04EC701D9B0269793",
+      "after": "BABAEAB8A1DF6D2306259C22C6EC0AAEEE15BB86AA2CE01C644AC394FB61AF2A"
+    },
+    {
+      "file": "include/motor_health.hpp",
+      "status": "modified",
+      "before": "1CA54518FB1F3727FF75056A5A2DE918CD736EAFB55043323B1659F47C727DDE",
+      "after": "D70A531F50576CAE58561F50FFAB2F6BF3E90DACBBE0F45D1BD1178ECF78BEAE"
+    },
+    {
+      "file": "src/robot_runtime.cpp",
+      "status": "modified",
+      "before": "6A0DF0F2B2ABE1A06C9CDA973CFC80EC0BB2D22EA22AA31183BCC8CA83C437A1",
+      "after": "0945AAF54C62697C8A5143F6AB4AE71BA69C073FF15085154717A3D79EF072AA"
+    }
+  ],
+  "all_changed_files": 16,
+  "source_binary_hashes_verified": true,
+  "compiled_interface": 9,
+  "compiled_source_header_files": 642,
+  "native_build_exit": 0,
+  "focused_suite_exit": 0,
+  "control_suite_exit": 0,
+  "minimal_suite_exit": 0,
+  "original_reference_files_unchanged": 423,
+  "old_evidence_preserved": true,
+  "electrical_block_resolved": false,
+  "diagnostics_change_control_authority": false,
+  "uploaded": false,
+  "committed_or_pushed": false,
+  "evidence": [
+    {
+      "file": "work/minimal-runtime-tests-final.txt",
+      "sha256": "E8E30A07E17017278EE9DBE379FB3AF08F6F07B3F8FA2D77C15220458FE347FE"
+    },
+    {
+      "file": "work/minimal-runtime-control-final.txt",
+      "sha256": "C5B2C127647F901B250700CBDE889676AC26ED18B38C0FC6BB028A308B7D139E"
+    },
+    {
+      "file": "work/minimal-runtime-focused.txt",
+      "sha256": "853E38D561D100A01979DD7E2E8400A926D03932D35F0699F35046A306D1B6D2"
+    },
+    {
+      "file": "work/minimal-runtime-interface9-build.txt",
+      "sha256": "C6C477B0AB69CF50E0DBAEDA07100E55F572D13CD93A785046511E42C9E43381"
+    }
+  ]
+}

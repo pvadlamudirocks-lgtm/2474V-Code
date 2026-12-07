@@ -5,13 +5,15 @@ namespace robot::mechanisms {
 enum class LiftMode { idle, manual, moving, holding, fault };
 enum class Finish { stop, hold };
 enum class LiftResult { idle, running, reached, limit, timeout, update_gap, cancelled, invalid_feedback, invalid_output, hardware_fault };
-struct LiftOutput { bool velocity=false; int value=0; }; // logical positive-up, zero always voltage
+struct LiftOutput { bool velocity=false; int value=0; bool power=false; }; // logical positive-up, zero always voltage
 struct LiftStatus { LiftMode mode=LiftMode::idle; LiftResult result=LiftResult::idle; double target=0, position=0; bool settled=false; };
 // Pure single-owner state machine. No motor writes, timing or tasks.
 class LiftControl {
 public:
     explicit LiftControl(double settle_tolerance_deg=config::tolerance_deg):settle_tolerance_deg_(settle_tolerance_deg){}
     bool establish_home(double position, std::uint32_t now);
+    // Adopt a previously initialized P16 coordinate without moving or re-zeroing.
+    bool adopt_existing_reference(double position, std::uint32_t now);
     bool target(double degrees, std::uint32_t timeout, Finish finish, bool hold_qualified, double position, std::uint32_t now);
     LiftOutput manual(bool up,bool down,double position,std::uint32_t now);
     LiftOutput update(double position,std::uint32_t now);

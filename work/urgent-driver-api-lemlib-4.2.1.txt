@@ -1,0 +1,56 @@
+00000000 <motor_get_faults>:
+   0:	b538      	push	{r3, r4, r5, lr}
+   2:	ea80 74e0 	eor.w	r4, r0, r0, asr #31
+   6:	2102      	movs	r1, #2
+   8:	eba4 74e0 	sub.w	r4, r4, r0, asr #31
+   c:	3c01      	subs	r4, #1
+   e:	b2e4      	uxtb	r4, r4
+  10:	4620      	mov	r0, r4
+  12:	f7ff fffe 	bl	0 <registry_validate_binding>
+			12: R_ARM_THM_CALL	registry_validate_binding
+  16:	b958      	cbnz	r0, 30 <motor_get_faults+0x30>
+  18:	4620      	mov	r0, r4
+  1a:	f7ff fffe 	bl	0 <registry_get_device>
+			1a: R_ARM_THM_CALL	registry_get_device
+  1e:	4605      	mov	r5, r0
+  20:	4620      	mov	r0, r4
+  22:	f7ff fffe 	bl	0 <port_mutex_take>
+			22: R_ARM_THM_CALL	port_mutex_take
+  26:	b938      	cbnz	r0, 38 <motor_get_faults+0x38>
+  28:	f7ff fffe 	bl	0 <__errno>
+			28: R_ARM_THM_CALL	__errno
+  2c:	230d      	movs	r3, #13
+  2e:	6003      	str	r3, [r0, #0]
+  30:	f06f 4500 	mvn.w	r5, #2147483648	@ 0x80000000
+  34:	4628      	mov	r0, r5
+  36:	bd38      	pop	{r3, r4, r5, pc}
+  38:	6868      	ldr	r0, [r5, #4]
+  3a:	f7ff fffe 	bl	0 <vexDeviceMotorFaultsGet>
+			3a: R_ARM_THM_CALL	vexDeviceMotorFaultsGet
+  3e:	4605      	mov	r5, r0
+  40:	4620      	mov	r0, r4
+  42:	f7ff fffe 	bl	0 <port_mutex_give>
+			42: R_ARM_THM_CALL	port_mutex_give
+  46:	e7f5      	b.n	34 <motor_get_faults+0x34>
+
+Disassembly of section .text.motor_get_flags:
+
+Disassembly of section .text.motor_get_raw_position:
+
+Disassembly of section .text.motor_get_position:
+
+Disassembly of section .text.motor_get_power:
+
+Disassembly of section .text.motor_get_temperature:
+
+Disassembly of section .text.motor_get_torque:
+
+Disassembly of section .text.motor_get_voltage:
+
+Disassembly of section .text.motor_set_zero_position:
+
+Disassembly of section .text.motor_tare_position:
+
+Disassembly of section .text.motor_set_brake_mode:
+
+Disassembly of section .text.motor_set_current_limit:

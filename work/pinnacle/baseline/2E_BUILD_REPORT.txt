@@ -1,0 +1,55 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261126024258
+Username: BRAHMA\vadla
+RunAs User: BRAHMA\vadla
+Configuration Name: 
+Machine: BRAHMA (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File C:\Users\vadla\Downloads\2474V_Phase_2E_Patch\build_2e_review.ps1
+Process ID: 10576
+PSVersion: 5.1.26100.10068
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10068
+BuildVersion: 10.0.26100.10068
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Cleaning project
+Creating cold package with LemLib,libc,liblvgl,libm,libpros [OK]
+Stripping cold package  [DONE]
+Section sizes:
+   text    data     bss   total     hex filename
+2.23MB  6.39KB  57.24MB  59.47MB 3b77cef bin/cold.package.elf
+Compiled src/chassis.cpp [OK]
+make: Warning: File 'src/commissioning_runtime.cpp' has modification time 21329 s in the future
+Compiled src/commissioning_runtime.cpp [OK]
+Compiled src/driver_control.cpp [OK]
+Compiled src/driver_pros_adapter.cpp [OK]
+Compiled src/integrated_pros.cpp [OK]
+Compiled src/integrated_runtime.cpp [OK]
+Compiled src/lifecycle_pros.cpp [OK]
+Compiled src/lift_control.cpp [OK]
+Compiled src/main.cpp [OK]
+Compiled src/mechanisms.cpp [OK]
+Compiled src/mechanisms_pros_adapter.cpp [OK]
+Compiled src/native_motion_lemlib.cpp [OK]
+Compiled src/robot_lifecycle.cpp [OK]
+ASSET bin/static/example.txt.o
+Adding timestamp [OK]
+Linking hot project with ./bin/cold.package.elf and LemLib,libc,liblvgl,libm,libpros [OK]
+Section sizes:
+   text    data     bss   total     hex filename
+21.07KB  12.00B  46.01MB  46.03MB 2e05547 bin/hot.package.elf
+Creating cold package binary for VEX EDR V5 [DONE]
+Creating bin/hot.package.bin for VEX EDR V5 [DONE]
+make: warning:  Clock skew detected.  Your build may be incomplete.
+2E BUILD AND NATIVE LINK CHECK PASS (driver commissioning only).
+Native archive SHA256: bc918ee483d65d164e38f1741b4b4c1a7414d86c7e8cb9d767bf8976e00116fe
+PASSIVE BASE UNCHANGED: 699 files.
+No upload performed. Send 2E_BUILD_REPORT.txt before powered commissioning.
+**********************
+Windows PowerShell transcript end
+End time: 20261126024344
+**********************

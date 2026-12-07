@@ -1,0 +1,8 @@
+PASS passive evidence gate: all32 mode/owner/localization combinations, no powered authority
+PASS actual recorder/menu/dashboard integration contracts; passive path has no actuator/ownership calls; powered/passive sessions separated
+PASS faults vs flags2/6, all masks, latches/API errors, no-motion uncertainty, thermal/current and bilateral/asymmetric/simultaneous degraded-drive qualification gates
+In file included from tests/continuity_runtime_test.cpp:45:
+work/continuity/runtime_under_test.hpp: In function 'bool robot::begin_driver()':
+work/continuity/runtime_under_test.hpp:160:32: error: 'driver_health_recovery_pending' was not declared in this scope
+  160 |     const char* pending_health=driver_health_recovery_pending()?reason.load():nullptr;
+      |                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

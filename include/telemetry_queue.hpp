@@ -15,4 +15,8 @@ struct Stats{unsigned dropped=0,truncated=0,write_failures=0,queued=0;};
 void initialize();
 int printf(const char*,...) __attribute__((format(printf,1,2)));
 Stats stats();
+// Diagnostic-only capture of the last autonomous period in RAM.
+void begin_auton_capture();
+void end_auton_capture();
+void request_auton_replay();
 }
