@@ -1,0 +1,56 @@
+{
+  "status": "measured_draft",
+  "route": "skills",
+  "field": {
+    "units": "in",
+    "frame": "inside-bottom-left-clockwise-from-y",
+    "width": null,
+    "length": null
+  },
+  "nominal_reference_only": {
+    "inside_metal": 140.5,
+    "inside_portable": 140.4,
+    "R1": [
+      23.11,
+      46.66
+    ],
+    "R2": [
+      46.66,
+      23.11
+    ],
+    "B1": [
+      93.75,
+      117.3
+    ],
+    "B2": [
+      117.3,
+      93.75
+    ],
+    "N0": [
+      70.2,
+      70.2
+    ]
+  },
+  "screen_margin_in": 0,
+  "waypoints": [
+    {
+      "id": "start",
+      "kind": "red_dot",
+      "x": null,
+      "y": null,
+      "h": null,
+      "source": "survey"
+    },
+    {
+      "id": "objective1",
+      "kind": "red_dot",
+      "x": null,
+      "y": null,
+      "h": null,
+      "source": "survey or planned (label explicitly)"
+    }
+  ],
+  "obstacles": [],
+  "p8_surveys": [],
+  "notes": "Offline planning only. Add measured or explicitly planned waypoints for the chosen skills objective order. Existing native match executor is limited to 15 seconds and at most three scores; this is not a 60-second execution route."
+}
