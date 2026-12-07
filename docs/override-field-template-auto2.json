@@ -1,0 +1,101 @@
+{
+  "status": "measured_draft",
+  "route": "auto2",
+  "field": {
+    "units": "in",
+    "frame": "inside-bottom-left-clockwise-from-y",
+    "width": null,
+    "length": null
+  },
+  "nominal_reference_only": {
+    "inside_metal": 140.5,
+    "inside_portable": 140.4,
+    "R1": [
+      23.11,
+      46.66
+    ],
+    "R2": [
+      46.66,
+      23.11
+    ],
+    "B1": [
+      93.75,
+      117.3
+    ],
+    "B2": [
+      117.3,
+      93.75
+    ],
+    "N0": [
+      70.2,
+      70.2
+    ]
+  },
+  "screen_margin_in": 0,
+  "waypoints": [
+    {
+      "id": "start",
+      "kind": "red_dot",
+      "x": null,
+      "y": null,
+      "h": null,
+      "source": "survey"
+    },
+    {
+      "id": "preload_score",
+      "kind": "red_dot",
+      "x": null,
+      "y": null,
+      "h": null,
+      "source": "static scoring mockup"
+    },
+    {
+      "id": "retreat1",
+      "kind": "red_dot",
+      "x": null,
+      "y": null,
+      "h": null,
+      "reverse": true
+    },
+    {
+      "id": "W1",
+      "kind": "collection_pin",
+      "x": null,
+      "y": null,
+      "h": null,
+      "lift_deg": 0
+    },
+    {
+      "id": "score1",
+      "kind": "red_dot",
+      "x": null,
+      "y": null,
+      "h": null
+    },
+    {
+      "id": "retreat2",
+      "kind": "red_dot",
+      "x": null,
+      "y": null,
+      "h": null,
+      "reverse": true
+    },
+    {
+      "id": "W2",
+      "kind": "collection_pin",
+      "x": null,
+      "y": null,
+      "h": null,
+      "lift_deg": 0
+    },
+    {
+      "id": "score2",
+      "kind": "red_dot",
+      "x": null,
+      "y": null,
+      "h": null
+    }
+  ],
+  "obstacles": [],
+  "p8_surveys": []
+}
