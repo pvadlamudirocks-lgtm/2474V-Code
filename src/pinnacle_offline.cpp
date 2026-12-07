@@ -103,12 +103,14 @@ const char* validate(const Plan& p){
    !std::isfinite(profile.score_lift)||profile.score_lift<0||profile.score_lift>400)return "unmeasured scoring profile";
  }
  if(!p.preload_only)for(double lift:{p.collection_lift,p.safe_retreat_lift})if(!std::isfinite(lift)||lift<0||lift>400)return "unmeasured collection/retreat lift";
- bool closed=false,clear=false,collection_ready=false;unsigned scores=0;
+ bool closed=false,clear=false,collection_ready=false,field_clamped=false;unsigned scores=0;
  for(unsigned i=0;i<p.count;++i){const auto& s=p.stages[i];
   if(p.preload_only&&(s.action==Action::loader_handoff||s.action==Action::collection_open||scores))return "preload diagnostic must end at first score";
   if(p.preload_only&&(s.action==Action::wall_checkpoint||s.action==Action::dock))return "preload fallback must be independent of distance sensors";
   if(p.second_start==i&&i&&scores!=2)return "optional cycle must start after two complete scores";
   if(!s.timeout||s.timeout>p.deadline)return "invalid stage deadline";
+  if(s.collection_source!=CollectionSource::match_loader&&s.collection_source!=CollectionSource::field_stack)return "invalid collection source";
+  if(s.collection_source==CollectionSource::field_stack&&(s.action!=Action::close||!scores||!p.field_pickup_qualified||p.preload_only))return "field pickup not independently qualified";
   if((s.action==Action::close||s.action==Action::score_open||s.action==Action::collection_open)&&(!s.claw_dwell_ms||s.claw_dwell_ms>=s.timeout||s.timeout-s.claw_dwell_ms<=p.stable_ms))return "unmeasured claw dwell or stage budget";
   if(s.action==Action::navigate){
    if(const char* e=validateNavigation(s))return e;
@@ -117,8 +119,10 @@ const char* validate(const Plan& p){
   }
   if(s.action==Action::close&&scores&&(!finite(s.target)||!std::isfinite(s.lift)||s.lift!=p.collection_lift))return "unmeasured Match Loader clamp pose/lift";
   if(closed&&scores&&!clear&&(s.action==Action::move||s.action==Action::turn||s.action==Action::lift||s.action==Action::transit_raise||s.action==Action::dock||s.action==Action::score_open))return "loader clearance required before actuation";
-  if(s.action==Action::close){if(closed||(scores&&!collection_ready))return "close requires valid collection phase";closed=true;clear=false;collection_ready=false;}
-  if(s.action==Action::loader_handoff){if(!closed||!scores)return "handoff requires clamped stack after preload";clear=true;}
+  if(s.action==Action::close){if(closed||(scores&&!collection_ready))return "close requires valid collection phase";closed=true;
+   field_clamped=scores&&s.collection_source==CollectionSource::field_stack;
+   clear=field_clamped;collection_ready=false;}
+  if(s.action==Action::loader_handoff){if(!closed||!scores||field_clamped)return "handoff requires clamped Match Loader stack after preload";clear=true;}
   if(s.action==Action::score_open){if(!closed||!finite(s.target)||!std::isfinite(s.lift)||s.lift!=(scores?p.stack.score_lift:p.preload.score_lift))return "invalid score/profile";closed=false;++scores;}
   if(s.action==Action::collection_open&&(!scores||closed||!finite(s.target)))return "invalid collection phase";
   if(s.action==Action::collection_open&&s.lift!=p.collection_lift)return "collection target/profile mismatch";
