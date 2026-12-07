@@ -1,6 +1,7 @@
 #include "pinnacle_offline.hpp"
 #include "pinnacle_config.hpp"
 #include "pinnacle_authoring.hpp"
+#include "override_authoring.hpp"
 #include "native_stationarity.hpp"
 #include <cassert>
 #include <cstdio>
@@ -133,6 +134,16 @@ int main(){
  // A qualified optional field cycle can score a third time in the synthetic model.
  auto three=field;const auto fieldBoundary=three.size();three.insert(three.end(),field.begin()+3,field.end());auto threePlan=plan(three);threePlan.field_pickup_qualified=true;threePlan.second_start=fieldBoundary;threePlan.second_enabled=threePlan.second_qualified=true;threePlan.second_measured_ms=4000;threePlan.second_margin_ms=500;Fake threeRun;threeRun.clear=false;CHECK(!validate(threePlan));CHECK(execute(threePlan,threeRun));CHECK(threeRun.opens==5&&threeRun.closes==3&&threeRun.loader_calls==0&&threeRun.reports==three.size());
  auto skipPlan=threePlan;skipPlan.second_measured_ms=14000;Fake skipRun;CHECK(execute(skipPlan,skipRun));CHECK(skipRun.opens==3&&skipRun.reports==fieldBoundary);
+ // A separate third scoring profile does not change legacy two-profile behavior.
+ auto different=three;different[different.size()-3].lift=20;different.back().lift=20;
+ auto differentPlan=threePlan;differentPlan.stages=different.data();differentPlan.separate_third_profile=true;differentPlan.third={1,20,20};
+ Fake differentRun;CHECK(!validate(differentPlan));CHECK(execute(differentPlan,differentRun));CHECK(differentRun.opens==5);
+ auto wrongProfile=differentPlan;wrongProfile.separate_third_profile=false;CHECK(validate(wrongProfile));wrongProfile=differentPlan;wrongProfile.third={};CHECK(validate(wrongProfile));wrongProfile=fp;wrongProfile.separate_third_profile=true;CHECK(validate(wrongProfile));
+ constexpr robot::override_author::MotionProfile preset{.straight_speed=25,.turn_speed=30,.pose={.lead=.7f,.maxSpeed=45}};
+ constexpr auto profileStraight=robot::override_author::straight({0,0,0},{0,10,0},1000,preset,.5,0);
+ static_assert(profileStraight.speed==25);constexpr auto profileTurn=robot::override_author::turn({0,0,90},1000,preset,0);static_assert(profileTurn.speed==30);
+ constexpr auto profilePose=robot::override_author::boomerang({0,0,0},{0,10,0},1000,preset,{},true);static_assert(profilePose.navigation.motion.maxSpeed==45&&!profilePose.navigation.motion.forwards);
+ constexpr robot::override_author::Profiles unsetProfiles{};CHECK(!std::isfinite(unsetProfiles.fast_transit.straight_speed));CHECK(!std::isfinite(unsetProfiles.precision.pose.maxSpeed));
  constexpr auto transitBuilder=author::transitRaise({0,0,0},{0,10,0},1000,20,.5,0,10,8,2);static_assert(transitBuilder.action==Action::transit_raise&&transitBuilder.trigger==2&&transitBuilder.entry_lift==0);
  std::printf("PASS Pinnacle offline checks=%d (synthetic fixtures, no physical qualification)\n",checks);
 }
