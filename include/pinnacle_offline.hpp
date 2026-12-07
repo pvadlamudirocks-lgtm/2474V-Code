@@ -68,6 +68,7 @@ DockDecision docking(const Dock&,const Range&,unsigned now,unsigned elapsed,doub
 // No implicit defaults for physical geometry. Stage timeouts include settling.
 enum class Action {move,turn,lift,transit_raise,score_open,collection_open,close,
  loader_handoff,wall_checkpoint,dock,navigate};
+enum class CollectionSource { match_loader, field_stack };
 struct Stage {
  Action action=Action::move;Pose from{NAN,NAN,NAN},target{NAN,NAN,NAN};
  double lift=unknown,entry_lift=unknown,clearance=unknown,trigger=unknown,corridor=unknown,speed=unknown;
@@ -77,6 +78,7 @@ struct Stage {
  Region goal_clear_region{},loader_clear_region{};
  FrontProfile front_profile=FrontProfile::none;
  unsigned claw_dwell_ms=0; // measured command-to-completion allowance, not a feedback sensor
+ CollectionSource collection_source=CollectionSource::match_loader; // only meaningful on post-score close
 };
 struct ScoreProfile {double gap=unknown,clearance_lift=unknown,score_lift=unknown;};
 struct Plan {
@@ -90,6 +92,7 @@ struct Plan {
  double collection_lift=unknown,safe_retreat_lift=unknown;
  unsigned stable_ms=200;
  bool preload_only=false; // independently qualified route; must end at first score
+ bool field_pickup_qualified=false; // separately surveyed field/wall stack capture and retreat; never implied by route geometry
 };
 bool secondCycleAllowed(const Plan&,unsigned elapsed);
 const char* validate(const Plan&);
@@ -103,6 +106,8 @@ public:
  virtual bool geometryValid(int,double)=0;
  virtual void stopMotion()=0;
  virtual void configureStage(const Stage&) {}
+ // Observational only: no motion, no new authority. A null error means stage completion.
+ virtual void stageResult(unsigned,const Stage&,unsigned,const char*) {}
  // Hardware adapter rechecks the clamp gate immediately before the write.
  virtual bool closeAt(Pose,double,double,double,double){return false;}
 };
