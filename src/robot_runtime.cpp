@@ -1697,6 +1697,9 @@ public:
     bool lift(double d,unsigned ms) override{return native_.lift(d,ms);}
     void stage(int n) override{loader_armed_=false;stage_started_=now();native_.stage(n);}
     void configureStage(const pinnacle::Stage& s) override{front_profile_=s.front_profile;}
+    void stageResult(unsigned i,const pinnacle::Stage& s,unsigned ms,const char* error) override{
+        telemetry::printf("PINNACLE STAGE index=%u action=%u ms=%u result=%s\n",i,static_cast<unsigned>(s.action),ms,error?error:"complete");
+    }
     void finish(const char* e) override{native_.finish(e);}
     bool stationary() override{return native_.pinnacleStationary();}
     bool openAt(Pose p,double z,double xy,double h,double lt) override{return native_.pinnacleOpen(p,z,xy,h,lt);}
