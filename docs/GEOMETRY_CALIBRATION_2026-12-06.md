@@ -40,14 +40,14 @@ Do not use old route results as proof that the experimental model is accurate.
 |---|---:|
 | Width |13.75|
 | Left / right side length |15.50 / 15.50|
-| Overall longitudinal bounding extent |15.75|
+| Overall longitudinal bounding extent |15.50|
 | Lower / upper left C-channel X relative R |−3.00 / −2.90|
 | Front-left corner R |(−3.00,9.00)|
-| Front-right corner R |(10.75,9.25)|
+| Front-right corner R |(10.75,9.00)|
 | Rear-left corner R |(−3.00,−6.50)|
-| Rear-right corner R |(10.75,−6.25)|
+| Rear-right corner R |(10.75,−6.50)|
 
-The asymmetry is preserved, not averaged into a rectangle. Use the **lower left
+Correction (December 7): the operator confirmed no longitudinal stagger between the two chassis sides. The earlier right-side 9.25/6.25 entries and 15.75 bound are superseded by 9.00/6.50 and 15.50. The conservative C-centered JerryIO footprint is 14.25 × 15.50 inches. Use the **lower left
 C-channel** for wall measurements. Track11.25; wheelbase10.50; drive wheels2.75;
 effective wheel RPM450. Front/middle/rear left wheel centers relative R are
 (−1.50,6.50),(−1.50,3.25),(−1.50,−4.00). Right X is9.75 with corresponding Y
