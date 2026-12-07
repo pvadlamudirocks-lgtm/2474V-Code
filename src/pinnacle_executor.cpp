@@ -24,13 +24,17 @@ auton::Result execute(const Plan& plan,Port& p){
   if(i==plan.second_start&&i&&!secondCycleAllowed(plan,p.now()-begun))break; // never start a partial optional cycle
   const Stage& s=plan.stages[i];p.stage(100+int(i));const unsigned started=p.now();
   p.configureStage(s);
+  // Emit bounded observational timing on every started stage; no actuator authority.
+  const char* stage_error="stage interrupted";
+  struct StageReport{Port& port;unsigned i;const Stage& stage;unsigned started;const char*& error;
+   ~StageReport(){port.stageResult(i,stage,port.now()-started,error);}} report{p,i,s,started,stage_error};
   if(s.action==Action::navigate){
-   if(const auto error=navigate(s,plan,p,begun,navigation_state,after_score,scored,after_loader,loader)){if(has_scored)continuity::ledger.note(continuity::Code::second_cycle_abandoned,p.now(),continuity::Effect::local);failure=error;return {error,i};}
-   continue;
+   if(const auto error=navigate(s,plan,p,begun,navigation_state,after_score,scored,after_loader,loader)){if(has_scored)continuity::ledger.note(continuity::Code::second_cycle_abandoned,p.now(),continuity::Effect::local);failure=stage_error=error;return {error,i};}
+   stage_error=nullptr;continue;
   }
   bool dispatched=false,raised=false,seen_motion=false,done=false,stable_active=false;unsigned stable_at=0,claw_at=0;
   std::array<Range,3> dock_history{};unsigned dock_samples=0;bool dock_arrived=false;
-  auto fail=[&](const char* e){if(has_scored)continuity::ledger.note(continuity::Code::second_cycle_abandoned,p.now(),continuity::Effect::local);failure=e;return auton::Result{e,i};};
+  auto fail=[&](const char* e){if(has_scored)continuity::ledger.note(continuity::Code::second_cycle_abandoned,p.now(),continuity::Effect::local);failure=stage_error=e;return auton::Result{e,i};};
   for(;;){
    if(!service())return fail("service/shared deadline");
    if(p.now()-started>=s.timeout)return fail("stage timeout");
@@ -53,7 +57,13 @@ auton::Result execute(const Plan& plan,Port& p){
      if(!dispatched&&!p.closeAt(s.target,s.lift,plan.xy_tolerance,plan.heading_tolerance,plan.lift_tolerance))return fail("Match Loader clamp hardware gate");
     }else if(!dispatched&&!p.claw(false))return fail("close rejected");
     if(!dispatched){dispatched=true;claw_at=p.now();}
-    done=p.now()-claw_at>=s.claw_dwell_ms;break;
+    done=p.now()-claw_at>=s.claw_dwell_ms;
+    // A field stack has no Match Loader handoff. Preserve the same measured
+    // extraction/turn/raise clearance gates using the actual completed clamp pose.
+    if(done&&has_scored&&s.collection_source==CollectionSource::field_stack){
+      after_loader=true;after_score=false;loader=sample.pose;
+    }
+    break;
    case Action::loader_handoff:
     if(!stopped)return fail("motion during loader handoff");
     done=p.loaderClear();if(done){after_loader=true;after_score=false;loader=sample.pose;}break; // no unqualified timed fallback
@@ -132,7 +142,7 @@ auton::Result execute(const Plan& plan,Port& p){
    }
    }
    if(p.now()-begun>=plan.deadline||p.now()-started>=s.timeout)return fail("deadline after stage operation");
-   if(done)break;
+   if(done){stage_error=nullptr;break;}
    p.delay10();
   }
  }
