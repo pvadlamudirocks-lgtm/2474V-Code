@@ -81,6 +81,7 @@ struct Stage {
  CollectionSource collection_source=CollectionSource::match_loader; // only meaningful on post-score close
 };
 struct ScoreProfile {double gap=unknown,clearance_lift=unknown,score_lift=unknown;};
+struct CycleBudget {unsigned stage=0,measured_ms=0,margin_ms=0;};
 struct Plan {
  bool qualified=false,frame_verified=false,second_enabled=false,second_qualified=false;
  Pose start{NAN,NAN,NAN};const Stage* stages=nullptr;unsigned count=0,second_start=0;
@@ -95,8 +96,12 @@ struct Plan {
  bool field_pickup_qualified=false; // separately surveyed field/wall stack capture and retreat; never implied by route geometry
  bool separate_third_profile=false; // optional third score may use different measured goal/lift geometry
  ScoreProfile third{};
+ bool skills=false,skills_qualified=false; // explicit 60s route; never implied by match approval
+ const ScoreProfile* skills_profiles=nullptr;unsigned skills_score_count=0;
+ const CycleBudget* skills_cycles=nullptr;unsigned skills_cycle_count=0; // starts immediately after each completed score
 };
 bool secondCycleAllowed(const Plan&,unsigned elapsed);
+bool cycleFits(unsigned deadline,unsigned elapsed,const CycleBudget&);
 const char* validate(const Plan&);
 class Port : public auton::Port {
 public:

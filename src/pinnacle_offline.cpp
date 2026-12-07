@@ -84,18 +84,29 @@ DockDecision docking(const Dock& c,const Range& r,unsigned now,unsigned elapsed,
  if(r.mm<c.target_mm-c.tolerance_mm)return DockDecision::abort;
  return r.mm<=c.target_mm+c.tolerance_mm?DockDecision::arrived:DockDecision::advance;
 }
+bool cycleFits(unsigned deadline,unsigned elapsed,const CycleBudget& b){
+ return b.measured_ms&&b.margin_ms&&elapsed<deadline&&b.measured_ms<deadline-elapsed&&b.margin_ms<=deadline-elapsed-b.measured_ms;
+}
 bool secondCycleAllowed(const Plan& p,unsigned elapsed){
  return p.second_enabled&&p.second_qualified&&p.second_measured_ms&&p.second_margin_ms&&elapsed<p.deadline&&
  p.second_measured_ms<p.deadline-elapsed&&p.second_margin_ms<=p.deadline-elapsed-p.second_measured_ms;
 }
 namespace {
 const ScoreProfile& scoreProfile(const Plan& p,unsigned completed){
- return completed==0?p.preload:(completed>=2&&p.separate_third_profile?p.third:p.stack);
+ return p.skills?p.skills_profiles[completed]:completed==0?p.preload:(completed>=2&&p.separate_third_profile?p.third:p.stack);
 }
 }
 const char* validate(const Plan& p){
  if(!p.qualified||!p.frame_verified)return "route/frame not physically qualified";
- if(!finite(p.start)||!p.stages||!p.count||p.count>64||p.deadline==0||p.deadline>15000||p.stable_ms<200||
+ if(p.skills){
+  if(!p.skills_qualified||p.preload_only||p.second_enabled||p.second_qualified||p.second_start||p.separate_third_profile||
+     !p.skills_profiles||p.skills_score_count<1||p.skills_score_count>16||p.skills_cycle_count!=p.skills_score_count-1||
+     (p.skills_cycle_count&&!p.skills_cycles))return "skills route/profiles/budgets not independently qualified";
+  for(unsigned i=0;i<p.skills_cycle_count;++i){const auto& b=p.skills_cycles[i];
+   if(!b.stage||b.stage>=p.count||(i&&b.stage<=p.skills_cycles[i-1].stage)||!cycleFits(p.deadline,0,b))return "invalid skills cycle boundary/budget";
+  }
+ }else if(p.skills_qualified||p.skills_profiles||p.skills_score_count||p.skills_cycles||p.skills_cycle_count)return "skills settings on match route";
+ if(!finite(p.start)||!p.stages||!p.count||p.count>64||p.deadline==0||p.deadline>(p.skills?60000u:15000u)||p.stable_ms<200||
  !std::isfinite(p.xy_tolerance)||p.xy_tolerance<=0||p.xy_tolerance>1||!std::isfinite(p.heading_tolerance)||p.heading_tolerance<=0||p.heading_tolerance>3||
  !std::isfinite(p.lift_tolerance)||p.lift_tolerance<=0||p.lift_tolerance>4)return "invalid route limits";
  if(p.preload_only&&(p.second_enabled||p.second_start))return "preload diagnostic cannot include optional cycle";
@@ -103,7 +114,7 @@ const char* validate(const Plan& p){
  if(!p.preload_only)for(double distance:{p.goal_retreat_before_lower,p.goal_retreat_before_turn,p.extraction_before_raise,p.extraction_before_turn})
   if(!std::isfinite(distance)||distance<=0)return "unmeasured retreat/extraction clearance";
  if(p.separate_third_profile&&(p.preload_only||!p.second_start))return "third score profile requires optional cycle boundary";
- for(unsigned profile_index=0;profile_index<(p.preload_only?1u:(p.separate_third_profile?3u:2u));++profile_index){
+ for(unsigned profile_index=0;profile_index<(p.skills?p.skills_score_count:(p.preload_only?1u:(p.separate_third_profile?3u:2u)));++profile_index){
   const auto& profile=scoreProfile(p,profile_index);
   if(!std::isfinite(profile.gap)||profile.gap<=0||!std::isfinite(profile.clearance_lift)||profile.clearance_lift<0||profile.clearance_lift>400||
    !std::isfinite(profile.score_lift)||profile.score_lift<0||profile.score_lift>400)return "unmeasured scoring profile";
@@ -113,8 +124,15 @@ const char* validate(const Plan& p){
  for(unsigned i=0;i<p.count;++i){const auto& s=p.stages[i];
   if(p.preload_only&&(s.action==Action::loader_handoff||s.action==Action::collection_open||scores))return "preload diagnostic must end at first score";
   if(p.preload_only&&(s.action==Action::wall_checkpoint||s.action==Action::dock))return "preload fallback must be independent of distance sensors";
-  if(p.second_start==i&&i&&scores!=2)return "optional cycle must start after two complete scores";
+  if(p.second_start==i&&i&&(scores!=2||closed||p.stages[i-1].action!=Action::score_open))return "optional cycle must start immediately after two complete scores";
+  if(p.skills){
+   if(scores>=p.skills_score_count)return "skills route must end at its final score";
+   for(unsigned j=0;j<p.skills_cycle_count;++j)if(p.skills_cycles[j].stage==i&&
+      (scores!=j+1||closed||p.stages[i-1].action!=Action::score_open))return "skills cycle must start immediately after completed score";
+   if(i&&p.stages[i-1].action==Action::score_open&&(scores>p.skills_cycle_count||p.skills_cycles[scores-1].stage!=i))return "missing skills cycle boundary";
+  }
   if(!s.timeout||s.timeout>p.deadline)return "invalid stage deadline";
+  if(static_cast<unsigned>(s.action)>static_cast<unsigned>(Action::navigate))return "invalid stage action";
   if(s.collection_source!=CollectionSource::match_loader&&s.collection_source!=CollectionSource::field_stack)return "invalid collection source";
   if(s.collection_source==CollectionSource::field_stack&&(s.action!=Action::close||!scores||!p.field_pickup_qualified||p.preload_only))return "field pickup not independently qualified";
   if((s.action==Action::close||s.action==Action::score_open||s.action==Action::collection_open)&&(!s.claw_dwell_ms||s.claw_dwell_ms>=s.timeout||s.timeout-s.claw_dwell_ms<=p.stable_ms))return "unmeasured claw dwell or stage budget";
@@ -147,6 +165,7 @@ const char* validate(const Plan& p){
   if(s.action==Action::transit_raise&&s.lift<scoreProfile(p,scores).clearance_lift)return "transit target below calibrated clearance";
   if(s.action==Action::dock&&(!std::isfinite(s.docking.stable_spread_mm)||s.docking.stable_spread_mm<0||s.speed>30||s.speed>s.docking.speed))return "invalid docking speed/stability";
  }
+ if(p.skills)return scores==p.skills_score_count&&!closed?nullptr:"skills score count/profile mismatch";
  if(p.preload_only)return scores==1?nullptr:"preload diagnostic requires one score";
  if(p.second_start>=p.count)return "optional cycle boundary outside route";
  return scores==(p.second_start?3u:2u)?nullptr:"route requires preload and one stack; optional stack requires explicit boundary";

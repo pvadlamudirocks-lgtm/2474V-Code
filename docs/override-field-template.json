@@ -26,6 +26,22 @@
       117.3,
       93.75
     ],
+    "N1": [
+      23.11,
+      93.75
+    ],
+    "N2": [
+      46.66,
+      117.3
+    ],
+    "N3": [
+      93.75,
+      23.11
+    ],
+    "N4": [
+      117.3,
+      46.66
+    ],
     "N0": [
       70.2,
       70.2
@@ -55,7 +71,8 @@
       "x": null,
       "y": null,
       "h": null,
-      "reverse": true
+      "reverse": true,
+      "source": "planned retreat, review clearance"
     },
     {
       "id": "F1",
@@ -63,14 +80,16 @@
       "x": null,
       "y": null,
       "h": null,
-      "lift_deg": 0
+      "lift_deg": 0,
+      "source": "survey"
     },
     {
       "id": "score1",
       "kind": "red_dot",
       "x": null,
       "y": null,
-      "h": null
+      "h": null,
+      "source": "static scoring mockup"
     },
     {
       "id": "retreat2",
@@ -78,7 +97,8 @@
       "x": null,
       "y": null,
       "h": null,
-      "reverse": true
+      "reverse": true,
+      "source": "planned retreat, review clearance"
     },
     {
       "id": "F2",
@@ -86,16 +106,19 @@
       "x": null,
       "y": null,
       "h": null,
-      "lift_deg": 0
+      "lift_deg": 0,
+      "source": "survey"
     },
     {
       "id": "score2",
       "kind": "red_dot",
       "x": null,
       "y": null,
-      "h": null
+      "h": null,
+      "source": "static scoring mockup"
     }
   ],
   "obstacles": [],
+  "p8_calibration": [],
   "p8_surveys": []
 }

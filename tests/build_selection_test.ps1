@@ -38,6 +38,15 @@ try{
  Invoke-Selection @{Calibration=16;Alliance=1;TrackingGeometry=1} 2
  Invoke-Selection @{Calibration=16;Alliance=1;TrackingGeometry=1} 1
  Invoke-Selection @{Calibration=16;Alliance=1;TrackingGeometry=0} 2
+ Invoke-Selection @{PoweredMenu=1} 2
+ Invoke-Selection @{PoweredMenu=1} 1
+ Invoke-Selection @{PoweredMenu=0} 2
+ $invalidMenu=$false
+ try{& $wrapper -ProsExecutable $mock -Interface 9 -PoweredMenu 1}catch{$invalidMenu=$true}
+ if(!$invalidMenu){throw 'Powered menu allowed incompatible interface'}
+ $invalidMenu=$false
+ try{& $wrapper -ProsExecutable $mock -Calibration 1 -PoweredMenu 1}catch{$invalidMenu=$true}
+ if(!$invalidMenu){throw 'Powered menu allowed active calibration'}
  Set-Content (Join-Path $fixture 'bin/hot.package.bin') 'external replacement'
  Invoke-Selection @{Calibration=16;Alliance=1} 2
  Invoke-Selection @{Calibration=16;Alliance=1;Clean=$true} 2

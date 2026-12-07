@@ -26,6 +26,22 @@
       117.3,
       93.75
     ],
+    "N1": [
+      23.11,
+      93.75
+    ],
+    "N2": [
+      46.66,
+      117.3
+    ],
+    "N3": [
+      93.75,
+      23.11
+    ],
+    "N4": [
+      117.3,
+      46.66
+    ],
     "N0": [
       70.2,
       70.2
@@ -51,6 +67,7 @@
     }
   ],
   "obstacles": [],
+  "p8_calibration": [],
   "p8_surveys": [],
-  "notes": "Offline planning only. Add measured or explicitly planned waypoints for the chosen skills objective order. Existing native match executor is limited to 15 seconds and at most three scores; this is not a 60-second execution route."
+  "notes": "Offline planning only. Native Skills execution requires explicit Skills selection, qualified route, score profiles, cycle budgets, and separate native/field approval."
 }

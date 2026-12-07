@@ -22,6 +22,7 @@ auton::Result execute(const Plan& plan,Port& p){
  NavigationState navigation_state{};
  for(unsigned i=0;i<plan.count;++i){
   if(i==plan.second_start&&i&&!secondCycleAllowed(plan,p.now()-begun))break; // never start a partial optional cycle
+  if(plan.skills){bool fits=true;for(unsigned j=0;j<plan.skills_cycle_count;++j)if(plan.skills_cycles[j].stage==i)fits=cycleFits(plan.deadline,p.now()-begun,plan.skills_cycles[j]);if(!fits)break;}
   const Stage& s=plan.stages[i];p.stage(100+int(i));const unsigned started=p.now();
   p.configureStage(s);
   // Emit bounded observational timing on every started stage; no actuator authority.
@@ -48,13 +49,14 @@ auton::Result execute(const Plan& plan,Port& p){
    const auto path=relative(s.from,s.target,180,1e6);
    const double travelled=std::hypot(sample.pose.x-s.from.x,sample.pose.y-s.from.y);
    switch(s.action){
+   case Action::navigate:return fail("unexpected navigation dispatch"); // handled above
    case Action::close:
     if(!stopped)return fail("close requires stationary drive");
     if(has_scored){
-     if(!at(s.target)||!lift_at)return fail("Match Loader clamp pose/heading/lift");
+     if(!at(s.target)||!lift_at)return fail("collection clamp pose/heading/lift");
      if(!stable_active){stable_active=true;stable_at=p.now();}
      if(p.now()-stable_at<plan.stable_ms)break;
-     if(!dispatched&&!p.closeAt(s.target,s.lift,plan.xy_tolerance,plan.heading_tolerance,plan.lift_tolerance))return fail("Match Loader clamp hardware gate");
+     if(!dispatched&&!p.closeAt(s.target,s.lift,plan.xy_tolerance,plan.heading_tolerance,plan.lift_tolerance))return fail("collection clamp hardware gate");
     }else if(!dispatched&&!p.claw(false))return fail("close rejected");
     if(!dispatched){dispatched=true;claw_at=p.now();}
     done=p.now()-claw_at>=s.claw_dwell_ms;

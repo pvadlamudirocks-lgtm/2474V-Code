@@ -7,6 +7,7 @@
 #include "robot_runtime.hpp"
 #include "optical_toggle.hpp"
 #include "pinnacle_config.hpp"
+#include "powered_test_menu.hpp"
 #include "pinnacle_logger.hpp"
 #include "native_stationarity.hpp"
 #include "auton_commands.hpp"
@@ -85,7 +86,10 @@ bool passive_recorder_allowed(){return robot::recording::passive_allowed(
     pros::competition::is_autonomous(),owner.load()==Owner::none,odom_ready.load());}
 bool recorder_menu_allowed(){return passive_recorder_allowed()||
     (standalone_driver_mode()&&owner.load()==Owner::driver&&!faulted.load());}
+robot::test_menu::Mode powered_test_mode(){return {pros::competition::is_connected()!=0,pros::competition::is_competition_switch()!=0,
+    pros::competition::is_field_control()!=0,pros::competition::is_autonomous()!=0,pros::competition::is_disabled()!=0};}
 bool auton_mode(){
+    if constexpr(robot::test_menu::enabled)return robot::test_menu::mayRun(powered_test_mode())&&!standalone_calibration.load();
     if(standalone_calibration.load())return standalone_driver_mode();
     return !pros::competition::is_disabled()&&pros::competition::is_autonomous();
 }
@@ -273,6 +277,7 @@ pros::Mutex calibration_menu_mutex;
 robot::pinnacle::MenuCommand calibration_menu_pending{};
 void route_keyboard_reader(void*){
     robot::pinnacle::CalibrationMenu menu;
+    robot::test_menu::Parser powered_menu;
     unsigned previous_space=0;
     bool seen_space=false;
     unsigned last_session=0;
@@ -281,6 +286,16 @@ void route_keyboard_reader(void*){
         const unsigned read_session=route_keyboard_session.load();
         const auto n=::read(STDIN_FILENO,&key,1);
         if(n!=1){pros::delay(20);continue;}
+        if constexpr(robot::test_menu::enabled){
+            using namespace robot::test_menu;
+            const auto mode=powered_test_mode();
+            if(!powered_menu.collecting()&&(key=='D'||key=='d')){telemetry::request_auton_replay();continue;}
+            const auto command=powered_menu.feed(static_cast<char>(key),maySelect(mode));
+            if(command.action==Action::help){telemetry::printf("TEST MENU: type :test=<name> then Enter; one-shot; actual non-field enabled switch required\n");for(unsigned i=1;i<unsigned(Test::count);++i)telemetry::printf("TEST NAME %s\n",name(Test(i)));}
+            else if(command.action==Action::select){const bool armed=selection.arm(command.test,pros::millis(),powered_test_mode());telemetry::printf("TEST SELECT %s %s; physically align robot before Timed Run\n",name(command.test),armed?"armed":"rejected");}
+            else if(command.action==Action::cancel||command.action==Action::invalid){selection.clear();telemetry::printf("TEST SELECT cleared; %s\n",command.action==Action::cancel?"cancelled":"invalid command");}
+            continue;
+        }
         // Explicit read-only post-run dump; never issues actuator commands.
         if(!robot::pinnacle::config::calibration_only && (key=='D'||key=='d')){telemetry::request_auton_replay();continue;}
         if(robot::pinnacle::config::calibration_only){
@@ -341,7 +356,7 @@ void route_recorder(void*){
             for(int port:{8,9,10,18}){errno=0;const auto type=pros::c::get_plugged_type(port);if(!errno&&type==(port==18?pros::c::E_DEVICE_OPTICAL:pros::c::E_DEVICE_DISTANCE))devices|=1u<<bit;++bit;}
             if((owner.load()!=Owner::driver||robot::pinnacle::calibrationMode()!=robot::pinnacle::Mode::off)&&odom_ready.load()){const auto p=(odom_ready.load()?chassis.getPose():lemlib::Pose(NAN,NAN,NAN));motion_log::publish_driver_sample(p.x,p.y,p.theta,mechanisms_ready.load()?mechanism_hw.lift_position():NAN,"UNKNOWN",now,0,std::isfinite(p.x)&&std::isfinite(p.y)&&std::isfinite(p.theta));}
             const auto& w=rapid::workflow();
-            motion_log::publish_dashboard(pros::competition::is_disabled()?"DISABLED":pros::competition::is_autonomous()?"AUTONOMOUS":robot::pinnacle::config::calibration_only?(passive_recorder_allowed()?"PASSIVE CAL":standalone_driver_mode()?"CALIBRATION":"CAL LOCKED"):"DRIVER",reason.load(),ready.load()&&!faulted.load(),mechanisms_ready.load(),odom_ready.load(),robot::pinnacle::config::calibration_only?robot::pinnacle::calibrationInstruction():"NORMAL DRIVER",robot::pinnacle::calibrationStep(),robot::pinnacle::calibrationLatestId(),devices,robot::pinnacle::calibrationLatestLift(),robot::pinnacle::calibrationRejection(),session);
+            motion_log::publish_dashboard(pros::competition::is_disabled()?"DISABLED":pros::competition::is_autonomous()?"AUTONOMOUS":robot::pinnacle::config::calibration_only?(passive_recorder_allowed()?"PASSIVE CAL":standalone_driver_mode()?"CALIBRATION":"CAL LOCKED"):"DRIVER",reason.load(),ready.load()&&!faulted.load(),mechanisms_ready.load(),odom_ready.load(),robot::pinnacle::config::calibration_only?robot::pinnacle::calibrationInstruction():robot::test_menu::enabled?robot::test_menu::name(robot::test_menu::selection.pending(now)):"NORMAL DRIVER",robot::pinnacle::calibrationStep(),robot::pinnacle::calibrationLatestId(),devices,robot::pinnacle::calibrationLatestLift(),robot::pinnacle::calibrationRejection(),session);
         }
         const bool passive = passive_recorder_allowed();
         const bool active = passive || (ready.load() && !faulted.load() &&
@@ -1670,7 +1685,8 @@ public:
 // Composition keeps the new experimental contract out of the old executor.
 class PinnacleNativeAdapter final : public pinnacle::Port {
     NativePort native_;
-    bool loader_armed_=false,latest_lift_settled_=false;
+    bool loader_armed_=false,latest_lift_settled_=false,latest_sample_valid_=false;
+    Sample latest_sample_{};
     unsigned stage_started_=0,previous_lift_at_=0;
     double previous_lift_=pinnacle::unknown,lift_velocity_=pinnacle::unknown;
     pinnacle::FrontProfile front_profile_=pinnacle::FrontProfile::none;
@@ -1687,6 +1703,8 @@ public:
     bool service(Sample& s) override{
         // Retain native service qualification/health checks; no extra raw fault-report veto.
         const bool ok=native_.service(s);latest_lift_settled_=ok&&s.settled;
+        latest_sample_valid_=ok&&pinnacle::finite(s.pose)&&std::isfinite(s.lift)&&s.lift_ok;
+        if(latest_sample_valid_)latest_sample_=s;
         const unsigned t=now();
         if(t!=previous_lift_at_){lift_velocity_=std::isfinite(previous_lift_)?(s.lift-previous_lift_)*1000./(t-previous_lift_at_):pinnacle::unknown;previous_lift_=s.lift;previous_lift_at_=t;}
         return ok;
@@ -1699,6 +1717,10 @@ public:
     void configureStage(const pinnacle::Stage& s) override{front_profile_=s.front_profile;}
     void stageResult(unsigned i,const pinnacle::Stage& s,unsigned ms,const char* error) override{
         telemetry::printf("PINNACLE STAGE index=%u action=%u ms=%u result=%s\n",i,static_cast<unsigned>(s.action),ms,error?error:"complete");
+        const auto& q=latest_sample_;
+        telemetry::printf("PINNACLE ENDPOINT index=%u valid=%d target=(%.3f,%.3f,%.2f) actual=(%.3f,%.3f,%.2f) lift_target=%.2f lift_actual=%.2f moving=%d\n",
+            i,int(latest_sample_valid_),s.target.x,s.target.y,s.target.heading,q.pose.x,q.pose.y,q.pose.heading,
+            s.action==pinnacle::Action::navigate?s.navigation.lift_target:s.lift,q.lift,int(q.moving));
     }
     void finish(const char* e) override{native_.finish(e);}
     bool stationary() override{return native_.pinnacleStationary();}
@@ -1758,6 +1780,11 @@ public:
 void runConfiguredPinnacle(){
     if(!(pinnacle::config::select_preload_fallback?pinnacle::config::preload_review_approved:pinnacle::config::native_review_approved)){telemetry::printf("PINNACLE LOCKED: native review, calibration and loader-clear input pending\n");return;}
     const auto plan=pinnacle::config::select_preload_fallback?pinnacle::config::preload_plan:pinnacle::authoredPlan();
+    const bool selected_skills=pinnacle::config::override_route==pinnacle::config::OverrideRoute::skills;
+    if(plan.skills!=selected_skills||(plan.skills&&(!pinnacle::config::skills_native_review_approved||
+       (pinnacle::config::authorization==pinnacle::NativeAuthorization::field&&!pinnacle::config::skills_field_qualified)))){
+        telemetry::printf("PINNACLE LOCKED: explicit Skills selection and independent review required\n");return;
+    }
     if(pinnacle::config::select_preload_fallback&&!plan.preload_only){telemetry::printf("PINNACLE LOCKED: preload-only plan is diagnostic only\n");return;}
     if(pinnacle::config::authorization==pinnacle::NativeAuthorization::field&&!(pinnacle::config::select_preload_fallback?pinnacle::config::preload_competition_qualified:pinnacle::config::field_autonomous_qualified))return;
     PinnacleNativeAdapter port(plan.deadline);

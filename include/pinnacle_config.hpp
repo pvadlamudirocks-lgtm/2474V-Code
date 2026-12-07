@@ -77,5 +77,10 @@ inline constexpr Pose provisional_start{61.565f,-60.935f,0}; // NOT a deployment
 // Author stages and their measured claw dwell / lift timeouts in src/autons.cpp.
 // No route qualification or motion authorization is implied by entering measurements.
 inline constexpr Plan plan{};
+// Match and Skills selections are explicit. Actual competition status alone does not distinguish Skills.
+enum class OverrideRoute {legacy,auto1,auto2,skills};
+inline constexpr OverrideRoute override_route=OverrideRoute::legacy;
+inline constexpr bool skills_native_review_approved=false;
+inline constexpr bool skills_field_qualified=false;
 }
 

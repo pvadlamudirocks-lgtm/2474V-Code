@@ -1,6 +1,8 @@
 #include "telemetry_queue.hpp"
 #include "motor_health.hpp"
 #include "pinnacle_authoring.hpp"
+#include "override_routes.hpp"
+#include "powered_test_menu.hpp"
 #include "autons.hpp"
 #include "pinnacle_offline.hpp"
 #include "pinnacle_config.hpp"
@@ -418,7 +420,7 @@ void low_power_short() {
 // Isolated local-frame tests: one Timed Run, one motion, no mechanism commands.
 // Physically align at the origin each run; reverse/CCW are independent tests.
 // No controller gains, current limits, fault policies or scoring routes changed.
-void powered_diagnostics() {
+void powered_diagnostics(int case_id=diagnostic_case) {
     struct Trial { const char* name; float x,y,h; int timeout,kind; };
     constexpr Trial trials[] = {
         {"STATIONARY",0,0,0,10000,0},
@@ -428,8 +430,9 @@ void powered_diagnostics() {
         {"TURN_CCW90",0,0,-90,2500,3},
         {"DIAGONAL",12,24,0,5000,1}
     };
-    constexpr auto test = trials[diagnostic_case <= 5 ? diagnostic_case : 0];
-    constexpr int max_speed=test.kind==3?50:80;
+    if(case_id<0||case_id>5)return;
+    const auto test = trials[case_id];
+    const int max_speed=test.kind==3?50:80;
     // Normal runtime authorization: no Pinnacle trace/current exception.
     telemetry::printf("QUALIFICATION %s EMPTY FIELD; lift home; A/disable stops; one test per run\n",test.name);
     if(!robot::begin_autonomous(false)){
@@ -467,7 +470,7 @@ void powered_diagnostics() {
     const unsigned motion_start=pros::millis();
     if(ok&&test.kind!=0){
         if(test.kind==3)chassis.turnToHeading(test.h,test.timeout,{.maxSpeed=max_speed,.minSpeed=20,.earlyExitRange=1.0f});
-        else chassis.moveToPoint(test.x,test.y,test.timeout,{.forwards=test.kind==1,.maxSpeed=max_speed});
+        else chassis.moveToPoint(test.x,test.y,test.timeout,{.forwards=test.kind==1,.maxSpeed=float(max_speed)});
     }
     unsigned last=0;
     while(ok){
@@ -498,11 +501,12 @@ void powered_diagnostics() {
 
 // One full revolution made from four bounded 90-degree native turns.
 // Read-only estimates: never write the chassis geometry or retare sensors here.
-void offset_calibration() {
+void offset_calibration(int case_id=diagnostic_case) {
     constexpr double pi=3.14159265358979323846;
     // Match the currently archived src/chassis.cpp: non-reversed, 1:1 trackers.
     constexpr double vertical_diameter=1.9585, horizontal_diameter=2.000;
-    constexpr int sign=diagnostic_case==6?1:-1;
+    if(case_id!=6&&case_id!=7)return;
+    const int sign=case_id==6?1:-1;
     constexpr int speed=40, timeout=2500;
     constexpr unsigned deadline=13500;
     struct Reading { double imu=0; long p7=0,p5=0; double x=0,y=0,h=0; };
@@ -671,12 +675,58 @@ void start_passive_offset_recorder(){
     static pros::Task task(passive_offset_recorder,nullptr,"passive offsets");(void)task;
 }
 
-bool school_preload_mode() { return selected==Test::school_preload; }
+bool school_preload_mode() { return !robot::test_menu::enabled&&selected==Test::school_preload; }
 
 bool scoring_calibration_mode() { return selected==Test::pinnacle_calibration || selected==Test::pinnacle_optimized || selected==Test::pinnacle_skills || selected==Test::pinnacle_second_score; }
 bool pinnacle_optimization_mode() { return selected==Test::pinnacle_optimized || selected==Test::pinnacle_skills || selected==Test::pinnacle_second_score; }
 
+static_assert(!robot::test_menu::enabled||(VALKYRIE_AUTON_COMMAND_INTERFACE==2&&VALKYRIE_PINNACLE_CALIBRATION_MODE==0),"Powered test menu requires isolated Interface2, Calibration0 build");
+static void run_powered_test_menu(){
+    namespace menu=robot::test_menu;
+    const auto current=[](){return menu::Mode{pros::competition::is_connected()!=0,pros::competition::is_competition_switch()!=0,
+        pros::competition::is_field_control()!=0,pros::competition::is_autonomous()!=0,pros::competition::is_disabled()!=0};};
+    const auto chosen=menu::selection.take(pros::millis(),current());
+    if(chosen==menu::Test::none){telemetry::printf("TEST BLOCK: no fresh explicit selection or not enabled non-field competition switch\n");return;}
+    telemetry::printf("TEST START name=%s; unloaded; A/disable stops; no automatic next test\n",menu::name(chosen));
+    if(chosen==menu::Test::stationary){powered_diagnostics(0);return;}
+    if(chosen==menu::Test::offset_cw||chosen==menu::Test::offset_ccw){offset_calibration(chosen==menu::Test::offset_cw?6:7);return;}
+    if(chosen==menu::Test::lift_timing){robot::run_lift_timing_test();return;}
+    if(chosen==menu::Test::overlap){robot::auton::runLiftDriveOverlapDiagnostic();return;}
+    if(chosen==menu::Test::segment&&!menu::validSegment(menu::segment_trial)){telemetry::printf("TEST BLOCK: no surveyed and reviewed unloaded segment\n");return;}
+    if(!robot::begin_autonomous(false)){telemetry::printf("TEST BLOCK: %s\n",robot::stop_reason());return;}
+    const unsigned started=pros::millis();
+    if(chosen==menu::Test::segment){
+        const auto& s=menu::segment_trial;
+        chassis.setPose(s.start.x,s.start.y,s.start.heading);
+        motion_log::begin("surveyed_segment",s.target.x,s.target.y,s.target.heading,s.timeout,s.kind==menu::SegmentKind::heading?Check::heading:s.kind==menu::SegmentKind::point?Check::position:Check::pose);
+        if(s.kind==menu::SegmentKind::heading)chassis.turnToHeading(s.target.heading,s.timeout,{.maxSpeed=int(s.max_speed)});
+        else if(s.kind==menu::SegmentKind::point)chassis.moveToPoint(s.target.x,s.target.y,s.timeout,{.forwards=!s.reverse,.maxSpeed=s.max_speed});
+        else chassis.moveToPose(s.target.x,s.target.y,s.target.heading,s.timeout,{.forwards=!s.reverse,.horizontalDrift=s.horizontal_drift,.lead=s.lead,.maxSpeed=s.max_speed});
+    }else{
+        chassis.setPose(0,0,0);
+        switch(chosen){
+        case menu::Test::forward24:straight24();break;case menu::Test::forward48:straight48();break;
+        case menu::Test::short6:short_move();break;case menu::Test::reverse24:reverse24();break;
+        case menu::Test::cw90:turn90();break;case menu::Test::ccw90:turn_minus90();break;
+        case menu::Test::turn180:turn180();break;case menu::Test::turn15:small_turn();break;
+        case menu::Test::wrap:wraparound();break;case menu::Test::diagonal:diagonal();break;
+        case menu::Test::boomerang:boomerang();break;case menu::Test::reverse_boomerang:reverse_boomerang();break;
+        case menu::Test::swing:swing();break;case menu::Test::chain:chaining();break;
+        case menu::Test::return_origin:return_to_origin();break;
+        default:robot::finish_autonomous();telemetry::printf("TEST BLOCK: unsupported selection\n");return;
+        }
+    }
+    bool returned=false,seen=false;
+    while(robot::autonomous_allowed()&&menu::mayRun(current())&&pros::millis()-started<13500u){
+        const bool moving=chassis.isInMotion();seen|=moving;
+        if(!moving&&pros::millis()-started>=100u){returned=true;break;}
+        pros::delay(10);
+    }
+    motion_log::finish();robot::finish_autonomous();
+    telemetry::printf("TEST END name=%s native_return=%d motion_seen=%d; physical endpoint measurement required\n",menu::name(chosen),int(returned),int(seen));
+}
 void run_selected() {
+    if constexpr(robot::test_menu::enabled){run_powered_test_menu();return;}
     if constexpr(robot::pinnacle::config::calibration_only){telemetry::printf("CAL ONLY: powered autonomous disabled\n");return;}
     if(selected==Test::pinnacle_offline){robot::pinnacle::runConfigured();return;}
     if(passive_offset_mode()){telemetry::printf("PASSIVE ONLY: motion dispatch rejected\n");return;}
@@ -747,6 +797,7 @@ void run_selected() {
 // PINNACLE 2026 — EDIT HERE after physical calibration and JerryIO design.
 namespace robot::pinnacle {
 Plan authoredPlan(){
+ if constexpr(config::override_route!=config::OverrideRoute::legacy)return robot::override_routes::selectedPlan();
  using namespace author;
  // Keep arrays static: stages contain pointers to surveyed paths and regions.
  // No fictitious waypoints. Author explicit straight(), boomerang(), lift(),

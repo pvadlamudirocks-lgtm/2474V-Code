@@ -12,13 +12,13 @@ int checks=0;
 #define CHECK(x) do{++checks;if(!(x)){std::printf("FAIL line %d: %s\n",__LINE__,#x);std::fflush(stdout);std::abort();}}while(0)
 bool near(double a,double b){return std::abs(a-b)<.001;}
 struct Fake:Port{
- unsigned t=0,started=0,last_claw_at=0,min_claw_gap=100000;unsigned loader_calls=0,reports=0,failed_reports=0;int closes=0;int begin_count=0,finish_count=0,opens=0,moves=0,lifts=0,stop_count=0;
+ unsigned t=0,started=0,last_claw_at=0,min_claw_gap=100000;unsigned loader_calls=0,reports=0,failed_reports=0,motion_ms=300;int closes=0;int begin_count=0,finish_count=0,opens=0,moves=0,lifts=0,stop_count=0;
  bool fail_service=false,clear=true,bad_stop=false,bad_heading=false,bad_lift=false,reject_open=false;
  bool drift=false,active=false,bad_range=false,near_range=false,loss_after_raise=false,fail_begin=false;Pose pose{},from{},target{};double z=0;std::string failure;
  bool begin()override{++begin_count;return !fail_begin;}unsigned now()override{return t;}void delay10()override{t+=10;}
  bool service(robot::auton::Sample& s)override{
   if(fail_service)return false;
-  if(active){double f=std::min(1.,double(t-started)/300.);pose={float(from.x+(target.x-from.x)*f),float(from.y+(target.y-from.y)*f),target.heading};if(f>=1)active=false;}
+  if(active){double f=std::min(1.,double(t-started)/motion_ms);pose={float(from.x+(target.x-from.x)*f),float(from.y+(target.y-from.y)*f),target.heading};if(f>=1)active=false;}
   if(drift&&moves==2)pose.x=5;
   if(loss_after_raise&&moves==3&&z==10)pose.x=5;
   s={pose,bad_lift?z+10:z,true,true,active};if(bad_heading&&opens==0)s.pose.heading+=10;
@@ -145,5 +145,25 @@ int main(){
  constexpr auto profilePose=robot::override_author::boomerang({0,0,0},{0,10,0},1000,preset,{},true);static_assert(profilePose.navigation.motion.maxSpeed==45&&!profilePose.navigation.motion.forwards);
  constexpr robot::override_author::Profiles unsetProfiles{};CHECK(!std::isfinite(unsetProfiles.fast_transit.straight_speed));CHECK(!std::isfinite(unsetProfiles.precision.pose.maxSpeed));
  constexpr auto transitBuilder=author::transitRaise({0,0,0},{0,10,0},1000,20,.5,0,10,8,2);static_assert(transitBuilder.action==Action::transit_raise&&transitBuilder.trigger==2&&transitBuilder.entry_lift==0);
+ // Skills is explicit and independently qualified; the existing match deadline remains 15 seconds.
+ std::vector<Stage> skill=field;std::array<CycleBudget,3> skillBudgets{};
+ for(unsigned i=0;i<skillBudgets.size();++i){skillBudgets[i]={unsigned(skill.size()),8000,500};skill.insert(skill.end(),field.begin()+3,field.end());}
+ for(auto& stage:skill)stage.timeout=2500;
+ const std::array<ScoreProfile,5> profiles{{{1,10,10},{1,10,10},{1,10,10},{1,10,10},{1,10,10}}};
+ auto sp=plan(skill);sp.deadline=60000;sp.skills=true;sp.field_pickup_qualified=true;sp.skills_profiles=profiles.data();sp.skills_score_count=profiles.size();sp.skills_cycles=skillBudgets.data();
+ // There are four cycles after preload, including the first stack in field.
+ std::array<CycleBudget,4> budgets{{{3,8000,500},skillBudgets[0],skillBudgets[1],skillBudgets[2]}};
+ sp.skills_cycles=budgets.data();sp.skills_cycle_count=budgets.size();
+ Fake skillLocked;CHECK(validate(sp)&&!execute(sp,skillLocked)&&skillLocked.begin_count==0);
+ sp.skills_qualified=true;CHECK(!validate(sp));Fake skillRun;skillRun.motion_ms=1000;skillRun.clear=false;CHECK(execute(sp,skillRun));
+ CHECK(skillRun.opens==9&&skillRun.closes==5&&skillRun.t>15000&&skillRun.t<60000&&skillRun.loader_calls==0&&skillRun.reports==skill.size());
+ auto match=sp;match.skills=false;CHECK(validate(match));match=plan(field);match.deadline=60000;CHECK(validate(match));
+ auto broken=sp;broken.deadline=60001;CHECK(validate(broken));broken=sp;broken.skills_score_count=4;CHECK(validate(broken));broken=sp;broken.skills_cycle_count=0;CHECK(validate(broken));
+ auto malformed=budgets;malformed[0].stage=4;broken=sp;broken.skills_cycles=malformed.data();CHECK(validate(broken));
+ malformed=budgets;malformed[1].measured_ms=0;broken=sp;broken.skills_cycles=malformed.data();CHECK(validate(broken));
+ malformed=budgets;malformed[1].measured_ms=59000;broken=sp;broken.skills_cycles=malformed.data();CHECK(!validate(broken));Fake skillSkip;skillSkip.motion_ms=1000;CHECK(execute(broken,skillSkip));CHECK(skillSkip.opens==3&&skillSkip.reports==budgets[1].stage);
+ CHECK(cycleFits(60000,50000,{3,9000,1000}));CHECK(!cycleFits(60000,50001,{3,9000,1000}));CHECK(!cycleFits(60000,60000,{3,1,1}));CHECK(!cycleFits(60000,0,{3,0xffffffffu,1}));
+ auto lateBoundary=threePlan;lateBoundary.second_start=fieldBoundary+1;CHECK(validate(lateBoundary));
+ auto badAction=field;badAction[1].action=static_cast<Action>(255);auto badActionPlan=plan(badAction);badActionPlan.field_pickup_qualified=true;Fake badActionRun;CHECK(validate(badActionPlan)&&!execute(badActionPlan,badActionRun)&&badActionRun.begin_count==0);
  std::printf("PASS Pinnacle offline checks=%d (synthetic fixtures, no physical qualification)\n",checks);
 }

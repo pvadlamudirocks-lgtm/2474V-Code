@@ -1,0 +1,23 @@
+{
+  "units": "in",
+  "rows": [
+    {
+      "record_index": null,
+      "physical_frame": "same-fixed-axes-cw-from-y",
+      "physical_start_R": {
+        "x": null,
+        "y": null,
+        "h": null
+      },
+      "physical_end_R": {
+        "x": null,
+        "y": null,
+        "h": null
+      },
+      "runtime_reference": "geometric_C_candidate",
+      "reference_from_R": null,
+      "reference_qualified": false,
+      "notes": "Disable before measuring. R is the rigid red dot, not the claw or odometry display."
+    }
+  ]
+}
