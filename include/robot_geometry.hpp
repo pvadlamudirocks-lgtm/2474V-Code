@@ -9,9 +9,9 @@
 namespace robot::geometry {
 struct Point { double x=0, y=0; };
 inline constexpr Point center_from_red_dot{4.125,1.250};
-inline constexpr std::array<Point,4> chassis_corners_r{{{-3,9},{10.75,9.25},{-3,-6.5},{10.75,-6.25}}};
+inline constexpr std::array<Point,4> chassis_corners_r{{{-3,9},{10.75,9},{-3,-6.5},{10.75,-6.5}}};
 inline constexpr double chassis_width=13.75, left_length=15.50, right_length=15.50;
-inline constexpr double longitudinal_bound=15.75, lower_left_edge_x=-3, upper_left_edge_x=-2.90;
+inline constexpr double longitudinal_bound=15.50, lower_left_edge_x=-3, upper_left_edge_x=-2.90;
 inline constexpr std::array<Point,6> drive_wheels_r{{{-1.5,6.5},{-1.5,3.25},{-1.5,-4},{9.75,6.5},{9.75,3.25},{9.75,-4}}};
 inline constexpr bool right_axle_y_assumed=true;
 inline constexpr double track_width=11.25, wheelbase=10.50, front_middle_spacing=3.25;
