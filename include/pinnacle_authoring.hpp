@@ -6,6 +6,10 @@ namespace robot::pinnacle::author {
 constexpr Stage straight(Pose from,Pose to,unsigned ms,double speed,double corridor,double clearance,bool reverse=false){
  Stage s;s.action=Action::move;s.from=from;s.target=to;s.timeout=ms;s.speed=speed;s.corridor=corridor;s.clearance=clearance;s.reverse=reverse;return s;
 }
+constexpr Stage transitRaise(Pose from,Pose to,unsigned ms,double speed,double corridor,double entry_lift,double target_lift,double clearance,double trigger,bool reverse=false){
+ auto s=straight(from,to,ms,speed,corridor,clearance,reverse);s.action=Action::transit_raise;
+ s.entry_lift=entry_lift;s.lift=target_lift;s.trigger=trigger;return s;
+}
 constexpr Stage turn(Pose at,unsigned ms,double speed,double clearance,Region goal={},Region loader={}){
  Stage s;s.action=Action::turn;s.target=at;s.timeout=ms;s.speed=speed;s.clearance=clearance;s.goal_clear_region=goal;s.loader_clear_region=loader;return s;
 }
@@ -25,6 +29,9 @@ constexpr Stage claw(Action action,Pose at,double angle,unsigned dwell,unsigned 
  Stage s;s.action=action;s.target=at;s.lift=angle;s.claw_dwell_ms=dwell;s.timeout=ms;return s;
 }
 constexpr Stage close(Pose at,double angle,unsigned dwell,unsigned ms){return claw(Action::close,at,angle,dwell,ms);}
+constexpr Stage fieldCollectionClose(Pose at,double angle,unsigned dwell,unsigned ms){
+ auto s=close(at,angle,dwell,ms);s.collection_source=CollectionSource::field_stack;return s;
+}
 constexpr Stage score(Pose at,double angle,unsigned dwell,unsigned ms){return claw(Action::score_open,at,angle,dwell,ms);}
 constexpr Stage collectionOpen(Pose at,double angle,unsigned dwell,unsigned ms){return claw(Action::collection_open,at,angle,dwell,ms);}
 constexpr Stage loaderHandoff(unsigned ms){Stage s;s.action=Action::loader_handoff;s.timeout=ms;return s;}
