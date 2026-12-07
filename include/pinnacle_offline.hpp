@@ -93,6 +93,8 @@ struct Plan {
  unsigned stable_ms=200;
  bool preload_only=false; // independently qualified route; must end at first score
  bool field_pickup_qualified=false; // separately surveyed field/wall stack capture and retreat; never implied by route geometry
+ bool separate_third_profile=false; // optional third score may use different measured goal/lift geometry
+ ScoreProfile third{};
 };
 bool secondCycleAllowed(const Plan&,unsigned elapsed);
 const char* validate(const Plan&);
