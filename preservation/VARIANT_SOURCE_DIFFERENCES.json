@@ -1,0 +1,261 @@
+[
+  {
+    "project": "2474V-RightPreload-RED-PLUS1-20261212-112224",
+    "changed_from_exp": [
+      "src/chassis.cpp",
+      "src/lift_control.cpp",
+      "src/main.cpp",
+      "src/robot_runtime.cpp",
+      "src/telemetry_queue.cpp",
+      "include/chassis.hpp",
+      "include/lift_control.hpp",
+      "include/offline_school_settings.hpp",
+      "include/simple_auton.hpp",
+      "include/t62_school_route.hpp",
+      "include/v8_lift_service.hpp"
+    ]
+  },
+  {
+    "project": "2474V-Slots12-ModeFix-20261212/RED",
+    "changed_from_exp": [
+      "src/chassis.cpp",
+      "src/lift_control.cpp",
+      "src/main.cpp",
+      "src/robot_runtime.cpp",
+      "src/telemetry_queue.cpp",
+      "include/chassis.hpp",
+      "include/lift_control.hpp",
+      "include/simple_auton.hpp",
+      "include/t62_school_route.hpp",
+      "include/v8_lift_service.hpp"
+    ]
+  },
+  {
+    "project": "2474V-RightPreload-BLUE-FINAL-20261212-122830",
+    "changed_from_exp": [
+      "src/chassis.cpp",
+      "src/lift_control.cpp",
+      "src/main.cpp",
+      "src/robot_runtime.cpp",
+      "src/telemetry_queue.cpp",
+      "include/chassis.hpp",
+      "include/lift_control.hpp",
+      "include/offline_school_settings.hpp",
+      "include/simple_auton.hpp",
+      "include/t62_school_route.hpp",
+      "include/v8_lift_service.hpp"
+    ]
+  },
+  {
+    "project": "2474V-Slots12-ModeFix-20261212/BLUE",
+    "changed_from_exp": [
+      "src/chassis.cpp",
+      "src/lift_control.cpp",
+      "src/main.cpp",
+      "src/robot_runtime.cpp",
+      "src/telemetry_queue.cpp",
+      "include/chassis.hpp",
+      "include/lift_control.hpp",
+      "include/simple_auton.hpp",
+      "include/t62_school_route.hpp",
+      "include/v8_lift_service.hpp"
+    ]
+  },
+  {
+    "project": "2474V-RightNeutral-Slot8-NEUTRAL-MATCH15-DUAL-V1-20261212",
+    "changed_from_exp": [
+      "src/chassis.cpp",
+      "src/lift_control.cpp",
+      "src/main.cpp",
+      "src/robot_runtime.cpp",
+      "src/telemetry_queue.cpp",
+      "include/chassis.hpp",
+      "include/lift_control.hpp",
+      "include/offline_school_settings.hpp",
+      "include/simple_auton.hpp",
+      "include/t62_school_route.hpp",
+      "include/v8_lift_service.hpp"
+    ]
+  },
+  {
+    "project": "2474V-RightStackFull-Slot7-MATCH15-DUAL-20261212",
+    "changed_from_exp": [
+      "src/chassis.cpp",
+      "src/lift_control.cpp",
+      "src/main.cpp",
+      "src/robot_runtime.cpp",
+      "src/telemetry_queue.cpp",
+      "include/chassis.hpp",
+      "include/lift_control.hpp",
+      "include/offline_school_settings.hpp",
+      "include/simple_auton.hpp",
+      "include/t62_school_route.hpp",
+      "include/v8_lift_service.hpp"
+    ]
+  },
+  {
+    "project": "2474V-Right-RED-20261212-103229",
+    "changed_from_exp": [
+      "src/chassis.cpp",
+      "src/lift_control.cpp",
+      "src/main.cpp",
+      "src/robot_runtime.cpp",
+      "src/telemetry_queue.cpp",
+      "include/chassis.hpp",
+      "include/lift_control.hpp",
+      "include/offline_school_settings.hpp",
+      "include/simple_auton.hpp",
+      "include/t62_school_route.hpp",
+      "include/v8_lift_service.hpp"
+    ]
+  },
+  {
+    "project": "2474V-RightStack-Slot7-20261212",
+    "changed_from_exp": [
+      "src/chassis.cpp",
+      "src/lift_control.cpp",
+      "src/main.cpp",
+      "src/robot_runtime.cpp",
+      "src/telemetry_queue.cpp",
+      "include/chassis.hpp",
+      "include/lift_control.hpp",
+      "include/offline_school_settings.hpp",
+      "include/simple_auton.hpp",
+      "include/t62_school_route.hpp",
+      "include/v8_lift_service.hpp"
+    ]
+  },
+  {
+    "project": "2474V-Match-Profiles",
+    "changed_from_exp": [
+      "src/chassis.cpp",
+      "src/competition_autons.cpp",
+      "src/driver_runtime.cpp",
+      "src/lift_control.cpp",
+      "src/main.cpp",
+      "src/robot_runtime.cpp",
+      "src/telemetry_queue.cpp",
+      "include/chassis.hpp",
+      "include/lift_control.hpp",
+      "include/match_profile.hpp",
+      "include/offline_school_route.hpp",
+      "include/offline_school_settings.hpp",
+      "include/simple_auton.hpp",
+      "include/v8_lift_service.hpp"
+    ]
+  },
+  {
+    "project": "2474V-LemLib-2E",
+    "changed_from_exp": [
+      "src/chassis.cpp",
+      "src/competition_autons.cpp",
+      "src/lift_control.cpp",
+      "src/main.cpp",
+      "src/robot_runtime.cpp",
+      "src/telemetry_queue.cpp",
+      "include/chassis.hpp",
+      "include/lift_control.hpp",
+      "include/offline_school_route.hpp",
+      "include/offline_school_settings.hpp",
+      "include/simple_auton.hpp",
+      "include/v8_lift_service.hpp"
+    ]
+  },
+  {
+    "project": "2474V-Driver-Skills",
+    "changed_from_exp": [
+      "src/chassis.cpp",
+      "src/competition_autons.cpp",
+      "src/lift_control.cpp",
+      "src/main.cpp",
+      "src/main.cpp.before-skills.bak",
+      "src/robot_runtime.cpp",
+      "src/telemetry_queue.cpp",
+      "include/chassis.hpp",
+      "include/lift_control.hpp",
+      "include/offline_school_route.hpp",
+      "include/offline_school_settings.hpp",
+      "include/simple_auton.hpp",
+      "include/v8_lift_service.hpp"
+    ]
+  },
+  {
+    "project": "2474V-LeftPreload-Final-20261212/RED_BACKUP_20261212-152056",
+    "changed_from_exp": [
+      "src/chassis.cpp",
+      "src/lift_control.cpp",
+      "src/main.cpp",
+      "src/robot_runtime.cpp",
+      "src/telemetry_queue.cpp",
+      "include/chassis.hpp",
+      "include/lift_control.hpp",
+      "include/simple_auton.hpp",
+      "include/t62_school_route.hpp",
+      "include/v8_lift_service.hpp"
+    ]
+  },
+  {
+    "project": "2474V-LeftPreload-Final-20261212/RED",
+    "changed_from_exp": [
+      "src/chassis.cpp",
+      "src/lift_control.cpp",
+      "src/main.cpp",
+      "src/robot_runtime.cpp",
+      "src/telemetry_queue.cpp",
+      "include/chassis.hpp",
+      "include/lift_control.hpp",
+      "include/simple_auton.hpp",
+      "include/t62_school_route.hpp",
+      "include/v8_lift_service.hpp"
+    ]
+  },
+  {
+    "project": "2474V-LeftPreload-Final-20261212/BLUE",
+    "changed_from_exp": [
+      "src/chassis.cpp",
+      "src/lift_control.cpp",
+      "src/main.cpp",
+      "src/robot_runtime.cpp",
+      "src/telemetry_queue.cpp",
+      "include/chassis.hpp",
+      "include/lift_control.hpp",
+      "include/simple_auton.hpp",
+      "include/t62_school_route.hpp",
+      "include/v8_lift_service.hpp"
+    ]
+  },
+  {
+    "project": "2474V-Competition-Final",
+    "changed_from_exp": [
+      "src/chassis.cpp",
+      "src/lift_control.cpp",
+      "src/main.cpp",
+      "src/robot_runtime.cpp",
+      "src/telemetry_queue.cpp",
+      "include/chassis.hpp",
+      "include/lift_control.hpp",
+      "include/simple_auton.hpp",
+      "include/t62_school_route.hpp",
+      "include/v8_lift_service.hpp"
+    ]
+  },
+  {
+    "project": "2474V-Competition-EXP-SLOT8",
+    "changed_from_exp": []
+  },
+  {
+    "project": "2474V-PostCompetition-Sync-20261213/archive-source/2474V_Skills18_Slot3/2474V-Skills18-20261212",
+    "changed_from_exp": [
+      "src/competition_autons.cpp",
+      "src/lift_control.cpp",
+      "src/robot_runtime.cpp",
+      "include/competition_session.hpp",
+      "include/lift_control.hpp",
+      "include/simple_auton.hpp",
+      "include/skills18_route.hpp",
+      "include/skills18_settings.hpp",
+      "include/t62_school_route.hpp",
+      "include/v8_lift_service.hpp"
+    ]
+  }
+]

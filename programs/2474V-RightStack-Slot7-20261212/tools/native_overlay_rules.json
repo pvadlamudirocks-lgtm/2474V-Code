@@ -1,0 +1,126 @@
+{
+  "common": [
+    {
+      "old": "#include <cmath>",
+      "new": "#include <cmath>\n#include <algorithm>\n#include \"native_output_guard.hpp\""
+    },
+    {
+      "old": "    drivetrain.leftMotors->move(0);\n    drivetrain.rightMotors->move(0);",
+      "new": "    output->finish(); // explicit zero-voltage acknowledgement; worker checks result after return"
+    }
+  ],
+  "moveToPoint": [
+    {
+      "old": "    params.earlyExitRange = fabs(params.earlyExitRange);\n    this->requestMotionStart();\n    // were all motions cancelled?\n    if (!this->motionRunning) return;\n    // if the function is async, run it in a new task\n    if (async) {\n        pros::Task task([&]() { moveToPoint(x, y, timeout, params, false); });\n        this->endMotion();\n        pros::delay(10); // delay to give the task time to start\n        return;\n    }",
+      "new": "    auto* output = robot::navigation::active_native_output();\n    if (!output) return; // no authorized worker; no native output\n    if (!output->enter(robot::navigation::Kind::point, params.maxSpeed, timeout, async)) { output->finish(); return; }\n    this->requestMotionStart(); // exclusive synchronous worker only; no native queue\n    if (!this->motionRunning) {\n        output->reject(robot::navigation::OutputFault::cancelled); output->finish();\n        distTraveled = -1; this->endMotion(); return;\n    }"
+    },
+    {
+      "old": "    Pose lastPose = getPose();",
+      "new": "    Pose lastPose = getPose();\n    if (!output->numbers({lastPose.x,lastPose.y,lastPose.theta})) { output->finish(); distTraveled=-1; this->endMotion(); return; }"
+    },
+    {
+      "old": "        const Pose pose = getPose(true, true);",
+      "new": "        const Pose pose = getPose(true, true);\n        if (!output->check() || !output->numbers({pose.x,pose.y,pose.theta})) break;"
+    },
+    {
+      "old": "        const float distTarget = pose.distance(target);",
+      "new": "        const float distTarget = pose.distance(target);\n        if (!output->numbers({distTarget,distTraveled,target.theta})) break;"
+    },
+    {
+      "old": "            params.maxSpeed = fmax(fabs(prevLateralOut), 60);",
+      "new": "            params.maxSpeed = std::min(params.maxSpeed, std::max(std::fabs(prevLateralOut), 60.0F)); // never raise requested cap"
+    },
+    {
+      "old": "        // update exit conditions",
+      "new": "        if (!output->numbers({lateralError,angularError})) break;\n\n        // update exit conditions"
+    },
+    {
+      "old": "        float angularOut = angularPID.update(radToDeg(angularError));",
+      "new": "        float angularOut = angularPID.update(radToDeg(angularError));\n        if (!output->numbers({lateralOut,angularOut})) break;"
+    },
+    {
+      "old": "        // prevent moving in the wrong direction",
+      "new": "        if (!output->numbers({lateralOut,angularOut})) break;\n\n        // prevent moving in the wrong direction"
+    },
+    {
+      "old": "        drivetrain.leftMotors->move(leftPower);\n        drivetrain.rightMotors->move(rightPower);",
+      "new": "        if (!output->pair(leftPower,rightPower)) break;"
+    }
+  ],
+  "moveToPose": [
+    {
+      "old": "    // take the mutex\n    this->requestMotionStart();\n    // were all motions cancelled?\n    if (!this->motionRunning) return;\n    // if the function is async, run it in a new task\n    if (async) {\n        pros::Task task([&]() { moveToPose(x, y, theta, timeout, params, false); });\n        this->endMotion();\n        pros::delay(10); // delay to give the task time to start\n        return;\n    }",
+      "new": "    auto* output = robot::navigation::active_native_output();\n    if (!output) return; // no authorized worker; no native output\n    if (!output->enter(robot::navigation::Kind::pose, params.maxSpeed, timeout, async)) { output->finish(); return; }\n    this->requestMotionStart(); // exclusive synchronous worker only; no native queue\n    if (!this->motionRunning) {\n        output->reject(robot::navigation::OutputFault::cancelled); output->finish();\n        distTraveled = -1; this->endMotion(); return;\n    }"
+    },
+    {
+      "old": "    if (params.horizontalDrift == 0) params.horizontalDrift = drivetrain.horizontalDrift;",
+      "new": "    if (params.horizontalDrift == 0) params.horizontalDrift = drivetrain.horizontalDrift;\n    if (!output->numbers({params.horizontalDrift}) || params.horizontalDrift <= 0) { output->reject(robot::navigation::OutputFault::numeric); output->finish(); distTraveled=-1; this->endMotion(); return; }"
+    },
+    {
+      "old": "    Pose lastPose = getPose();",
+      "new": "    Pose lastPose = getPose();\n    if (!output->numbers({lastPose.x,lastPose.y,lastPose.theta})) { output->finish(); distTraveled=-1; this->endMotion(); return; }"
+    },
+    {
+      "old": "        const Pose pose = getPose(true, true);",
+      "new": "        const Pose pose = getPose(true, true);\n        if (!output->check() || !output->numbers({pose.x,pose.y,pose.theta})) break;"
+    },
+    {
+      "old": "        const float distTarget = pose.distance(target);",
+      "new": "        const float distTarget = pose.distance(target);\n        if (!output->numbers({distTarget,distTraveled,target.theta})) break;"
+    },
+    {
+      "old": "            params.maxSpeed = fmax(fabs(prevLateralOut), 60);",
+      "new": "            params.maxSpeed = std::min(params.maxSpeed, std::max(std::fabs(prevLateralOut), 60.0F)); // never raise requested cap"
+    },
+    {
+      "old": "        if (close) carrot = target; // settling behavior",
+      "new": "        if (close) carrot = target; // settling behavior\n        if (!output->numbers({carrot.x,carrot.y,carrot.theta})) break;"
+    },
+    {
+      "old": "        // update exit conditions",
+      "new": "        if (!output->numbers({lateralError,angularError})) break;\n\n        // update exit conditions"
+    },
+    {
+      "old": "        float angularOut = angularPID.update(radToDeg(angularError));",
+      "new": "        float angularOut = angularPID.update(radToDeg(angularError));\n        if (!output->numbers({lateralOut,angularOut})) break;"
+    },
+    {
+      "old": "        const float radius = 1 / fabs(getCurvature(pose, carrot));\n        const float maxSlipSpeed(sqrt(params.horizontalDrift * radius * 9.8));",
+      "new": "        if (!output->numbers({lateralOut,angularOut})) break;\n        const float curvature = pose.distance(carrot) == 0 ? 0 : getCurvature(pose, carrot);\n        if (!output->numbers({curvature})) break;\n        const float radius = 1 / fabs(curvature);\n        const float maxSlipSpeed(sqrt(params.horizontalDrift * radius * 9.8));\n        if (std::isnan(maxSlipSpeed)) { output->reject(robot::navigation::OutputFault::numeric); break; }"
+    },
+    {
+      "old": "        // prevent moving in the wrong direction",
+      "new": "        if (!output->numbers({lateralOut,angularOut})) break;\n\n        // prevent moving in the wrong direction"
+    },
+    {
+      "old": "        drivetrain.leftMotors->move(leftPower);\n        drivetrain.rightMotors->move(rightPower);",
+      "new": "        if (!output->pair(leftPower,rightPower)) break;"
+    }
+  ],
+  "turnToHeading": [
+    {
+      "old": "    params.minSpeed = std::abs(params.minSpeed);\n    this->requestMotionStart();\n    // were all motions cancelled?\n    if (!this->motionRunning) return;\n    // if the function is async, run it in a new task\n    if (async) {\n        pros::Task task([&]() { turnToHeading(theta, timeout, params, false); });\n        this->endMotion();\n        pros::delay(10); // delay to give the task time to start\n        return;\n    }",
+      "new": "    auto* output = robot::navigation::active_native_output();\n    if (!output) return; // no authorized worker; no native output\n    if (!output->enter(robot::navigation::Kind::turn, params.maxSpeed, timeout, async)) { output->finish(); return; }\n    this->requestMotionStart(); // exclusive synchronous worker only; no native queue\n    if (!this->motionRunning) {\n        output->reject(robot::navigation::OutputFault::cancelled); output->finish();\n        distTraveled = -1; this->endMotion(); return;\n    }"
+    },
+    {
+      "old": "    float startTheta = getPose().theta;",
+      "new": "    const Pose initial = getPose();\n    if (!output->numbers({initial.x,initial.y,initial.theta})) { output->finish(); distTraveled=-1; this->endMotion(); return; }\n    float startTheta = initial.theta;"
+    },
+    {
+      "old": "        Pose pose = getPose();",
+      "new": "        Pose pose = getPose();\n        if (!output->check() || !output->numbers({pose.x,pose.y,pose.theta})) break;"
+    },
+    {
+      "old": "        if (prevDeltaTheta == std::nullopt) prevDeltaTheta = deltaTheta;",
+      "new": "        if (!output->numbers({rawDeltaTheta,deltaTheta,distTraveled})) break;\n        if (prevDeltaTheta == std::nullopt) prevDeltaTheta = deltaTheta;"
+    },
+    {
+      "old": "        motorPower = angularPID.update(deltaTheta);",
+      "new": "        motorPower = angularPID.update(deltaTheta);\n        if (!output->numbers({motorPower})) break;"
+    },
+    {
+      "old": "        drivetrain.leftMotors->move(motorPower);\n        drivetrain.rightMotors->move(-motorPower);",
+      "new": "        if (!output->pair(motorPower,-motorPower)) break;"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+PASS correct RED1/BLUE2 dry-run; 4 wrong colour/slot attempts rejected; no serial/upload

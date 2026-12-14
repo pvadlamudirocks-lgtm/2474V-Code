@@ -1,0 +1,20 @@
+const fs=require('fs'),assert=require('assert');
+const s=fs.readFileSync('src/robot_runtime.cpp','utf8');
+const recorder=s.slice(s.indexOf('void route_recorder('),s.indexOf('\nvoid ',s.indexOf('void route_recorder(')+5));
+assert(recorder.includes('const bool active = passive ||'));
+assert(recorder.includes('recording_passive!=passive'));
+assert(recorder.includes('PASSIVE_NO_OUTPUT'));
+assert(recorder.includes('calibrationMenu(command,recorder_menu_allowed())'));
+assert(!recorder.includes('const bool valid = odom_ready.load() && mechanisms_ready.load()'));
+assert(!recorder.includes('const bool feedback_valid=odom_ready.load()&&mechanisms_ready.load()'));
+// Static call-site contract complements the host policy/runtime execution tests.
+assert(!/\b(begin_driver|driver_output|recover_driver_output|move_voltage|move_velocity|write_lift|write_toggle|write_claw)\s*\(/.test(recorder));
+const code=recorder.replace(/"(?:\\.|[^"\\])*"/g,'""');
+assert(!/owner\s*=(?!=)/.test(code));
+const keyboard=s.slice(s.indexOf('void route_keyboard_reader('),s.indexOf('void route_recorder('));
+assert(keyboard.includes('read_session==session&&recorder_menu_allowed()'));
+const screen=fs.readFileSync('src/motion_log.cpp','utf8');assert.equal(screen.split('std::strcmp(frame.mode,"PASSIVE CAL")==0').length-1,2);
+const logger=fs.readFileSync('src/pinnacle_logger.cpp','utf8');
+const menu=logger.slice(logger.indexOf('void calibrationMenu('),logger.indexOf('void calibrationTick('));
+assert(!/\b(move_voltage|move_velocity|write_lift|write_toggle|write_claw|begin_driver)\s*\(/.test(menu));
+console.log('PASS actual recorder/menu/dashboard integration contracts; passive path has no actuator/ownership calls; powered/passive sessions separated');

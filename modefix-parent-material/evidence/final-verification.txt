@@ -1,0 +1,1 @@
+PASS original 791-file project/frozen preservation; both compiled source sets, binaries and alliance/slot records verified

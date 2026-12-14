@@ -1,0 +1,90 @@
+#include "simple_auton.hpp"
+#include "telemetry_queue.hpp"
+
+// EDIT THIS FILE for new autonomous routes. No need to touch hardware, driver,
+// PID, odometry or the old preload-specific route validator.
+namespace competition_autons {
+using robot::auton::Routine;
+using robot::auton::Pose;
+enum class Route { diagnostics, auto1, auto2, skills };
+constexpr Route selected = Route::auto1; // VALKYRIE V1 Full
+
+// Replace the start and comments with surveyed route coordinates. Do not use
+// example coordinates on the field. Each route is intentionally inert until
+// its start and movement sequence are actually authored and reviewed.
+constexpr bool auto1_authored=true, auto2_authored=false, skills_authored=false;
+constexpr Pose auto1_start{}, auto2_start{}, skills_start{};
+
+void auto1(Routine& r) {
+    // VALKYRIE AUTO1 V1 - supervised Red practice only; measured endpoint route.
+    // PRELAB AUTO1 GENERATED - stage selection is intentional.
+    // Existing runtime automatically operates Toggle. No route Toggle command.
+    constexpr int stageLimit = 3;
+    constexpr float speed = 65.0f;
+    constexpr int turnSpeed = 65;
+    constexpr double clearance = 366.77; // candidate; physically review held stack clearance
+    constexpr double home = 0.0; // negative authored targets clamped; live guards unchanged
+    constexpr Pose exitStart{0.0f,4.5f,0.0f}; // planned wall clearance, not an R2 mark
+    constexpr Pose preload{14.715f,13.669f,77.70f};
+    constexpr Pose retreat1{4.965f,11.445f,77.32f};
+    constexpr Pose pickup1{15.913f,26.586f,34.29f};
+    constexpr Pose score1{17.652f,20.060f,161.90f};
+    constexpr Pose retreat2{15.756f,25.640f,161.13f};
+    constexpr Pose pickup2{29.977f,17.997f,115.15f};
+    constexpr Pose score2{20.812f,14.797f,257.26f};
+    constexpr Pose finish{28.380f,16.529f,257.37f};
+
+    // Only verify real physical endpoints and clearance stops. No automatic sample replay.
+    const auto check = [&](Pose p){return r.delay(80) && r.verifyPose(p);};
+    const auto approach = [&](Pose p,float lead,unsigned timeout){
+        return r.moveToPose(p.x,p.y,p.heading,timeout,{.lead=lead,.maxSpeed=speed}) && check(p);
+    };
+    const auto retreat = [&](Pose p){
+        return r.moveToPoint(p.x,p.y,1500,{.forwards=false,.maxSpeed=speed}) && check(p);
+    };
+    const auto release = [&](Pose p){
+        return r.liftTo(home,2200) && r.waitForLift() && r.openClaw(p,home) && r.delay(120);
+    };
+    const auto collect = [&](Pose p){
+        return approach(p,0.20f,2200) && r.closeClaw() && r.delay(120);
+    };
+    const auto raiseClear = [&](){return r.liftTo(clearance,2600) && r.waitForLift();};
+    const auto face = [&](float h,unsigned timeout){return r.turnToHeading(h,timeout,{.maxSpeed=turnSpeed}) && r.delay(60);};
+
+    telemetry::printf("AUTO1 V1 PRELOAD START\n");
+    // Start preload gripped at home. Back wall clearance before turning.
+    // Preload already secured before autonomous.
+    if(!r.moveToPoint(exitStart.x,exitStart.y,1200,{.maxSpeed=speed}) || !check(exitStart))return;
+    if(!raiseClear())return;
+    if(!face(58.0f,1100))return;
+    if(!approach(preload,0.25f,2200) || !release(preload) || !retreat(retreat1))return;
+    telemetry::printf("AUTO1 V1 PRELOAD RETREAT COMPLETE\n");
+    if(stageLimit==1)return;
+
+    telemetry::printf("AUTO1 V1 STACK1 START\n");
+    if(!collect(pickup1))return;
+    // Lift before rotating a loaded stack; never drag the stack across the field.
+    if(!raiseClear() || !face(score1.heading,1600))return;
+    if(!approach(score1,0.10f,1700) || !release(score1) || !retreat(retreat2))return;
+    telemetry::printf("AUTO1 V1 STACK1 RETREAT COMPLETE\n");
+    if(stageLimit==2)return;
+
+    telemetry::printf("AUTO1 V1 STACK2 START\n");
+    if(!collect(pickup2))return;
+    if(!raiseClear() || !face(score2.heading,1600))return;
+    if(!approach(score2,0.10f,1800) || !release(score2) || !retreat(finish))return;
+    telemetry::printf("AUTO1 V1 FULL RETREAT COMPLETE\n");
+}
+void auto2(Routine& r) { (void)r; /* preload + two wall stacks */ }
+void skills(Routine& r) { (void)r; /* measured matchloader and scoring cycles */ }
+
+bool run() {
+    if(selected==Route::diagnostics)return false;
+    const bool authored=selected==Route::auto1?auto1_authored:selected==Route::auto2?auto2_authored:skills_authored;
+    if(!authored){telemetry::printf("AUTON BLOCK: selected route not authored; no movement\n");return true;}
+    if(selected==Route::auto1)robot::auton::runPractice("AUTO1",auto1_start,15000,auto1);
+    else if(selected==Route::auto2)robot::auton::runPractice("AUTO2",auto2_start,15000,auto2);
+    else robot::auton::runPractice("SKILLS",skills_start,60000,skills);
+    return true;
+}
+}

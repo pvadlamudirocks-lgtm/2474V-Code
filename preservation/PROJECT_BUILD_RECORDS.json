@@ -1,0 +1,403 @@
+[
+  {
+    "project": "2474V-RightPreload-RED-PLUS1-20261212-112224",
+    "source_sha256": "8809bc629b8ad3fc1443dbf35555b5fe4a0fb841cd2d9b9a9bcd8b8918688ea6",
+    "project_metadata_slot": 1,
+    "selection": {
+      "binaries": {
+        "hot.package.bin": "89BE03FFB239192C8A4D186A1FAA8687242752090D441C7428EAE4BBA1BA2392",
+        "cold.package.bin": "FDBA499F9AECE5E94C3CF1E1807F9482ED8495EFF1EA29D2145C9E8B075E14F6"
+      },
+      "signature": "{\"version\":3,\"interface\":2,\"calibration\":0,\"alliance\":1,\"tracking_geometry\":1,\"powered_menu\":0,\"cli\":\"C:\\\\Users\\\\vadla\\\\AppData\\\\Roaming\\\\Code\\\\User\\\\globalStorage\\\\sigbots.pros\\\\install\\\\pros-cli-windows\\\\pros.exe\",\"flags\":\"EXTRA_CXXFLAGS=-DVALKYRIE_AUTON_COMMAND_INTERFACE=2 -DVALKYRIE_PINNACLE_CALIBRATION_MODE=0 -DVALKYRIE_ALLIANCE=1 -DVALKYRIE_TRACKING_GEOMETRY=1 -DVALKYRIE_POWERED_TEST_MENU=0\"}"
+    },
+    "binaries": {
+      "hot.package.bin": "89be03ffb239192c8a4d186a1faa8687242752090d441c7428eae4bba1ba2392",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "8480d1d3ac27326abf90d7bd33eea8d83fd51c7ddb9d3f9d167f9ac6fd23b241",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    },
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "git_dirty": null
+  },
+  {
+    "project": "2474V-Slots12-ModeFix-20261212/RED",
+    "source_sha256": "5a030e52b8278d82a7d32181c721fb4d0e2120921d86232882bed01c6a1b15be",
+    "project_metadata_slot": 1,
+    "selection": {
+      "binaries": {
+        "hot.package.bin": "92A95B38279F458E902A7FCAC607F7CFBF08369C8D5DC2FF1D0A4A629B0A1C7B",
+        "cold.package.bin": "FDBA499F9AECE5E94C3CF1E1807F9482ED8495EFF1EA29D2145C9E8B075E14F6"
+      },
+      "signature": "{\"version\":3,\"interface\":2,\"calibration\":0,\"alliance\":1,\"tracking_geometry\":1,\"powered_menu\":0,\"cli\":\"C:\\\\Users\\\\vadla\\\\AppData\\\\Roaming\\\\Code\\\\User\\\\globalStorage\\\\sigbots.pros\\\\install\\\\pros-cli-windows\\\\pros.exe\",\"flags\":\"EXTRA_CXXFLAGS=-DVALKYRIE_AUTON_COMMAND_INTERFACE=2 -DVALKYRIE_PINNACLE_CALIBRATION_MODE=0 -DVALKYRIE_ALLIANCE=1 -DVALKYRIE_TRACKING_GEOMETRY=1 -DVALKYRIE_POWERED_TEST_MENU=0\"}"
+    },
+    "binaries": {
+      "hot.package.bin": "92a95b38279f458e902a7fcac607f7cfbf08369c8d5dc2ff1d0a4a629b0a1c7b",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "06cea635b693b1a00cdcb9bbc16e985839c409da61ebaffd570e5b5d8064e9b7",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    },
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "git_dirty": null
+  },
+  {
+    "project": "2474V-RightPreload-BLUE-FINAL-20261212-122830",
+    "source_sha256": "8809bc629b8ad3fc1443dbf35555b5fe4a0fb841cd2d9b9a9bcd8b8918688ea6",
+    "project_metadata_slot": 1,
+    "selection": {
+      "binaries": {
+        "hot.package.bin": "9885640636BCC5EED5E4AEBB1AE7CF34B772F2F03F8C7EB523A4FEC24F2535D5",
+        "cold.package.bin": "FDBA499F9AECE5E94C3CF1E1807F9482ED8495EFF1EA29D2145C9E8B075E14F6"
+      },
+      "signature": "{\"version\":3,\"interface\":2,\"calibration\":0,\"alliance\":2,\"tracking_geometry\":1,\"powered_menu\":0,\"cli\":\"C:\\\\Users\\\\vadla\\\\AppData\\\\Roaming\\\\Code\\\\User\\\\globalStorage\\\\sigbots.pros\\\\install\\\\pros-cli-windows\\\\pros.exe\",\"flags\":\"EXTRA_CXXFLAGS=-DVALKYRIE_AUTON_COMMAND_INTERFACE=2 -DVALKYRIE_PINNACLE_CALIBRATION_MODE=0 -DVALKYRIE_ALLIANCE=2 -DVALKYRIE_TRACKING_GEOMETRY=1 -DVALKYRIE_POWERED_TEST_MENU=0\"}"
+    },
+    "binaries": {
+      "hot.package.bin": "9885640636bcc5eed5e4aebb1ae7cf34b772f2f03f8c7eb523a4fec24f2535d5",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "86ffad720756efbfb0caec835db69daab438aaa39c4ec0f478f79c68834e5a80",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    },
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "git_dirty": null
+  },
+  {
+    "project": "2474V-Slots12-ModeFix-20261212/BLUE",
+    "source_sha256": "5a030e52b8278d82a7d32181c721fb4d0e2120921d86232882bed01c6a1b15be",
+    "project_metadata_slot": 2,
+    "selection": {
+      "binaries": {
+        "hot.package.bin": "679E2CCBA30FC27E0F8144CD87E0EE55ADCC0F20E55D9BE5617AA359E0C69695",
+        "cold.package.bin": "FDBA499F9AECE5E94C3CF1E1807F9482ED8495EFF1EA29D2145C9E8B075E14F6"
+      },
+      "signature": "{\"version\":3,\"interface\":2,\"calibration\":0,\"alliance\":2,\"tracking_geometry\":1,\"powered_menu\":0,\"cli\":\"C:\\\\Users\\\\vadla\\\\AppData\\\\Roaming\\\\Code\\\\User\\\\globalStorage\\\\sigbots.pros\\\\install\\\\pros-cli-windows\\\\pros.exe\",\"flags\":\"EXTRA_CXXFLAGS=-DVALKYRIE_AUTON_COMMAND_INTERFACE=2 -DVALKYRIE_PINNACLE_CALIBRATION_MODE=0 -DVALKYRIE_ALLIANCE=2 -DVALKYRIE_TRACKING_GEOMETRY=1 -DVALKYRIE_POWERED_TEST_MENU=0\"}"
+    },
+    "binaries": {
+      "hot.package.bin": "679e2ccba30fc27e0f8144cd87e0ee55adcc0f20e55d9be5617aa359e0c69695",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "2b5ed69cc799aa37f0c42638481c3a1dec6f20ec852b1b6dfd75395d0fa50731",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    },
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "git_dirty": null
+  },
+  {
+    "project": "2474V-RightNeutral-Slot8-NEUTRAL-MATCH15-DUAL-V1-20261212",
+    "source_sha256": "98f37cd26465458f9762c72176ea21e334d9799e769b2497a807c564d57a0020",
+    "project_metadata_slot": 1,
+    "selection": {
+      "binaries": {
+        "hot.package.bin": "217C77E8E3CF5EB3FDDC8512DC96373AC8DC63C54BF9858AB8620DC9CC0065CC",
+        "cold.package.bin": "FDBA499F9AECE5E94C3CF1E1807F9482ED8495EFF1EA29D2145C9E8B075E14F6"
+      },
+      "signature": "{\"version\":3,\"interface\":2,\"calibration\":0,\"alliance\":1,\"tracking_geometry\":1,\"powered_menu\":0,\"cli\":\"C:\\\\Users\\\\vadla\\\\AppData\\\\Roaming\\\\Code\\\\User\\\\globalStorage\\\\sigbots.pros\\\\install\\\\pros-cli-windows\\\\pros.exe\",\"flags\":\"EXTRA_CXXFLAGS=-DVALKYRIE_AUTON_COMMAND_INTERFACE=2 -DVALKYRIE_PINNACLE_CALIBRATION_MODE=0 -DVALKYRIE_ALLIANCE=1 -DVALKYRIE_TRACKING_GEOMETRY=1 -DVALKYRIE_POWERED_TEST_MENU=0\"}"
+    },
+    "binaries": {
+      "hot.package.bin": "217c77e8e3cf5eb3fddc8512dc96373ac8dc63c54bf9858ab8620dc9cc0065cc",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "7ab609e56e9b1d9eb1ed545d3a1fe85158201a85fdae6f19affcd155d96b79da",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    },
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "git_dirty": null
+  },
+  {
+    "project": "2474V-RightStackFull-Slot7-MATCH15-DUAL-20261212",
+    "source_sha256": "7addcaf2251beac25e9c4a86dea20846a61bd20c6abc3720c19db62f705048db",
+    "project_metadata_slot": 1,
+    "selection": {
+      "binaries": {
+        "hot.package.bin": "7B3E111EA7EAB2883D6120F841E263E46173817F672FA25E9A51FFF96FFE0A82",
+        "cold.package.bin": "FDBA499F9AECE5E94C3CF1E1807F9482ED8495EFF1EA29D2145C9E8B075E14F6"
+      },
+      "signature": "{\"version\":3,\"interface\":2,\"calibration\":0,\"alliance\":1,\"tracking_geometry\":1,\"powered_menu\":0,\"cli\":\"C:\\\\Users\\\\vadla\\\\AppData\\\\Roaming\\\\Code\\\\User\\\\globalStorage\\\\sigbots.pros\\\\install\\\\pros-cli-windows\\\\pros.exe\",\"flags\":\"EXTRA_CXXFLAGS=-DVALKYRIE_AUTON_COMMAND_INTERFACE=2 -DVALKYRIE_PINNACLE_CALIBRATION_MODE=0 -DVALKYRIE_ALLIANCE=1 -DVALKYRIE_TRACKING_GEOMETRY=1 -DVALKYRIE_POWERED_TEST_MENU=0\"}"
+    },
+    "binaries": {
+      "hot.package.bin": "7b3e111ea7eab2883d6120f841e263e46173817f672fa25e9a51fff96ffe0a82",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "0dbf435720e7152470b56e049fbebb2858ab90276160ee79a3eaaed8fd08031c",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    },
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "git_dirty": null
+  },
+  {
+    "project": "2474V-Right-RED-20261212-103229",
+    "source_sha256": "2494c1615ef1dd14f1693fa46ca16011540bfca769e987c34d7589fec974448a",
+    "project_metadata_slot": 1,
+    "selection": {
+      "binaries": {
+        "hot.package.bin": "CD955C51DB6C558D936AE780604DF142DCE4F934C553A93329ABD1C86E220DAC",
+        "cold.package.bin": "FDBA499F9AECE5E94C3CF1E1807F9482ED8495EFF1EA29D2145C9E8B075E14F6"
+      },
+      "signature": "{\"version\":3,\"interface\":2,\"calibration\":0,\"alliance\":1,\"tracking_geometry\":1,\"powered_menu\":0,\"cli\":\"C:\\\\Users\\\\vadla\\\\AppData\\\\Roaming\\\\Code\\\\User\\\\globalStorage\\\\sigbots.pros\\\\install\\\\pros-cli-windows\\\\pros.exe\",\"flags\":\"EXTRA_CXXFLAGS=-DVALKYRIE_AUTON_COMMAND_INTERFACE=2 -DVALKYRIE_PINNACLE_CALIBRATION_MODE=0 -DVALKYRIE_ALLIANCE=1 -DVALKYRIE_TRACKING_GEOMETRY=1 -DVALKYRIE_POWERED_TEST_MENU=0\"}"
+    },
+    "binaries": {
+      "hot.package.bin": "cd955c51db6c558d936ae780604df142dce4f934c553a93329abd1c86e220dac",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "a81da35417bbc8a0ae5e4bf55b1a1c227361d986cb990cff249c020757fd36c1",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    },
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "git_dirty": null
+  },
+  {
+    "project": "2474V-RightStack-Slot7-20261212",
+    "source_sha256": "8162298bd1f99269b70626f6e76ae0ac8df6f8aac33f429c4d272b9c23728da5",
+    "project_metadata_slot": 1,
+    "selection": {
+      "binaries": {
+        "hot.package.bin": "7F52F1B19BC98442B40593277CF60EAB0330108E4D210EF51FCC6043BF655312",
+        "cold.package.bin": "FDBA499F9AECE5E94C3CF1E1807F9482ED8495EFF1EA29D2145C9E8B075E14F6"
+      },
+      "signature": "{\"version\":3,\"interface\":2,\"calibration\":0,\"alliance\":1,\"tracking_geometry\":1,\"powered_menu\":0,\"cli\":\"C:\\\\Users\\\\vadla\\\\AppData\\\\Roaming\\\\Code\\\\User\\\\globalStorage\\\\sigbots.pros\\\\install\\\\pros-cli-windows\\\\pros.exe\",\"flags\":\"EXTRA_CXXFLAGS=-DVALKYRIE_AUTON_COMMAND_INTERFACE=2 -DVALKYRIE_PINNACLE_CALIBRATION_MODE=0 -DVALKYRIE_ALLIANCE=1 -DVALKYRIE_TRACKING_GEOMETRY=1 -DVALKYRIE_POWERED_TEST_MENU=0\"}"
+    },
+    "binaries": {
+      "hot.package.bin": "7f52f1b19bc98442b40593277cf60eab0330108e4d210ef51fcc6043bf655312",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "d4b433faa5f93338accd806cabe85da3a8579047e9b9a78f78f3fb3b25a8779a",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    },
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "git_dirty": null
+  },
+  {
+    "project": "2474V-Match-Profiles",
+    "source_sha256": "e5e6e53d18f387b834abee2655463498c0eae34ab12ff4f284d064fffacbfe30",
+    "project_metadata_slot": 3,
+    "selection": {
+      "binaries": {
+        "hot.package.bin": "EF0705293F518CB23FED00380F6EFEF918EF6ADCA576BDF7D6CD1391A7D315F5",
+        "cold.package.bin": "FDBA499F9AECE5E94C3CF1E1807F9482ED8495EFF1EA29D2145C9E8B075E14F6"
+      },
+      "signature": "{\"version\":3,\"interface\":2,\"calibration\":0,\"alliance\":1,\"tracking_geometry\":1,\"powered_menu\":0,\"cli\":\"C:\\\\Users\\\\vadla\\\\AppData\\\\Roaming\\\\Code\\\\User\\\\globalStorage\\\\sigbots.pros\\\\install\\\\pros-cli-windows\\\\pros.exe\",\"flags\":\"EXTRA_CXXFLAGS=-DVALKYRIE_AUTON_COMMAND_INTERFACE=2 -DVALKYRIE_PINNACLE_CALIBRATION_MODE=0 -DVALKYRIE_ALLIANCE=1 -DVALKYRIE_TRACKING_GEOMETRY=1 -DVALKYRIE_POWERED_TEST_MENU=0\"}"
+    },
+    "binaries": {
+      "hot.package.bin": "ef0705293f518cb23fed00380f6efef918ef6adca576bdf7d6cd1391a7d315f5",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "31a85e4e25f89aa92a25198549e80de05c84cdb0b0ac23118710d0040eb4fac9",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    },
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "git_dirty": null
+  },
+  {
+    "project": "2474V-LemLib-2E",
+    "source_sha256": "28e89eed93c2085ac5e9a16af87f445ec4a46e18715cf3e6a5f215eabbeeb63a",
+    "project_metadata_slot": 3,
+    "selection": {
+      "binaries": {
+        "hot.package.bin": "87CC86C3A942E85A25D33573CECC6513E819195536304ED58A876343BF35DC03",
+        "cold.package.bin": "FDBA499F9AECE5E94C3CF1E1807F9482ED8495EFF1EA29D2145C9E8B075E14F6"
+      },
+      "signature": "{\"version\":3,\"interface\":2,\"calibration\":0,\"alliance\":1,\"tracking_geometry\":1,\"powered_menu\":0,\"cli\":\"C:\\\\Users\\\\vadla\\\\AppData\\\\Roaming\\\\Code\\\\User\\\\globalStorage\\\\sigbots.pros\\\\install\\\\pros-cli-windows\\\\pros.exe\",\"flags\":\"EXTRA_CXXFLAGS=-DVALKYRIE_AUTON_COMMAND_INTERFACE=2 -DVALKYRIE_PINNACLE_CALIBRATION_MODE=0 -DVALKYRIE_ALLIANCE=1 -DVALKYRIE_TRACKING_GEOMETRY=1 -DVALKYRIE_POWERED_TEST_MENU=0\"}"
+    },
+    "binaries": {
+      "hot.package.bin": "87cc86c3a942e85a25d33573cecc6513e819195536304ed58a876343bf35dc03",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "97ed4be85a911a43366fa0b6bac8402359063716564240174432e4f647c78e67",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    },
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "git_head": "a089a41e4484e2c6c2f91ec6d539a32005cc82be",
+    "git_branch": "override-software-ready-2026-12-07",
+    "git_dirty": true
+  },
+  {
+    "project": "2474V-Driver-Skills",
+    "source_sha256": "5e0e12871f0ca852159dd20bce13842fac0c3104cd031021bf5ad5d7ab382320",
+    "project_metadata_slot": 3,
+    "selection": {
+      "binaries": {
+        "hot.package.bin": "4E0F213E675772DD2C91FFABE161F5EACF6927874D240734A730ED85984FBCD4",
+        "cold.package.bin": "FDBA499F9AECE5E94C3CF1E1807F9482ED8495EFF1EA29D2145C9E8B075E14F6"
+      },
+      "signature": "{\"version\":3,\"interface\":2,\"calibration\":0,\"alliance\":1,\"tracking_geometry\":1,\"powered_menu\":0,\"cli\":\"C:\\\\Users\\\\vadla\\\\AppData\\\\Roaming\\\\Code\\\\User\\\\globalStorage\\\\sigbots.pros\\\\install\\\\pros-cli-windows\\\\pros.exe\",\"flags\":\"EXTRA_CXXFLAGS=-DVALKYRIE_AUTON_COMMAND_INTERFACE=2 -DVALKYRIE_PINNACLE_CALIBRATION_MODE=0 -DVALKYRIE_ALLIANCE=1 -DVALKYRIE_TRACKING_GEOMETRY=1 -DVALKYRIE_POWERED_TEST_MENU=0\"}"
+    },
+    "binaries": {
+      "hot.package.bin": "4e0f213e675772dd2c91ffabe161f5eacf6927874d240734a730ed85984fbcd4",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "7d124ad218d8aeb3aac3991146d9a6e77048789f0663433f0c3fc09cad9aebfc",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    },
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "git_dirty": null
+  },
+  {
+    "project": "2474V-LeftPreload-Final-20261212/RED_BACKUP_20261212-152056",
+    "source_sha256": "d2653c7088c2c6b5bf8f4c9009ba3d4cc1a77e95b9bca9660ab0c050e6f44128",
+    "project_metadata_slot": 1,
+    "selection": {
+      "binaries": {
+        "hot.package.bin": "D0F36258D12D3852191388CE26282C881A12B84379FDD7E09702AB75E21CF58F",
+        "cold.package.bin": "FDBA499F9AECE5E94C3CF1E1807F9482ED8495EFF1EA29D2145C9E8B075E14F6"
+      },
+      "signature": "{\"version\":3,\"interface\":2,\"calibration\":0,\"alliance\":1,\"tracking_geometry\":1,\"powered_menu\":0,\"cli\":\"C:\\\\Users\\\\vadla\\\\AppData\\\\Roaming\\\\Code\\\\User\\\\globalStorage\\\\sigbots.pros\\\\install\\\\pros-cli-windows\\\\pros.exe\",\"flags\":\"EXTRA_CXXFLAGS=-DVALKYRIE_AUTON_COMMAND_INTERFACE=2 -DVALKYRIE_PINNACLE_CALIBRATION_MODE=0 -DVALKYRIE_ALLIANCE=1 -DVALKYRIE_TRACKING_GEOMETRY=1 -DVALKYRIE_POWERED_TEST_MENU=0\"}"
+    },
+    "binaries": {
+      "hot.package.bin": "d0f36258d12d3852191388ce26282c881a12b84379fdd7e09702ab75e21cf58f",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "174dafddae9a3ab5a89175c87e1bfcfe6ac2725c2bbafb7d9347e08fe65901aa",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    },
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "git_dirty": null
+  },
+  {
+    "project": "2474V-LeftPreload-Final-20261212/RED",
+    "source_sha256": "d2653c7088c2c6b5bf8f4c9009ba3d4cc1a77e95b9bca9660ab0c050e6f44128",
+    "project_metadata_slot": 1,
+    "selection": {
+      "binaries": {
+        "hot.package.bin": "A0AFD5A8749C45E2608C24CF184D806477F71086F9FEA5F317ABE35CD9A0C387",
+        "cold.package.bin": "FDBA499F9AECE5E94C3CF1E1807F9482ED8495EFF1EA29D2145C9E8B075E14F6"
+      },
+      "signature": "{\"version\":3,\"interface\":2,\"calibration\":0,\"alliance\":1,\"tracking_geometry\":1,\"powered_menu\":0,\"cli\":\"C:\\\\Users\\\\vadla\\\\AppData\\\\Roaming\\\\Code\\\\User\\\\globalStorage\\\\sigbots.pros\\\\install\\\\pros-cli-windows\\\\pros.exe\",\"flags\":\"EXTRA_CXXFLAGS=-DVALKYRIE_AUTON_COMMAND_INTERFACE=2 -DVALKYRIE_PINNACLE_CALIBRATION_MODE=0 -DVALKYRIE_ALLIANCE=1 -DVALKYRIE_TRACKING_GEOMETRY=1 -DVALKYRIE_POWERED_TEST_MENU=0\"}"
+    },
+    "binaries": {
+      "hot.package.bin": "a0afd5a8749c45e2608c24cf184d806477f71086f9fea5f317abe35cd9a0c387",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "4c5645c1c9447adfdaf7254d908e977c1984c68b70e37d9c2e52336b5e147481",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    },
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "git_dirty": null
+  },
+  {
+    "project": "2474V-LeftPreload-Final-20261212/BLUE",
+    "source_sha256": "d2653c7088c2c6b5bf8f4c9009ba3d4cc1a77e95b9bca9660ab0c050e6f44128",
+    "project_metadata_slot": 2,
+    "selection": {
+      "binaries": {
+        "hot.package.bin": "7C6E7347192B77505BB5A175E58316378AEEAE9CA32CA2C4047048DF63C35033",
+        "cold.package.bin": "FDBA499F9AECE5E94C3CF1E1807F9482ED8495EFF1EA29D2145C9E8B075E14F6"
+      },
+      "signature": "{\"version\":3,\"interface\":2,\"calibration\":0,\"alliance\":2,\"tracking_geometry\":1,\"powered_menu\":0,\"cli\":\"C:\\\\Users\\\\vadla\\\\AppData\\\\Roaming\\\\Code\\\\User\\\\globalStorage\\\\sigbots.pros\\\\install\\\\pros-cli-windows\\\\pros.exe\",\"flags\":\"EXTRA_CXXFLAGS=-DVALKYRIE_AUTON_COMMAND_INTERFACE=2 -DVALKYRIE_PINNACLE_CALIBRATION_MODE=0 -DVALKYRIE_ALLIANCE=2 -DVALKYRIE_TRACKING_GEOMETRY=1 -DVALKYRIE_POWERED_TEST_MENU=0\"}"
+    },
+    "binaries": {
+      "hot.package.bin": "7c6e7347192b77505bb5a175e58316378aeeae9ca32ca2c4047048df63c35033",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "70c622a369ff1fa9b8b2872d507d45554d5094ce45360ef23832991d689e7e58",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    },
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "git_dirty": null
+  },
+  {
+    "project": "2474V-Competition-Final",
+    "source_sha256": "ad84829a90314974f59eb50fa2ff1aa3b32e9d3612812ccc73058cfabac9345c",
+    "project_metadata_slot": 3,
+    "selection": {
+      "binaries": {
+        "hot.package.bin": "339DA7C61EB2FAE3131A97A1F624CD08AD6A502DED5FF7344F392D2FE8BD07C1",
+        "cold.package.bin": "FDBA499F9AECE5E94C3CF1E1807F9482ED8495EFF1EA29D2145C9E8B075E14F6"
+      },
+      "signature": "{\"version\":3,\"interface\":2,\"calibration\":0,\"alliance\":1,\"tracking_geometry\":1,\"powered_menu\":0,\"cli\":\"C:\\\\Users\\\\vadla\\\\AppData\\\\Roaming\\\\Code\\\\User\\\\globalStorage\\\\sigbots.pros\\\\install\\\\pros-cli-windows\\\\pros.exe\",\"flags\":\"EXTRA_CXXFLAGS=-DVALKYRIE_AUTON_COMMAND_INTERFACE=2 -DVALKYRIE_PINNACLE_CALIBRATION_MODE=0 -DVALKYRIE_ALLIANCE=1 -DVALKYRIE_TRACKING_GEOMETRY=1 -DVALKYRIE_POWERED_TEST_MENU=0\"}"
+    },
+    "binaries": {
+      "hot.package.bin": "339da7c61eb2fae3131a97a1f624cd08ad6a502ded5ff7344f392d2fe8bd07c1",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "fadf56100be1fd32f120e3bd1448dd7cf7e68a459086e183c0912b2e76eb453c",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    },
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "git_dirty": null
+  },
+  {
+    "project": "2474V-Competition-EXP-SLOT8",
+    "source_sha256": "0b8eb760d668dec8beb252c7a544eb39822fbd6527afc975a7a1b7d6dd3f7562",
+    "project_metadata_slot": 8,
+    "selection": {
+      "signature": "{\"version\":5,\"interface\":2,\"calibration\":0,\"alliance\":1,\"tracking_geometry\":1,\"powered_menu\":0,\"competition_profile\":0,\"preload_variant\":1,\"cli\":\"C:\\\\Users\\\\vadla\\\\AppData\\\\Roaming\\\\Code\\\\User\\\\globalStorage\\\\sigbots.pros\\\\install\\\\pros-cli-windows\\\\pros.exe\",\"flags\":\"EXTRA_CXXFLAGS=-DVALKYRIE_AUTON_COMMAND_INTERFACE=2 -DVALKYRIE_PINNACLE_CALIBRATION_MODE=0 -DVALKYRIE_ALLIANCE=1 -DVALKYRIE_TRACKING_GEOMETRY=1 -DVALKYRIE_POWERED_TEST_MENU=0 -DVALKYRIE_COMPETITION_PROFILE=0 -DVALKYRIE_PRELOAD_VARIANT=1\"}",
+      "binaries": {
+        "hot.package.bin": "292A24ACF3B65CB722046E0500F819630EE5CBD73839EBF6F89563FBA300E89D",
+        "cold.package.bin": "FDBA499F9AECE5E94C3CF1E1807F9482ED8495EFF1EA29D2145C9E8B075E14F6"
+      }
+    },
+    "binaries": {
+      "hot.package.bin": "292a24acf3b65cb722046e0500f819630ee5cbd73839ebf6f89563fba300e89d",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "b07a224a0db6e88b65d98b4c14cde4c95817068d84246d918131156abec19f21",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    },
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "git_head": "6c977aefd4aa63605ff065aaf7db20285e0816cc",
+    "git_branch": "slot8-batch2b-continuous-20261212",
+    "git_dirty": false
+  },
+  {
+    "project": "skills18-archive",
+    "source_sha256": "3a4cfc7b62530fd49b99bfc59e512e621e384a7858483ebd8d1d918602a8962d",
+    "project_metadata_slot": 3,
+    "selection": null,
+    "binaries": {},
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "git_dirty": null
+  }
+]

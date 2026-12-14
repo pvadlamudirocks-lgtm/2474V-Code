@@ -1,0 +1,3 @@
+Confirmed BOTH installed builds came from Competition-Final, not Match-Profiles. The791-file original matches its frozen recovery copy and remains untouched.
+Original ZIP preserves all source and existing local compiled binaries (last local build RED). No Brain flash read was performed: exact original onboard BLUE image not independently verified. Original shared source and confirmed Alliance2 flags are preserved for rollback rebuilding.
+New independent RED/BLUE projects compiled/tested; no upload executed. See REPORT.md.

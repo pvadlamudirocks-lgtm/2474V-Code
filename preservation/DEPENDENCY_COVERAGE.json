@@ -1,0 +1,846 @@
+[
+  {
+    "project": "2474V-RightPreload-RED-PLUS1-20261212-112224",
+    "template": "LemLib",
+    "version": "0.5.6",
+    "declared_files": 29,
+    "missing": [
+      "include/lemlib/README.md",
+      "include/lemlib/VERSION",
+      "include/lemlib/LICENSE",
+      "static/example.txt"
+    ],
+    "missing_details": [
+      {
+        "path": "include/lemlib/README.md",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/VERSION",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/LICENSE",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "static/example.txt",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      }
+    ]
+  },
+  {
+    "project": "2474V-RightPreload-RED-PLUS1-20261212-112224",
+    "template": "kernel",
+    "version": "4.2.1",
+    "declared_files": 48,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-RightPreload-RED-PLUS1-20261212-112224",
+    "template": "liblvgl",
+    "version": "9.2.0",
+    "declared_files": 496,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-Slots12-ModeFix-20261212__RED",
+    "template": "LemLib",
+    "version": "0.5.6",
+    "declared_files": 29,
+    "missing": [
+      "include/lemlib/README.md",
+      "include/lemlib/VERSION",
+      "include/lemlib/LICENSE",
+      "static/example.txt"
+    ],
+    "missing_details": [
+      {
+        "path": "include/lemlib/README.md",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/VERSION",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/LICENSE",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "static/example.txt",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      }
+    ]
+  },
+  {
+    "project": "2474V-Slots12-ModeFix-20261212__RED",
+    "template": "kernel",
+    "version": "4.2.1",
+    "declared_files": 48,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-Slots12-ModeFix-20261212__RED",
+    "template": "liblvgl",
+    "version": "9.2.0",
+    "declared_files": 496,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-RightPreload-BLUE-FINAL-20261212-122830",
+    "template": "LemLib",
+    "version": "0.5.6",
+    "declared_files": 29,
+    "missing": [
+      "include/lemlib/README.md",
+      "include/lemlib/VERSION",
+      "include/lemlib/LICENSE",
+      "static/example.txt"
+    ],
+    "missing_details": [
+      {
+        "path": "include/lemlib/README.md",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/VERSION",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/LICENSE",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "static/example.txt",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      }
+    ]
+  },
+  {
+    "project": "2474V-RightPreload-BLUE-FINAL-20261212-122830",
+    "template": "kernel",
+    "version": "4.2.1",
+    "declared_files": 48,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-RightPreload-BLUE-FINAL-20261212-122830",
+    "template": "liblvgl",
+    "version": "9.2.0",
+    "declared_files": 496,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-Slots12-ModeFix-20261212__BLUE",
+    "template": "LemLib",
+    "version": "0.5.6",
+    "declared_files": 29,
+    "missing": [
+      "include/lemlib/README.md",
+      "include/lemlib/VERSION",
+      "include/lemlib/LICENSE",
+      "static/example.txt"
+    ],
+    "missing_details": [
+      {
+        "path": "include/lemlib/README.md",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/VERSION",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/LICENSE",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "static/example.txt",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      }
+    ]
+  },
+  {
+    "project": "2474V-Slots12-ModeFix-20261212__BLUE",
+    "template": "kernel",
+    "version": "4.2.1",
+    "declared_files": 48,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-Slots12-ModeFix-20261212__BLUE",
+    "template": "liblvgl",
+    "version": "9.2.0",
+    "declared_files": 496,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-RightNeutral-Slot8-NEUTRAL-MATCH15-DUAL-V1-20261212",
+    "template": "LemLib",
+    "version": "0.5.6",
+    "declared_files": 29,
+    "missing": [
+      "include/lemlib/README.md",
+      "include/lemlib/VERSION",
+      "include/lemlib/LICENSE",
+      "static/example.txt"
+    ],
+    "missing_details": [
+      {
+        "path": "include/lemlib/README.md",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/VERSION",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/LICENSE",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "static/example.txt",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      }
+    ]
+  },
+  {
+    "project": "2474V-RightNeutral-Slot8-NEUTRAL-MATCH15-DUAL-V1-20261212",
+    "template": "kernel",
+    "version": "4.2.1",
+    "declared_files": 48,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-RightNeutral-Slot8-NEUTRAL-MATCH15-DUAL-V1-20261212",
+    "template": "liblvgl",
+    "version": "9.2.0",
+    "declared_files": 496,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-RightStackFull-Slot7-MATCH15-DUAL-20261212",
+    "template": "LemLib",
+    "version": "0.5.6",
+    "declared_files": 29,
+    "missing": [
+      "include/lemlib/README.md",
+      "include/lemlib/VERSION",
+      "include/lemlib/LICENSE",
+      "static/example.txt"
+    ],
+    "missing_details": [
+      {
+        "path": "include/lemlib/README.md",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/VERSION",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/LICENSE",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "static/example.txt",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      }
+    ]
+  },
+  {
+    "project": "2474V-RightStackFull-Slot7-MATCH15-DUAL-20261212",
+    "template": "kernel",
+    "version": "4.2.1",
+    "declared_files": 48,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-RightStackFull-Slot7-MATCH15-DUAL-20261212",
+    "template": "liblvgl",
+    "version": "9.2.0",
+    "declared_files": 496,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-Right-RED-20261212-103229",
+    "template": "LemLib",
+    "version": "0.5.6",
+    "declared_files": 29,
+    "missing": [
+      "include/lemlib/README.md",
+      "include/lemlib/VERSION",
+      "include/lemlib/LICENSE",
+      "static/example.txt"
+    ],
+    "missing_details": [
+      {
+        "path": "include/lemlib/README.md",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/VERSION",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/LICENSE",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "static/example.txt",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      }
+    ]
+  },
+  {
+    "project": "2474V-Right-RED-20261212-103229",
+    "template": "kernel",
+    "version": "4.2.1",
+    "declared_files": 48,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-Right-RED-20261212-103229",
+    "template": "liblvgl",
+    "version": "9.2.0",
+    "declared_files": 496,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-RightStack-Slot7-20261212",
+    "template": "LemLib",
+    "version": "0.5.6",
+    "declared_files": 29,
+    "missing": [
+      "include/lemlib/README.md",
+      "include/lemlib/VERSION",
+      "include/lemlib/LICENSE",
+      "static/example.txt"
+    ],
+    "missing_details": [
+      {
+        "path": "include/lemlib/README.md",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/VERSION",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/LICENSE",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "static/example.txt",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      }
+    ]
+  },
+  {
+    "project": "2474V-RightStack-Slot7-20261212",
+    "template": "kernel",
+    "version": "4.2.1",
+    "declared_files": 48,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-RightStack-Slot7-20261212",
+    "template": "liblvgl",
+    "version": "9.2.0",
+    "declared_files": 496,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-Match-Profiles",
+    "template": "LemLib",
+    "version": "0.5.6",
+    "declared_files": 29,
+    "missing": [
+      "include/lemlib/README.md",
+      "include/lemlib/VERSION",
+      "include/lemlib/LICENSE",
+      "static/example.txt"
+    ],
+    "missing_details": [
+      {
+        "path": "include/lemlib/README.md",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/VERSION",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/LICENSE",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "static/example.txt",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      }
+    ]
+  },
+  {
+    "project": "2474V-Match-Profiles",
+    "template": "kernel",
+    "version": "4.2.1",
+    "declared_files": 48,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-Match-Profiles",
+    "template": "liblvgl",
+    "version": "9.2.0",
+    "declared_files": 496,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-LemLib-2E",
+    "template": "LemLib",
+    "version": "0.5.6",
+    "declared_files": 29,
+    "missing": [
+      "include/lemlib/README.md",
+      "include/lemlib/VERSION",
+      "include/lemlib/LICENSE"
+    ],
+    "missing_details": [
+      {
+        "path": "include/lemlib/README.md",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/VERSION",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/LICENSE",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      }
+    ]
+  },
+  {
+    "project": "2474V-LemLib-2E",
+    "template": "kernel",
+    "version": "4.2.1",
+    "declared_files": 48,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-LemLib-2E",
+    "template": "liblvgl",
+    "version": "9.2.0",
+    "declared_files": 496,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-Driver-Skills",
+    "template": "LemLib",
+    "version": "0.5.6",
+    "declared_files": 29,
+    "missing": [
+      "include/lemlib/README.md",
+      "include/lemlib/VERSION",
+      "include/lemlib/LICENSE",
+      "static/example.txt"
+    ],
+    "missing_details": [
+      {
+        "path": "include/lemlib/README.md",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/VERSION",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/LICENSE",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "static/example.txt",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      }
+    ]
+  },
+  {
+    "project": "2474V-Driver-Skills",
+    "template": "kernel",
+    "version": "4.2.1",
+    "declared_files": 48,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-Driver-Skills",
+    "template": "liblvgl",
+    "version": "9.2.0",
+    "declared_files": 496,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-LeftPreload-Final-20261212__RED_BACKUP_20261212-152056",
+    "template": "LemLib",
+    "version": "0.5.6",
+    "declared_files": 29,
+    "missing": [
+      "include/lemlib/README.md",
+      "include/lemlib/VERSION",
+      "include/lemlib/LICENSE",
+      "static/example.txt"
+    ],
+    "missing_details": [
+      {
+        "path": "include/lemlib/README.md",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/VERSION",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/LICENSE",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "static/example.txt",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      }
+    ]
+  },
+  {
+    "project": "2474V-LeftPreload-Final-20261212__RED_BACKUP_20261212-152056",
+    "template": "kernel",
+    "version": "4.2.1",
+    "declared_files": 48,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-LeftPreload-Final-20261212__RED_BACKUP_20261212-152056",
+    "template": "liblvgl",
+    "version": "9.2.0",
+    "declared_files": 496,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-LeftPreload-Final-20261212__RED",
+    "template": "LemLib",
+    "version": "0.5.6",
+    "declared_files": 29,
+    "missing": [
+      "include/lemlib/README.md",
+      "include/lemlib/VERSION",
+      "include/lemlib/LICENSE",
+      "static/example.txt"
+    ],
+    "missing_details": [
+      {
+        "path": "include/lemlib/README.md",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/VERSION",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/LICENSE",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "static/example.txt",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      }
+    ]
+  },
+  {
+    "project": "2474V-LeftPreload-Final-20261212__RED",
+    "template": "kernel",
+    "version": "4.2.1",
+    "declared_files": 48,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-LeftPreload-Final-20261212__RED",
+    "template": "liblvgl",
+    "version": "9.2.0",
+    "declared_files": 496,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-LeftPreload-Final-20261212__BLUE",
+    "template": "LemLib",
+    "version": "0.5.6",
+    "declared_files": 29,
+    "missing": [
+      "include/lemlib/README.md",
+      "include/lemlib/VERSION",
+      "include/lemlib/LICENSE",
+      "static/example.txt"
+    ],
+    "missing_details": [
+      {
+        "path": "include/lemlib/README.md",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/VERSION",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/LICENSE",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "static/example.txt",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      }
+    ]
+  },
+  {
+    "project": "2474V-LeftPreload-Final-20261212__BLUE",
+    "template": "kernel",
+    "version": "4.2.1",
+    "declared_files": 48,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-LeftPreload-Final-20261212__BLUE",
+    "template": "liblvgl",
+    "version": "9.2.0",
+    "declared_files": 496,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-Competition-Final",
+    "template": "LemLib",
+    "version": "0.5.6",
+    "declared_files": 29,
+    "missing": [
+      "include/lemlib/README.md",
+      "include/lemlib/VERSION",
+      "include/lemlib/LICENSE",
+      "static/example.txt"
+    ],
+    "missing_details": [
+      {
+        "path": "include/lemlib/README.md",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/VERSION",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/LICENSE",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "static/example.txt",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      }
+    ]
+  },
+  {
+    "project": "2474V-Competition-Final",
+    "template": "kernel",
+    "version": "4.2.1",
+    "declared_files": 48,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-Competition-Final",
+    "template": "liblvgl",
+    "version": "9.2.0",
+    "declared_files": 496,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-Competition-EXP-SLOT8",
+    "template": "LemLib",
+    "version": "0.5.6",
+    "declared_files": 29,
+    "missing": [
+      "include/lemlib/README.md",
+      "include/lemlib/VERSION",
+      "include/lemlib/LICENSE",
+      "static/example.txt"
+    ],
+    "missing_details": [
+      {
+        "path": "include/lemlib/README.md",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/VERSION",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/LICENSE",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "static/example.txt",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      }
+    ]
+  },
+  {
+    "project": "2474V-Competition-EXP-SLOT8",
+    "template": "kernel",
+    "version": "4.2.1",
+    "declared_files": 48,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "2474V-Competition-EXP-SLOT8",
+    "template": "liblvgl",
+    "version": "9.2.0",
+    "declared_files": 496,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "skills18-archive",
+    "template": "LemLib",
+    "version": "0.5.6",
+    "declared_files": 29,
+    "missing": [
+      "include/lemlib/README.md",
+      "include/lemlib/VERSION",
+      "include/lemlib/LICENSE",
+      "static/example.txt"
+    ],
+    "missing_details": [
+      {
+        "path": "include/lemlib/README.md",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/VERSION",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "include/lemlib/LICENSE",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      },
+      {
+        "path": "static/example.txt",
+        "present_in_original": false,
+        "classification": "Already-absent template documentation/example; not a compiled input"
+      }
+    ]
+  },
+  {
+    "project": "skills18-archive",
+    "template": "kernel",
+    "version": "4.2.1",
+    "declared_files": 48,
+    "missing": [],
+    "missing_details": []
+  },
+  {
+    "project": "skills18-archive",
+    "template": "liblvgl",
+    "version": "9.2.0",
+    "declared_files": 496,
+    "missing": [],
+    "missing_details": []
+  }
+]

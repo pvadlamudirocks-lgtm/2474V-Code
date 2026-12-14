@@ -1,0 +1,36 @@
+{
+  "interface9_build": "PASS",
+  "build_exit": 0,
+  "focused_tests": "PASS",
+  "motor_passive_rapid_tests": "PASS",
+  "runtime_changes": [
+    {
+      "file": "src/motion_log.cpp",
+      "status": "modified",
+      "before": "39020119F61DC0398AA1A4AE361EF1303F90715086B609100BC6880AEACECC27",
+      "after": "51EA53F891D2DE397419A0BF1FABF5C4003C353BB557A7EE81E0BE54073443ED"
+    },
+    {
+      "file": "src/robot_runtime.cpp",
+      "status": "modified",
+      "before": "B638BC748D8B82A5A4A666FA962CB4AE1DD4C22B0500D0B23E33382CB0FC6C04",
+      "after": "6A0DF0F2B2ABE1A06C9CDA973CFC80EC0BB2D22EA22AA31183BCC8CA83C437A1"
+    },
+    {
+      "file": "include/recorder_access.hpp",
+      "status": "new",
+      "before": "",
+      "after": "A8A3896D234BB15F1B5E31417AA1B4FCFA9DDC360C4E4A796D892D661DB9146A"
+    }
+  ],
+  "unchanged_baseline_source_headers": 639,
+  "backup_files": 1069,
+  "backup_source_sha_verified": true,
+  "original_reference_files_unchanged": 423,
+  "built_source_files": 642,
+  "current_build_source_and_binary_match": true,
+  "powered_driving_with_fault2_restored": false,
+  "passive_recorder_implemented": true,
+  "electrical_masks_bypassed": false,
+  "uploaded": false
+}

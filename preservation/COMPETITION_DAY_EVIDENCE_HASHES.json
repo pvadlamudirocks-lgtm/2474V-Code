@@ -1,0 +1,87 @@
+[
+  {
+    "name": "2474V_RIGHT_NEUTRAL_GOAL_RECORDING_20261212-134034.txt",
+    "bytes": 167712,
+    "sha256": "2ead8785a3ae0131360ae2d0b0644ea04466a0ac37d8434cf374bcd11ad6e1fa"
+  },
+  {
+    "name": "2474V_RIGHT_PRELOAD_PLUS1_20261212-112333.txt",
+    "bytes": 208996,
+    "sha256": "aa360051b9c5c40992f582143466fdc9b3b8e98df9d4e083d1745e7d51c77637"
+  },
+  {
+    "name": "2474V_RIGHT_PRELOAD_T1_20261212-103424.txt",
+    "bytes": 224970,
+    "sha256": "321d570518e8192356f92e744922ca05d7feddd8622155030449e3b16ef0b4ec"
+  },
+  {
+    "name": "2474V_RIGHT_STACK_FULL_T1_20261212-125519.txt",
+    "bytes": 526,
+    "sha256": "371832558178ad4d87de5be719d8dc4bdcb124dcaa9828fd8f0cbfd7b6aca5cd"
+  },
+  {
+    "name": "2474V_RIGHT_STACK_RECORDING_20261212-124030.txt",
+    "bytes": 10914,
+    "sha256": "a9646768f328b028595905e93d8167dd5f33263d79689587f793cf942cfb682c"
+  },
+  {
+    "name": "2474V_RIGHT_STACK_RECORDING_20261212-124152.txt",
+    "bytes": 161272,
+    "sha256": "7275dbb250f0c90810a3db7d6979634697af1ecc2c6e18e65602d693ef287cab"
+  },
+  {
+    "name": "2474V_RIGHT_STACK_RECORDING_20261212-124306.txt",
+    "bytes": 1130,
+    "sha256": "c122a4093110c0927f803ca2918977be45cdfb64a6685c0ec6211ac9b41ba099"
+  },
+  {
+    "name": "2474V_RIGHT_STACK_RECORDING_20261212-124318.txt",
+    "bytes": 238806,
+    "sha256": "9430f7c9feb0794efed2198d12265d9c0f288dd337322295c0a58937facc8ae3"
+  },
+  {
+    "name": "2474V_SKILLS_18_POINT_20261212-093604.txt",
+    "bytes": 26602,
+    "sha256": "2e0fc98fc2a1f0cd83b6c731332d9f5e62d50f84791ea98e43b0408898c89e3d"
+  },
+  {
+    "name": "2474V_SKILLS_18_POINT_20261212-093710.txt",
+    "bytes": 98414,
+    "sha256": "92daaca21dfdfa71b7f53a2ce97ae21d96f881776eface7822473f5e9d2b8c24"
+  },
+  {
+    "name": "2474V_SKILLS_18_POINT_20261212-093852.txt",
+    "bytes": 354,
+    "sha256": "db22b4a9eb17971b0748890b8aedd0d61cf971fb37832561b5345df1331129bc"
+  },
+  {
+    "name": "2474V_SKILLS_18_POINT_20261212-093912.txt",
+    "bytes": 354,
+    "sha256": "db22b4a9eb17971b0748890b8aedd0d61cf971fb37832561b5345df1331129bc"
+  },
+  {
+    "name": "2474V_SKILLS_18_POINT_20261212-093920.txt",
+    "bytes": 354,
+    "sha256": "db22b4a9eb17971b0748890b8aedd0d61cf971fb37832561b5345df1331129bc"
+  },
+  {
+    "name": "2474V_SKILLS_18_POINT_20261212-093929.txt",
+    "bytes": 994,
+    "sha256": "e5f13b11bb5cbb1c65914e615f2e57c23ad8f36e8123b14e4e213c397de42474"
+  },
+  {
+    "name": "2474V_SKILLS_18_POINT_20261212-094135.txt",
+    "bytes": 75602,
+    "sha256": "4665835f9b8bd697c85b71e8976a529b5d4cc9a714e40166213708e0d3a7536a"
+  },
+  {
+    "name": "2474V_SLOT8_BATCH01_TIMEDRUN_20261212-053107.txt",
+    "bytes": 526,
+    "sha256": "371832558178ad4d87de5be719d8dc4bdcb124dcaa9828fd8f0cbfd7b6aca5cd"
+  },
+  {
+    "name": "Valkyrie_Dec13_Master_Handoff_No_Videos.md",
+    "bytes": 27100,
+    "sha256": "ccbf44984f8c597bd4f43e10e37c26b3b646d2d1ccd97d564d094c29faf76eff"
+  }
+]

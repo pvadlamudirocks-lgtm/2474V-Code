@@ -1,0 +1,64 @@
+{
+  "status": "synthetic_test",
+  "route": "auto1",
+  "field": {
+    "units": "in",
+    "frame": "inside-bottom-left-clockwise-from-y",
+    "width": 140.5,
+    "length": 140.5
+  },
+  "nominal_reference_only": {
+    "inside_metal": 140.5,
+    "inside_portable": 140.4,
+    "R1": [
+      23.11,
+      46.66
+    ],
+    "R2": [
+      46.66,
+      23.11
+    ],
+    "B1": [
+      93.75,
+      117.3
+    ],
+    "B2": [
+      117.3,
+      93.75
+    ],
+    "N0": [
+      70.2,
+      70.2
+    ]
+  },
+  "screen_margin_in": 0,
+  "waypoints": [
+    {
+      "id": "synthetic_start",
+      "kind": "red_dot",
+      "x": 30,
+      "y": 30,
+      "h": 90,
+      "source": "synthetic"
+    },
+    {
+      "id": "synthetic_end",
+      "kind": "center",
+      "x": 70,
+      "y": 50,
+      "h": 180,
+      "source": "synthetic"
+    }
+  ],
+  "obstacles": [
+    {
+      "id": "synthetic_obstacle",
+      "minX": 45,
+      "maxX": 55,
+      "minY": 35,
+      "maxY": 55
+    }
+  ],
+  "p8_calibration": [],
+  "p8_surveys": []
+}

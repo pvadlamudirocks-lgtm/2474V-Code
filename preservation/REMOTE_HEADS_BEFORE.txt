@@ -1,0 +1,16 @@
+08da96235d83d57719d6bae85209801f9b3b350d	refs/heads/Vedant
+33537870f246dcc2ade0bd15f77088234108172e	refs/heads/auton-simplification-audit
+05098e79be9734f0e7dbd8f77db97fc83faef372	refs/heads/ez-pinnacle-resume-2026-12-04
+bf8f7984f09448589ccc67e9e4d6c59a2722ae6d	refs/heads/ez-template-final-checkpoint-2026-11-25
+b536874275c28d97c7489f9a038fb39cda257576	refs/heads/full-system-diagnostic-2026-11-01
+b85a10321113e520e701be8c8a005c98f7e0aed5	refs/heads/geometry-calibration-2026-12-06
+e042282969a7b6606201c83f34c71656db6230fc	refs/heads/geometry-shadow-preload-2026-12-03
+57b6183356c1927f0b8882b8291d8bb3d7f654d5	refs/heads/lemlib-current-checkpoint-2026-11-28
+962ddf60713653ec90fdce4f49212db4fac693e6	refs/heads/main
+c4622a1a0ec8eb2d99ba3d8f962d376e3ebe4e0a	refs/heads/motor-fault-tolerance-2026-12-04
+ac0ea251d6f907d8f0b4aaa54b32e0cd23ab70ce	refs/heads/optical-driver-development-2026-12-03
+340f517b703b3b05cb5d977d69c57219b1386e5a	refs/heads/override-development-prep-2026-12-07
+a089a41e4484e2c6c2f91ec6d539a32005cc82be	refs/heads/override-software-ready-2026-12-07
+e56965ce9fd4b95465fee3c6dffd58c7a16a8a62	refs/heads/pre-geometry-calibration-2026-12-06
+e29e7937fffa923d58bfefc95b786f55c81e5804	refs/heads/preservation-optical-2026-12-03
+82b77ae1fbfc3ee46d071ce33112312876abcd47	refs/heads/startup-recovery-checkpoint-2026-11-06

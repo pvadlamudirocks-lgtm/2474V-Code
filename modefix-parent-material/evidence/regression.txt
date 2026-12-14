@@ -1,0 +1,5 @@
+PASS exact original route/settings/alliance configuration/driver/PID/odometry/firmware preservation in RED and BLUE; actual writers/drain extracted
+PASS session authorization/deadlines/periods 125 checks
+PASS actual native writers/drain: switch+field, A, disable, deadline, stale driver writes, health, write failure, revoked synchronous drain
+PASS actual main dispatch: duplicate callbacks, real boundaries, deadline, disable, field/switch and standalone driver; profile=0
+PASS Slots1/2 mode/timing targeted regressions; no hardware output

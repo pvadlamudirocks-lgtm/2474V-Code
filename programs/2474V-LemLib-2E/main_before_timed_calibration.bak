@@ -1,0 +1,87 @@
+#include "main.h"
+#include "robot_runtime.hpp"
+#include "autons.hpp"
+#include <atomic>
+#include <cstring>
+#include <cstdio>
+#include "chassis.hpp"
+#include <cerrno>
+#include <cstdlib>
+namespace autons {bool scoring_calibration_mode();}
+namespace robot {bool run_standalone_calibration(void (*routine)());}
+namespace {
+// PROS may delete its competition callback task during a mode change. Keep
+// mutex-owning driver and autonomous work in one persistent service instead.
+// The standard callbacks publish the requested mode; hardware checks still use
+// actual competition state on every drive write.
+enum class Mode : unsigned {disabled=0,autonomous=1,driver=2};
+std::atomic<unsigned> request{0};
+void post(Mode mode){
+    unsigned old=request.load();
+    while(!request.compare_exchange_weak(old,((old+4u)&~3u)|static_cast<unsigned>(mode))){}
+}
+// Explicit Y hold from neutral in standalone driver mode, no motion on boot.
+bool wait_for_calibration_start(unsigned expected){
+    std::printf("CALIBRATION PRACTICE READY: clear unloaded field, lift home, sticks neutral; hold Y 500 ms to run; A cancels\n");
+    bool released=false, holding=false;
+    unsigned held_since=0;
+    while(request.load()==expected&&!pros::competition::is_connected()&&!pros::competition::is_disabled()&&!pros::competition::is_autonomous()){
+        errno=0;const int connected=hw::controller.is_connected();bool valid=!errno&&(connected==1||connected==2);
+        errno=0;const int a=hw::controller.get_digital(pros::E_CONTROLLER_DIGITAL_A);valid=valid&&!errno&&(a==0||a==1);
+        if(valid&&a==1){std::printf("CALIBRATION PRACTICE CANCELLED\n");return false;}
+        errno=0;const int y=hw::controller.get_digital(pros::E_CONTROLLER_DIGITAL_Y);valid=valid&&!errno&&(y==0||y==1);
+        errno=0;const int forward=hw::controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);valid=valid&&!errno&&forward>=-127&&forward<=127;
+        errno=0;const int turn=hw::controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);valid=valid&&!errno&&turn>=-127&&turn<=127;
+        if(valid&&y==0)released=true;
+        if(valid&&released&&y==1&&a==0&&std::abs(forward)<=5&&std::abs(turn)<=5){
+            if(!holding){holding=true;held_since=pros::millis();}
+            if(pros::millis()-held_since>=500u)return true;
+        }else holding=false;
+        pros::delay(20);
+    }
+    return false;
+}
+void competition_service(void*){
+    unsigned seen=0;
+    for(;;){
+        const unsigned next=request.load();
+        if(next!=seen){
+            seen=next;
+            switch(static_cast<Mode>(next&3u)){
+                case Mode::autonomous:
+                    if(autons::scoring_calibration_mode())std::printf("CALIBRATION PRACTICE ONLY: launch normal driver program, not Timed Run\n");
+                    else if(!pros::competition::is_disabled()&&pros::competition::is_autonomous())autons::run_selected();
+                    break;
+                case Mode::driver:
+                    if(!pros::competition::is_disabled()&&!pros::competition::is_autonomous()){
+                        if(autons::scoring_calibration_mode()&&!pros::competition::is_connected()){
+                            if(wait_for_calibration_start(next)&&robot::run_standalone_calibration(autons::run_selected)&&
+                                request.load()==next&&!pros::competition::is_connected()&&!pros::competition::is_disabled()&&!pros::competition::is_autonomous()){
+                                std::printf("CALIBRATION HANDOFF: release Y, neutral sticks; wait ROUTE START, then R2 before/after correction\n");
+                                robot::run_driver();
+                            }
+                        }else robot::run_driver();
+                    }
+                    break;
+                case Mode::disabled:robot::disable_robot();break;
+            }
+        }
+        pros::delay(5);
+    }
+}
+}
+void initialize(){
+    robot::initialize_robot();
+    if(autons::passive_offset_mode()){
+        // No competition service, so neither driver nor auton acquires outputs.
+        if(std::strcmp(robot::stop_reason(),"ready")==0)autons::start_passive_offset_recorder();
+        else std::printf("PASSIVE BLOCK: startup not ready\n");
+        return;
+    }
+    static pros::Task service(competition_service,nullptr,"competition service");(void)service;
+}
+void competition_initialize(){}
+void disabled(){post(Mode::disabled);}
+void autonomous(){post(Mode::autonomous);while(!pros::competition::is_disabled()&&pros::competition::is_autonomous())pros::delay(20);}
+void opcontrol(){post(Mode::driver);while(!pros::competition::is_disabled()&&!pros::competition::is_autonomous())pros::delay(20);}
+

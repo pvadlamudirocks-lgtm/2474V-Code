@@ -1,0 +1,6 @@
+{
+  "runtime": "Exact whole-file comparison equals pre-change file plus five enumerated autonomous-only substitutions; see EXACT_CHANGES.diff",
+  "runtime_sha256": "3b88b716562f706c644526b078b0459a59f6bae4862de0214140159cc880e99a",
+  "driver_functions": "Unchanged; no substitutions in driver paths",
+  "project_pros": "Hash equals pre-change backup; slot3 was already configured"
+}

@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-04",
+  "project": "C:\\Users\\vadla\\Downloads\\2474V-LemLib-2E",
+  "feature_tests": "PASS; FEATURE_EXIT=0",
+  "existing_regression_session_exit": 0,
+  "native_build_session_exit": 0,
+  "variants": [
+    {
+      "variant": "red",
+      "interface": 8,
+      "files": 2,
+      "source_files": 641,
+      "current_source_match": true,
+      "binary_match": true,
+      "manifest": "C:\\Users\\vadla\\Downloads\\2474V-LemLib-2E\\work\\alliance-artifacts\\red\\manifest.json"
+    },
+    {
+      "variant": "blue",
+      "interface": 8,
+      "files": 2,
+      "source_files": 641,
+      "current_source_match": true,
+      "binary_match": true,
+      "manifest": "C:\\Users\\vadla\\Downloads\\2474V-LemLib-2E\\work\\alliance-artifacts\\blue\\manifest.json"
+    },
+    {
+      "variant": "calibration",
+      "interface": 9,
+      "files": 2,
+      "source_files": 641,
+      "current_source_match": true,
+      "binary_match": true,
+      "manifest": "C:\\Users\\vadla\\Downloads\\2474V-LemLib-2E\\work\\alliance-artifacts\\calibration\\manifest.json"
+    },
+    {
+      "variant": "fallback",
+      "interface": 2,
+      "files": 2,
+      "source_files": 641,
+      "current_source_match": true,
+      "binary_match": true,
+      "manifest": "C:\\Users\\vadla\\Downloads\\2474V-LemLib-2E\\work\\alliance-artifacts\\fallback\\manifest.json"
+    }
+  ],
+  "changed_files": 21,
+  "physical_qualification": false,
+  "reduced_drive_output_implemented": false,
+  "electrical_faults_2_6_bypassed": false,
+  "robot_upload": false,
+  "git_modified_by_task": false,
+  "warnings": "Existing competition uint8-to-bool narrowing in native build; existing executor switch warning in host suite. No compile/link errors.",
+  "evidence": [
+    {
+      "file": "work\\motor-final-feature-tests.txt",
+      "sha256": "18681CBE552F1145DADD31E7507F7BC09E89B5171F0E7D99E39926413E614D80",
+      "bytes": 3891
+    },
+    {
+      "file": "work\\motor-regression-full.txt",
+      "sha256": "924A4902C69EF1495FFAC49D40D51E9D3C28037285F592561A6DCBD47A01F190",
+      "bytes": 6166
+    },
+    {
+      "file": "work\\motor-regression-focused.txt",
+      "sha256": "483CD8F1C941183FC1B135EC88D1DA27A5585DFDAEE961699BD37F9B09B5A0BF",
+      "bytes": 512
+    },
+    {
+      "file": "work\\motor-regression-optical.txt",
+      "sha256": "E7E1BA48CF10DB92496C5D6C4E7ABF5BF0D4CB29897A710A92BA3738234DD1EC",
+      "bytes": 565
+    },
+    {
+      "file": "work\\motor-regression-rapid.txt",
+      "sha256": "74D625E7F30BCAAD4BD36EAA20874E750A132216D76AB749E690AE1B5EFE3E1E",
+      "bytes": 315
+    },
+    {
+      "file": "work\\motor-regression-phase6.txt",
+      "sha256": "4E38F52CAD292F93B24894AB7438BBEB427FBB75F3EF552555D93EE9C8542DFE",
+      "bytes": 434
+    },
+    {
+      "file": "work\\motor-regression-retired.txt",
+      "sha256": "B3E8DD56D305898C00176175621666F7F33028E82ADE755789A08EC3BE0753CB",
+      "bytes": 110
+    },
+    {
+      "file": "work\\motor-native-final.txt",
+      "sha256": "48399EE1B59F1F2FEF808E388C5223972D74C56783BEEA8C6BC5D8688E459965",
+      "bytes": 15940
+    },
+    {
+      "file": "work\\motor-variant-verification.txt",
+      "sha256": "612AABD2874F0E5EC1A3938FABC2C3C9BD0EB1924F5C58DB8D5D93DC5E1D7327",
+      "bytes": 670
+    },
+    {
+      "file": "work\\motor-preservation-final.txt",
+      "sha256": "130A2545939AB527F0D43139C8261527E86F9B578E0E96611B02844EA6E1EE7F",
+      "bytes": 184
+    }
+  ]
+}

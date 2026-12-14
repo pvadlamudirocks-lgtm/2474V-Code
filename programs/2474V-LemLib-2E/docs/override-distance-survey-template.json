@@ -1,0 +1,115 @@
+{
+  "field": {
+    "units": "in",
+    "frame": "inside-bottom-left-clockwise-from-y",
+    "width": null,
+    "length": null
+  },
+  "p8_calibration": [
+    {
+      "suggested_in": 6,
+      "ruler_in": null,
+      "raw_mm": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "clear": null,
+      "square_to_wall": null,
+      "wall_height_in": null
+    },
+    {
+      "suggested_in": 12,
+      "ruler_in": null,
+      "raw_mm": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "clear": null,
+      "square_to_wall": null,
+      "wall_height_in": null
+    },
+    {
+      "suggested_in": 24,
+      "ruler_in": null,
+      "raw_mm": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "clear": null,
+      "square_to_wall": null,
+      "wall_height_in": null
+    },
+    {
+      "suggested_in": 36,
+      "ruler_in": null,
+      "raw_mm": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "clear": null,
+      "square_to_wall": null,
+      "wall_height_in": null
+    },
+    {
+      "suggested_in": 48,
+      "ruler_in": null,
+      "raw_mm": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "clear": null,
+      "square_to_wall": null,
+      "wall_height_in": null
+    },
+    {
+      "suggested_in": null,
+      "ruler_in": null,
+      "raw_mm": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "clear": null,
+      "square_to_wall": null,
+      "wall_height_in": null
+    }
+  ],
+  "p8_surveys": [
+    {
+      "wall": null,
+      "red_dot": {
+        "x": null,
+        "y": null,
+        "h": null
+      },
+      "ruler_in": null,
+      "raw_mm": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "clear": null,
+      "wall_height_in": null,
+      "review_max_spread_mm": null
+    }
+  ]
+}
