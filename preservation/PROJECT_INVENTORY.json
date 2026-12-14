@@ -1,0 +1,2563 @@
+[
+  {
+    "project": "2474V-V8-Historical/project",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 609,
+    "source_sha256": "dc4047d0e40e2bba6c7bda9bd6cb790c90da2ec25cff1ab333a31fc4b3ccb73a",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 8,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "34046ab670cc96784c381211e83d1f15717f5056155742a9ede3d51bd9373757",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "1ff0e16da30fbbbef9917e206b3a1c94862af677d2fe4f9a56147a2451ee6c5b",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V-RightPreload-RED-PLUS1-20261212-112224",
+    "classification": "Selected independent recovery snapshot",
+    "source_files": 681,
+    "source_sha256": "8809bc629b8ad3fc1443dbf35555b5fe4a0fb841cd2d9b9a9bcd8b8918688ea6",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 1,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "89be03ffb239192c8a4d186a1faa8687242752090d441c7428eae4bba1ba2392",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "8480d1d3ac27326abf90d7bd33eea8d83fd51c7ddb9d3f9d167f9ac6fd23b241",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V_Auto1_V21_Baseline_20261209-193043",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 0,
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git_head": "a089a41e4484e2c6c2f91ec6d539a32005cc82be",
+    "git_branch": "override-software-ready-2026-12-07",
+    "dirty": true,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-LemLib-Phase2C-Checkpoint",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 575,
+    "source_sha256": "cf6ba5be7252f46b25064fd1b381a2236ff1379dd216969afa41006da242c4b8",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "9df92a8b71d344227ce84f8f03b5344c73d614aa3b20722766d05271087f40c5",
+      "cold.package.bin": "1f984fd1d349e0a8f453045ef95556f7540961befd0f2bb4dd20b3b7cff053a9",
+      "hot.package.elf": "3cdb9d290e6ef3e507cd9c81d5ffa3d2aa00322ecd81f981962cd21b2623ea9c",
+      "cold.package.elf": "e3c5f559e2b53b9aade760bdfea474d2df226a1fb9af790f81b23ad1856d9a3a"
+    }
+  },
+  {
+    "project": "2474V-EZ-resume-backup-2026-12-04/project",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 413,
+    "source_sha256": "fae8284c8b6718de8066412d4cce34ec5b43ef4484c4f44a10f6f6a4bf348684",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 1,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-Slots12-ModeFix-20261212/RED",
+    "classification": "Selected independent recovery snapshot",
+    "source_files": 681,
+    "source_sha256": "5a030e52b8278d82a7d32181c721fb4d0e2120921d86232882bed01c6a1b15be",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 1,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "92a95b38279f458e902a7fcac607f7cfbf08369c8d5dc2ff1d0a4a629b0a1c7b",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "06cea635b693b1a00cdcb9bbc16e985839c409da61ebaffd570e5b5d8064e9b7",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V-EZ-resume-backup-2026-12-04/project/output/startup-investigation-20261102/before",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 0,
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-EZ-resume-backup-2026-12-04/project/output/safety-removal-20261101-143137/backup",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 389,
+    "source_sha256": "342b03a5e6045961e81cda205e8499dd9ba7061e919346196d6338c82606b1f6",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {
+      "hot.package.bin": "7c82d959f01d58fb855d21b0bbd876912b7a530ea23d526b7d29a04d880e3792",
+      "cold.package.bin": "ed011724829600414314dde566586bd164f488d18075e09d331a280edc77cd96",
+      "hot.package.elf": "c10f70bd9b01246385bee9b6c490c0c049d4eea5b67e994e0a367b16fd55a38f",
+      "cold.package.elf": "9be6a4e011d9ca526cca1f2a36b3eea1e461d7dff9ec6b0278b51d0032a1220c"
+    }
+  },
+  {
+    "project": "2474V_COMPETITION_FREEZE_20261212-013813/Live-Source-Capture",
+    "classification": "Frozen reference; unchanged; source hash compared",
+    "source_files": 679,
+    "source_sha256": "ad84829a90314974f59eb50fa2ff1aa3b32e9d3612812ccc73058cfabac9345c",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-EZ-resume-backup-2026-12-04/project/output/safety-removal-20261101-143137/backup/output/preauton-review-20261030/build",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 385,
+    "source_sha256": "ab68c1dbcc2628a7a64613b42c4b3b118af2ac89a6c328ce8d6258733a421d9f",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {
+      "hot.package.bin": "8f9faefc8a336408f5a1531cc79f916af063dea67108835fb45c0cb1813db67e",
+      "cold.package.bin": "dfcdb55c72d917a9a17600b3bb7d576adb33ebbd9bea4243af529ec78ce2ec42",
+      "hot.package.elf": "ff5cdbdc99f838f709b6887d7573dd44543144216142fb899b0827410e0ca029",
+      "cold.package.elf": "6e3e85374ef670ef94f8f6fa740f0518537f826a7ba1079d94e13b13d58afec8"
+    }
+  },
+  {
+    "project": "2474V_Auto1_V21_Preload_Baseline_20261209-192613/work/autonomous-regression/mode-probe",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 43,
+    "source_sha256": "2bde2ccb09d13df2c73659a09f21133d0c7e75441648c4b64fbdc2652c525234",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 8,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "8c4b3a5b5ed15f8c6eedd676a4d2fdb7d0ce86fd1e1af1492d4a4a52e8deadc6",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "804d41d7e95e20cbc7b2044e14faed4d6066eceb4d0e6f9c9089721bee96a61c",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V_Auto1_V21_Preload_Baseline_20261209-192613/work/autonomous-regression/history/2474V_Second_Pass_20261202-122252",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 6,
+    "source_sha256": "72c62e2c9a3907f003bd849528e58bb07911c355955434fb4b10a76a9e2ec723",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V_Auto1_V21_Preload_Baseline_20261209-192613/work/autonomous-regression/history/2474V_Pre_Lift_Test",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 6,
+    "source_sha256": "9765c1906510f97798ff8587d6d576ef93155e4eaded4258cbe7125701329600",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V_Auto1_V21_Preload_Baseline_20261209-192613/work/autonomous-regression/history/2474V_Current_Project_20261128_122047",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 6,
+    "source_sha256": "4de484b0f9c99aa53f4dd90165ab9f3bbcd682dc305ad7a198198cf912d4fc34",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V_Auto1_V21_Preload_Baseline_20261209-192613/work/autonomous-regression/history/2474V_Current_Project_20261128_120510",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 6,
+    "source_sha256": "4de484b0f9c99aa53f4dd90165ab9f3bbcd682dc305ad7a198198cf912d4fc34",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V_Auto1_V21_Preload_Baseline_20261209-192613/work/autonomous-regression/history/2474V_Current_Full_Source_20261130-232125",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 6,
+    "source_sha256": "a30b6048e28b166fc3e5da8b067fb679be3f139a9ada8f0bd3c96f19a4a6f3b4",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V_Auto1_V21_Preload_Baseline_20261209-192712/work/autonomous-regression/mode-probe",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 43,
+    "source_sha256": "2bde2ccb09d13df2c73659a09f21133d0c7e75441648c4b64fbdc2652c525234",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 8,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "8c4b3a5b5ed15f8c6eedd676a4d2fdb7d0ce86fd1e1af1492d4a4a52e8deadc6",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "804d41d7e95e20cbc7b2044e14faed4d6066eceb4d0e6f9c9089721bee96a61c",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V_V21_HOME10_PRESERVED_BEFORE_SPEED_20261209-200200-476",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 671,
+    "source_sha256": "ee4fbade8bcebeb39df4fdff70e58159e89a878c68eab11cfd87d62ed1117bf8",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "b702898336926b9404fc96656ebfa28eedb6307686c3a4079cadfbdc3783117d",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "849fc7c63827e769df853ef933e1aaa4379938b3431a635a34e75ba52ae32842",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V_Auto1_V21_Preload_Baseline_20261209-192712/work/autonomous-regression/history/2474V_Second_Pass_20261202-122252",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 6,
+    "source_sha256": "72c62e2c9a3907f003bd849528e58bb07911c355955434fb4b10a76a9e2ec723",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V_Auto1_V21_Preload_Baseline_20261209-192712/work/autonomous-regression/history/2474V_Pre_Lift_Test",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 6,
+    "source_sha256": "9765c1906510f97798ff8587d6d576ef93155e4eaded4258cbe7125701329600",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V_Auto1_V21_Preload_Baseline_20261209-192613",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 671,
+    "source_sha256": "dee003cbdf25015c96b71e5ab97ed711af5ba9fecd2d0b85a3f6b65940820b1c",
+    "git_head": "a089a41e4484e2c6c2f91ec6d539a32005cc82be",
+    "git_branch": "override-software-ready-2026-12-07",
+    "dirty": true,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "c0e4b29bd1491b0f7dd33803b4d76442592ca97dedd29b698714aa3227d7a8b1",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "b1502e129032fd0c68823cb684180b76b85d15ab96361b60b8d39e3d1ca64ab2",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V_Auto1_V21_Preload_Baseline_20261209-192712/work/autonomous-regression/history/2474V_Current_Project_20261128_122047",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 6,
+    "source_sha256": "4de484b0f9c99aa53f4dd90165ab9f3bbcd682dc305ad7a198198cf912d4fc34",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V_Auto1_V21_Preload_Baseline_20261209-192712/work/autonomous-regression/history/2474V_Current_Project_20261128_120510",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 6,
+    "source_sha256": "4de484b0f9c99aa53f4dd90165ab9f3bbcd682dc305ad7a198198cf912d4fc34",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V_Auto1_V21_Preload_Baseline_20261209-192712/work/autonomous-regression/history/2474V_Current_Full_Source_20261130-232125",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 6,
+    "source_sha256": "a30b6048e28b166fc3e5da8b067fb679be3f139a9ada8f0bd3c96f19a4a6f3b4",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-LemLib-Phase2B-Checkpoint",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 568,
+    "source_sha256": "2fff93eed95d608daa524263cd7db5b6fe0014649b7a6e9b0ffffac58f1d3f2c",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "e405c2c1128974db5ddb8931ea4a45914f73acac2083806bce5f180f8ac7c1b4",
+      "cold.package.bin": "1f984fd1d349e0a8f453045ef95556f7540961befd0f2bb4dd20b3b7cff053a9",
+      "hot.package.elf": "79fe6f9d399fd3d87fae96149ec0cf565f2e571dd23005c43c326acd6bda36f8",
+      "cold.package.elf": "e3c5f559e2b53b9aade760bdfea474d2df226a1fb9af790f81b23ad1856d9a3a"
+    }
+  },
+  {
+    "project": "2474V-EZ-resume-backup-2026-12-04/project/output/safety-removal-20261101-143137/backup/output/powered-safety-20261030/build",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 385,
+    "source_sha256": "ab68c1dbcc2628a7a64613b42c4b3b118af2ac89a6c328ce8d6258733a421d9f",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {
+      "hot.package.bin": "ee9e882d6968a1ad07f4fd5a67d528eaf9c4d09044c0ac2b1cb149e66e9c30c0",
+      "cold.package.bin": "dfcdb55c72d917a9a17600b3bb7d576adb33ebbd9bea4243af529ec78ce2ec42",
+      "hot.package.elf": "15c15695c494d0dcb0a810cb4b2d0ba2ff67af7cc2a1beaba2b4a5e1fc33e90f",
+      "cold.package.elf": "78b714d070aa5e4f8bbd35d1d78d6e43cf4524b033ef77e3e512f650f3f90105"
+    }
+  },
+  {
+    "project": "2474V-Slots12-ModeFix-20261212/project",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 681,
+    "source_sha256": "5a030e52b8278d82a7d32181c721fb4d0e2120921d86232882bed01c6a1b15be",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "339da7c61eb2fae3131a97a1f624cd08ad6a502ded5ff7344f392d2fe8bd07c1",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "fadf56100be1fd32f120e3bd1448dd7cf7e68a459086e183c0912b2e76eb453c",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V-RightPreload-BLUE-FINAL-20261212-122830",
+    "classification": "Selected independent recovery snapshot",
+    "source_files": 681,
+    "source_sha256": "8809bc629b8ad3fc1443dbf35555b5fe4a0fb841cd2d9b9a9bcd8b8918688ea6",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 1,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "9885640636bcc5eed5e4aebb1ae7cf34b772f2f03f8c7eb523a4fec24f2535d5",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "86ffad720756efbfb0caec835db69daab438aaa39c4ec0f478f79c68834e5a80",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V_COMPETITION_FREEZE_20261212-013813/Driver-Skills",
+    "classification": "Frozen reference; unchanged; source hash compared",
+    "source_files": 679,
+    "source_sha256": "5e0e12871f0ca852159dd20bce13842fac0c3104cd031021bf5ad5d7ab382320",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "4e0f213e675772dd2c91ffabe161f5eacf6927874d240734a730ed85984fbcd4",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "7d124ad218d8aeb3aac3991146d9a6e77048789f0663433f0c3fc09cad9aebfc",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V_COMPETITION_FREEZE_20261212-013813/Competition-Final",
+    "classification": "Frozen reference; unchanged; source hash compared",
+    "source_files": 679,
+    "source_sha256": "ad84829a90314974f59eb50fa2ff1aa3b32e9d3612812ccc73058cfabac9345c",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "339da7c61eb2fae3131a97a1f624cd08ad6a502ded5ff7344f392d2fe8bd07c1",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "fadf56100be1fd32f120e3bd1448dd7cf7e68a459086e183c0912b2e76eb453c",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V_Auto1_V21_Preload_Baseline_20261209-192712",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 671,
+    "source_sha256": "dee003cbdf25015c96b71e5ab97ed711af5ba9fecd2d0b85a3f6b65940820b1c",
+    "git_head": "a089a41e4484e2c6c2f91ec6d539a32005cc82be",
+    "git_branch": "override-software-ready-2026-12-07",
+    "dirty": true,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "c0e4b29bd1491b0f7dd33803b4d76442592ca97dedd29b698714aa3227d7a8b1",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "b1502e129032fd0c68823cb684180b76b85d15ab96361b60b8d39e3d1ca64ab2",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V-Slots12-ModeFix-20261212/BLUE",
+    "classification": "Selected independent recovery snapshot",
+    "source_files": 681,
+    "source_sha256": "5a030e52b8278d82a7d32181c721fb4d0e2120921d86232882bed01c6a1b15be",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 2,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "679e2ccba30fc27e0f8144cd87e0ee55adcc0f20e55d9be5617aa359e0c69695",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "2b5ed69cc799aa37f0c42638481c3a1dec6f20ec852b1b6dfd75395d0fa50731",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V-EZ-resume-backup-2026-12-04/project/output/safety-removal-20261101-143137/backup/output/full-system-diag/before",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 386,
+    "source_sha256": "9a210ba16691f838316738c706491dc74377abaa03bbbe8fb07c80d7ba3f8c17",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-RightNeutral-Slot8-NEUTRAL-MATCH15-DUAL-V1-20261212",
+    "classification": "Selected independent recovery snapshot",
+    "source_files": 681,
+    "source_sha256": "98f37cd26465458f9762c72176ea21e334d9799e769b2497a807c564d57a0020",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 1,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "217c77e8e3cf5eb3fddc8512dc96373ac8dc63c54bf9858ab8620dc9cc0065cc",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "7ab609e56e9b1d9eb1ed545d3a1fe85158201a85fdae6f19affcd155d96b79da",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V-LemLib-Commissioning",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 593,
+    "source_sha256": "3377a5cdd7efb5c115a82a453fa8fdbe8cbea006d67fab7d0626717d52e13482",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "49e6fb6503c6e0bd32b96cd1357ace6b427bcdf2cdc3f2da2066fcf4f42a4cea",
+      "cold.package.bin": "0c6b992c0a2963c38773159e5e757ea6558e803dea17d019ef437e0cdbb88cc6",
+      "hot.package.elf": "bd7085ad4989b92e7de0a19f0947d210a86248ad056f4393d397d6c894be87c4",
+      "cold.package.elf": "667b6674262c2b5a237c2c609c1fd47b5f291676a0ad142e5f0eefad826529dc"
+    }
+  },
+  {
+    "project": "2474V_V21_FROZEN_20261209-193154/work/pinnacle/baseline",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 617,
+    "source_sha256": "545454108033d6ea21779e3908ad9e25c74f8a9a045f90526a8aa94deb55c12a",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V_Phase5C4B_backup_20261126_150150_232",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 599,
+    "source_sha256": "0c93d8a8e5e6af2582b11eddbc5273e1762dc049f8bef992d4a8009b9c6bfa10",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "1a99118e45935dcaaef4981ac09b310e6ddce31dc059e5ac79a0adbc35216609",
+      "cold.package.bin": "0c6b992c0a2963c38773159e5e757ea6558e803dea17d019ef437e0cdbb88cc6",
+      "hot.package.elf": "b2f50bcd2136e51604a651e4cbf0a8623c52146988586b3fba6584a6f5301345",
+      "cold.package.elf": "667b6674262c2b5a237c2c609c1fd47b5f291676a0ad142e5f0eefad826529dc"
+    }
+  },
+  {
+    "project": "2474V_Phase5C_backup_20261126_141645_669",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 596,
+    "source_sha256": "e139cd8318107f8c696a119d8cf6a4cb9e72dc1451e5bb3671a639ff59fb34fb",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "c5668ee961cc96ba16eb221c0428ba73f7e7a8751660f3b098d31ad9fb3fad92",
+      "cold.package.bin": "0c6b992c0a2963c38773159e5e757ea6558e803dea17d019ef437e0cdbb88cc6",
+      "hot.package.elf": "99d8f4db49c8b10c0884e46798853c909011c11fd266d571663c253a3d2ca898",
+      "cold.package.elf": "667b6674262c2b5a237c2c609c1fd47b5f291676a0ad142e5f0eefad826529dc"
+    }
+  },
+  {
+    "project": "2474V-EZ-resume-backup-2026-12-04/project/output/safety-removal-20261101-143137/backup/output/foundation-safety/review-build",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 389,
+    "source_sha256": "9ffe5cd93f74b866e244f9771935375f99ad57ddf2961b4e3473d79a526c69d7",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {
+      "hot.package.bin": "c3391f30933b899dce128fc1f7dba918b16503232f5494d927a9033540b479fb",
+      "cold.package.bin": "d94276eeb2ba3f78c2b747b91da9f138448826d0f411e77cd009886dbcd2840a",
+      "hot.package.elf": "08901dfe7567de0c55fa1a6d02c4493e41ff33180463cdeec7a096e4b59ea693",
+      "cold.package.elf": "5147cf71970f227d03e145cfc2ee643c0f46e873788d66b4e4ffc52adeb61a0c"
+    }
+  },
+  {
+    "project": "2474V-RightStackFull-Slot7-MATCH15-DUAL-20261212",
+    "classification": "Selected independent recovery snapshot",
+    "source_files": 681,
+    "source_sha256": "7addcaf2251beac25e9c4a86dea20846a61bd20c6abc3720c19db62f705048db",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 1,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "7b3e111ea7eab2883d6120f841e263e46173817f672fa25e9a51fff96ffe0a82",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "0dbf435720e7152470b56e049fbebb2858ab90276160ee79a3eaaed8fd08031c",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V_Phase5B_backup_20261126_140121_218",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 595,
+    "source_sha256": "e79c50ef039625d2c589b90ff062e13b6f223a9f1482d2a0189e1a6b669395f4",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "b2b1d697c1bb7c8790530de1565bb14bdd14574fa962769c7b5d97640cdb93ba",
+      "cold.package.bin": "0c6b992c0a2963c38773159e5e757ea6558e803dea17d019ef437e0cdbb88cc6",
+      "hot.package.elf": "08f467d702a44449b6ac1d6cd0b0c7c57e569bdf5db5b0e1809bdf4831f4c5cc",
+      "cold.package.elf": "667b6674262c2b5a237c2c609c1fd47b5f291676a0ad142e5f0eefad826529dc"
+    }
+  },
+  {
+    "project": "2474V-Right-RED-20261212-103229",
+    "classification": "Selected independent recovery snapshot",
+    "source_files": 681,
+    "source_sha256": "2494c1615ef1dd14f1693fa46ca16011540bfca769e987c34d7589fec974448a",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 1,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "cd955c51db6c558d936ae780604df142dce4f934c553a93329abd1c86e220dac",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "a81da35417bbc8a0ae5e4bf55b1a1c227361d986cb990cff249c020757fd36c1",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V_Phase5C4A_backup_20261126_143706_553",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 597,
+    "source_sha256": "6f02dcaa8b9034e5356311628a46eaff568868b04fdd561ac7947215a4b081ca",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "c436d59c174b4e88026f037aa0d5cd6061994c2b08c9c93dcbe752709d984508",
+      "cold.package.bin": "0c6b992c0a2963c38773159e5e757ea6558e803dea17d019ef437e0cdbb88cc6",
+      "hot.package.elf": "417411694d4b9ab36da7a15fa0ef6f0eeb97ab46bd09b38e286d7f1d09e0ced1",
+      "cold.package.elf": "667b6674262c2b5a237c2c609c1fd47b5f291676a0ad142e5f0eefad826529dc"
+    }
+  },
+  {
+    "project": "2474V_Phase5C4D_backup_20261126_190522_520",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 600,
+    "source_sha256": "7896a2025960e98ff7fdad5271f9cedf5359158e24746ee4a83ac1a07626886e",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "2dcc2e7d96a758b1ec127401d691865aaad00e1f290d72a8291a6395b88a2248",
+      "cold.package.bin": "0c6b992c0a2963c38773159e5e757ea6558e803dea17d019ef437e0cdbb88cc6",
+      "hot.package.elf": "b800e44b83a932ed44ec2e1e4761b6ce44582b71ff512f9a27713d4bf34133a1",
+      "cold.package.elf": "667b6674262c2b5a237c2c609c1fd47b5f291676a0ad142e5f0eefad826529dc"
+    }
+  },
+  {
+    "project": "2474V-LemLib-2E/work/pinnacle/baseline",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 617,
+    "source_sha256": "545454108033d6ea21779e3908ad9e25c74f8a9a045f90526a8aa94deb55c12a",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V_PreV3_Preserved_20261209-202505-143",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 671,
+    "source_sha256": "24f6066ecbfc062a7120ba68eac9c8003c13f86d0a3c9c5b759a3e7baa6462b7",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "b702898336926b9404fc96656ebfa28eedb6307686c3a4079cadfbdc3783117d",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "849fc7c63827e769df853ef933e1aaa4379938b3431a635a34e75ba52ae32842",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V_PreV31_Preserved_20261209-203115-310",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 671,
+    "source_sha256": "19648d296bd848cc52c83cf2c750b167b7a4f497b033c3f90b32cd0b581e0e27",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "64c9e80f501a038c2fb647d9a16148bf5e8360c93bc03b5eb0111a669d801b76",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "97b2d5bf3a17f333d16a501d3d693186da7073612ed07a4a8399d2c5a7659502",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V-RightStack-Slot7-20261212",
+    "classification": "Selected independent recovery snapshot",
+    "source_files": 681,
+    "source_sha256": "8162298bd1f99269b70626f6e76ae0ac8df6f8aac33f429c4d272b9c23728da5",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 1,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "7f52f1b19bc98442b40593277cf60eab0330108e4d210ef51fcc6043bf655312",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "d4b433faa5f93338accd806cabe85da3a8579047e9b9a78f78f3fb3b25a8779a",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V_Phase5C4C_backup_20261126_183912_661",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 600,
+    "source_sha256": "0ba72181d4305c13103cf3b09a0181579e5aba39c0cae8a7b2d50efb016bceb2",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "5c80da8e3daf0e6878122f4d238ed8fcc69a5516409052e1709ed51e1630ef03",
+      "cold.package.bin": "0c6b992c0a2963c38773159e5e757ea6558e803dea17d019ef437e0cdbb88cc6",
+      "hot.package.elf": "1f7d4718957268894f166bc125986811a1f2cde34a79c6ede9a65849a6d8e831",
+      "cold.package.elf": "667b6674262c2b5a237c2c609c1fd47b5f291676a0ad142e5f0eefad826529dc"
+    }
+  },
+  {
+    "project": "2474V_V21_FROZEN_20261209-193154",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 671,
+    "source_sha256": "dee003cbdf25015c96b71e5ab97ed711af5ba9fecd2d0b85a3f6b65940820b1c",
+    "git_head": "a089a41e4484e2c6c2f91ec6d539a32005cc82be",
+    "git_branch": "override-software-ready-2026-12-07",
+    "dirty": true,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "c0e4b29bd1491b0f7dd33803b4d76442592ca97dedd29b698714aa3227d7a8b1",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "b1502e129032fd0c68823cb684180b76b85d15ab96361b60b8d39e3d1ca64ab2",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V-NativeRuntimeReview/2474V-LemLib",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 591,
+    "source_sha256": "f4bd6f0d28e3f5168a1cb4ad6a84c25f51a0cdbf479d26cb25196fe337f2c830",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "d965e768727a93651e57456c7f22ec1d8ed8d48efd3d50b2808067c1b5baa431",
+      "cold.package.bin": "0c6b992c0a2963c38773159e5e757ea6558e803dea17d019ef437e0cdbb88cc6",
+      "hot.package.elf": "6f81178241352d2bb80727daee07b379f9c804c447d8475c3373fe2df17da866",
+      "cold.package.elf": "667b6674262c2b5a237c2c609c1fd47b5f291676a0ad142e5f0eefad826529dc"
+    }
+  },
+  {
+    "project": "2474V-EZ-resume-backup-2026-12-04/project/output/safety-removal-20261101-143137/backup/output/foundation-safety/final-build",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 389,
+    "source_sha256": "02ef914cb2de52835b10edeefc3c1ddc38589ba5eef90b377fd50325ddf5d2da",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {
+      "hot.package.bin": "b812ffb61a954843b24cd51dad9f48fd27d5aea17c3e5010ea649ed3a1990eb0",
+      "cold.package.bin": "78b1541dbd0834a4a96720bf32c3f3d003fb50087daf63acd6b2faf73e98c4cd",
+      "hot.package.elf": "98887f5d988f41793bb437ec57d6b53848f1dc36d73bf4abeaff48e3d67efb4b",
+      "cold.package.elf": "14d2bca79c56c970731e0bbb34e7ac2d21b16ac39bcf909df43997d2e51b8d03"
+    }
+  },
+  {
+    "project": "2474V_V21_FROZEN_20261209-193154/work/autonomous-regression/mode-probe",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 43,
+    "source_sha256": "2bde2ccb09d13df2c73659a09f21133d0c7e75441648c4b64fbdc2652c525234",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 8,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "8c4b3a5b5ed15f8c6eedd676a4d2fdb7d0ce86fd1e1af1492d4a4a52e8deadc6",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "804d41d7e95e20cbc7b2044e14faed4d6066eceb4d0e6f9c9089721bee96a61c",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V_V21_FROZEN_20261209-193154/work/autonomous-regression/history/2474V_Current_Project_20261128_122047",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 6,
+    "source_sha256": "4de484b0f9c99aa53f4dd90165ab9f3bbcd682dc305ad7a198198cf912d4fc34",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V_V21_FROZEN_20261209-193154/work/autonomous-regression/history/2474V_Second_Pass_20261202-122252",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 6,
+    "source_sha256": "72c62e2c9a3907f003bd849528e58bb07911c355955434fb4b10a76a9e2ec723",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V_V21_FROZEN_20261209-193154/work/autonomous-regression/history/2474V_Pre_Lift_Test",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 6,
+    "source_sha256": "9765c1906510f97798ff8587d6d576ef93155e4eaded4258cbe7125701329600",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V_V21_FROZEN_20261209-193154/work/autonomous-regression/history/2474V_Current_Project_20261128_120510",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 6,
+    "source_sha256": "4de484b0f9c99aa53f4dd90165ab9f3bbcd682dc305ad7a198198cf912d4fc34",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V_V21_FROZEN_20261209-193154/work/autonomous-regression/history/2474V_Current_Full_Source_20261130-232125",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 6,
+    "source_sha256": "a30b6048e28b166fc3e5da8b067fb679be3f139a9ada8f0bd3c96f19a4a6f3b4",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V_V21_Baseline_20261209-192828",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 0,
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git_head": "a089a41e4484e2c6c2f91ec6d539a32005cc82be",
+    "git_branch": "override-software-ready-2026-12-07",
+    "dirty": true,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "cold.package.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "project": "2474V-EZ-resume-backup-2026-12-04/project/output/safety-removal-20261101-143137/backup/output/foundation-safety/build",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 389,
+    "source_sha256": "b5cfb041b39a952c383a6b875b135f8831b68ebf862af70ce582c68c5922d313",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {
+      "hot.package.bin": "0476cbdd79188a19ddae7e5b3c5fcb50df10fd8bed43be577f3b14e10bcf4216",
+      "cold.package.bin": "07c656eabd2efe90cf3c91ffd04f4591df00319341ed86254662e723e1427b58",
+      "hot.package.elf": "b39da5cc0a160f645d9c711eac7d774bc8362881377b731e490108a36095f938",
+      "cold.package.elf": "691d458ba2d318d0b29351d0e7873583e2fdc3911425989d08bf6042d79393e4"
+    }
+  },
+  {
+    "project": "2474V-NativeLinkReview/2474V-LemLib",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 587,
+    "source_sha256": "5387012e74d1d1cf0715306a259df14d43bc3229420e58b8ce9b719f322f9111",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "575ccc6bee5a905a28112df1a2f136220c0dcd084d96a066a90c9fd67a936e8b",
+      "cold.package.bin": "0c6b992c0a2963c38773159e5e757ea6558e803dea17d019ef437e0cdbb88cc6",
+      "hot.package.elf": "99ef96ce2da4e3f15ec31183946e359dda70ac9cfab10a4a80ddd49a990b16c2",
+      "cold.package.elf": "667b6674262c2b5a237c2c609c1fd47b5f291676a0ad142e5f0eefad826529dc"
+    }
+  },
+  {
+    "project": "2474V_Updated_PROS_Project_Retry (2)/2474V_Safety_Fix_Project",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 389,
+    "source_sha256": "aae145418550ab8e46d97a9ce26f79e4eaa128b5b9f3354819ed6eb9c90df67d",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {
+      "hot.package.bin": "a1f67af0442a9cffe1219a1a7707a9c549e02cd21cf55db25ccb93bfb1ef460a",
+      "cold.package.bin": "d4b6fb066daa260d47c684361c3135cdf8ac0b1a7c63d3acedf1bc1b15ae9c5f",
+      "hot.package.elf": "4cc76607ee4139f5d836abd1f34e7c77ace9fe65c801502b0bfdcba0746a5d5c",
+      "cold.package.elf": "a13e937cc9d994538b0387da4fb47eab5377121dd43da8fc2aa413576d14fd4b"
+    }
+  },
+  {
+    "project": "2474V-EZ-resume-backup-2026-12-04/project/output/safety-removal-20261101-143137/backup/output/foundation-safety/baseline",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 385,
+    "source_sha256": "ab68c1dbcc2628a7a64613b42c4b3b118af2ac89a6c328ce8d6258733a421d9f",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-EZ-resume-backup-2026-12-04/project/diagnostics/lift_conflict/brain_project",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 1,
+    "source_sha256": "2afbc65acd2e4549b71c7d13badde59fe4385840fed7728354a3fbed220b76f7",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "kernel": "4.1.1"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-EZ-drive-diagnostics-backup-2026-11-26/project",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 404,
+    "source_sha256": "93c297b6577c4f80da68fd2cf3c1b70ea7c8ee7114bf7eb0673f9d8fadc10e25",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 1,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-EZ-resume-backup-2026-12-04/project/output/full-system-diag/before",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 386,
+    "source_sha256": "9a210ba16691f838316738c706491dc74377abaa03bbbe8fb07c80d7ba3f8c17",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-EZ-resume-backup-2026-12-04/project/output/foundation-safety/review-build",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 389,
+    "source_sha256": "9ffe5cd93f74b866e244f9771935375f99ad57ddf2961b4e3473d79a526c69d7",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {
+      "hot.package.bin": "c3391f30933b899dce128fc1f7dba918b16503232f5494d927a9033540b479fb",
+      "cold.package.bin": "d94276eeb2ba3f78c2b747b91da9f138448826d0f411e77cd009886dbcd2840a",
+      "hot.package.elf": "08901dfe7567de0c55fa1a6d02c4493e41ff33180463cdeec7a096e4b59ea693",
+      "cold.package.elf": "5147cf71970f227d03e145cfc2ee643c0f46e873788d66b4e4ffc52adeb61a0c"
+    }
+  },
+  {
+    "project": "2474V-EZ-resume-backup-2026-12-04/project/output/preauton-review-20261030/build",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 385,
+    "source_sha256": "ab68c1dbcc2628a7a64613b42c4b3b118af2ac89a6c328ce8d6258733a421d9f",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {
+      "hot.package.bin": "8f9faefc8a336408f5a1531cc79f916af063dea67108835fb45c0cb1813db67e",
+      "cold.package.bin": "dfcdb55c72d917a9a17600b3bb7d576adb33ebbd9bea4243af529ec78ce2ec42",
+      "hot.package.elf": "ff5cdbdc99f838f709b6887d7573dd44543144216142fb899b0827410e0ca029",
+      "cold.package.elf": "6e3e85374ef670ef94f8f6fa740f0518537f826a7ba1079d94e13b13d58afec8"
+    }
+  },
+  {
+    "project": "2474V-EZ-resume-backup-2026-12-04/project/output/auton-toggle/build",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 389,
+    "source_sha256": "99b5567a3d72395b6057d8effbd88dc104f8d2783c3d47e68661d84ceb0c76ce",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {
+      "hot.package.bin": "064d62fe7d447b221882dab853cfacd4da034ff305a1806168377d6e315e1b6d",
+      "cold.package.bin": "d94276eeb2ba3f78c2b747b91da9f138448826d0f411e77cd009886dbcd2840a",
+      "hot.package.elf": "11c6474f8e43ec25856aff2fd090bf58f6e1c123f0a49486bc0c1a7c90682d72",
+      "cold.package.elf": "3e3077d69a04c61fa4d2fb9b826905d453f28cf18e15d53dde74d5d8df1a1cfb"
+    }
+  },
+  {
+    "project": "2474V-Mode-Diagnostic",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 624,
+    "source_sha256": "615499410e32d91ecce50850a6c95d51be4c3d712f42d2139ffbef00f04dd78c",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "8f41e0d6f636d7977cd28adba52a3d5908384d81ab5d5ff2af0c46d8333130f8",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "90e0a640c1ebafaffce6f9dd1c4d2c73c87dcaca36485c142034791e107b3040",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V-EZ-resume-backup-2026-12-04/project/output/foundation-safety/build",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 389,
+    "source_sha256": "b5cfb041b39a952c383a6b875b135f8831b68ebf862af70ce582c68c5922d313",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {
+      "hot.package.bin": "0476cbdd79188a19ddae7e5b3c5fcb50df10fd8bed43be577f3b14e10bcf4216",
+      "cold.package.bin": "07c656eabd2efe90cf3c91ffd04f4591df00319341ed86254662e723e1427b58",
+      "hot.package.elf": "b39da5cc0a160f645d9c711eac7d774bc8362881377b731e490108a36095f938",
+      "cold.package.elf": "691d458ba2d318d0b29351d0e7873583e2fdc3911425989d08bf6042d79393e4"
+    }
+  },
+  {
+    "project": "2474V-EZ-resume-backup-2026-12-04/project/output/foundation-safety/baseline",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 385,
+    "source_sha256": "ab68c1dbcc2628a7a64613b42c4b3b118af2ac89a6c328ce8d6258733a421d9f",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-EZ-resume-backup-2026-12-04/project/output/safety-removal-20261101-143137/backup/output/foundation-removal/before",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 389,
+    "source_sha256": "1da684458121804f1bf6577bbe1ac4885c3c2cc025e307c68c5411d19e24b95e",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-EZ-drive-diagnostics-backup-2026-11-26/project/diagnostics/lift_conflict/brain_project",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 1,
+    "source_sha256": "2afbc65acd2e4549b71c7d13badde59fe4385840fed7728354a3fbed220b76f7",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "kernel": "4.1.1"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-EZ-checkpoint-2026-11-25/repository",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 404,
+    "source_sha256": "93c297b6577c4f80da68fd2cf3c1b70ea7c8ee7114bf7eb0673f9d8fadc10e25",
+    "git_head": "bf8f7984f09448589ccc67e9e4d6c59a2722ae6d",
+    "git_branch": "ez-template-final-checkpoint-2026-11-25",
+    "dirty": false,
+    "slot_metadata": 1,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-EZ-resume-backup-2026-12-04/project/output/powered-safety-20261030/build",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 385,
+    "source_sha256": "ab68c1dbcc2628a7a64613b42c4b3b118af2ac89a6c328ce8d6258733a421d9f",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {
+      "hot.package.bin": "ee9e882d6968a1ad07f4fd5a67d528eaf9c4d09044c0ac2b1cb149e66e9c30c0",
+      "cold.package.bin": "dfcdb55c72d917a9a17600b3bb7d576adb33ebbd9bea4243af529ec78ce2ec42",
+      "hot.package.elf": "15c15695c494d0dcb0a810cb4b2d0ba2ff67af7cc2a1beaba2b4a5e1fc33e90f",
+      "cold.package.elf": "78b714d070aa5e4f8bbd35d1d78d6e43cf4524b033ef77e3e512f650f3f90105"
+    }
+  },
+  {
+    "project": "2474V-EZ-resume-backup-2026-12-04/project/output/safety-removal-20261101-143137/backup/output/ez-source-verification/upstream",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 361,
+    "source_sha256": "a4579d3200e1755d11318dd39afedd68c612c14b1db3232e53aad8b7ed8e6484",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 1,
+    "dependencies": {
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-EZ-checkpoint-2026-11-25/build",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 404,
+    "source_sha256": "93c297b6577c4f80da68fd2cf3c1b70ea7c8ee7114bf7eb0673f9d8fadc10e25",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 1,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-EZ-resume-backup-2026-12-04/project/output/foundation-safety/final-build",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 389,
+    "source_sha256": "02ef914cb2de52835b10edeefc3c1ddc38589ba5eef90b377fd50325ddf5d2da",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {
+      "hot.package.bin": "b812ffb61a954843b24cd51dad9f48fd27d5aea17c3e5010ea649ed3a1990eb0",
+      "cold.package.bin": "78b1541dbd0834a4a96720bf32c3f3d003fb50087daf63acd6b2faf73e98c4cd",
+      "hot.package.elf": "98887f5d988f41793bb437ec57d6b53848f1dc36d73bf4abeaff48e3d67efb4b",
+      "cold.package.elf": "14d2bca79c56c970731e0bbb34e7ac2d21b16ac39bcf909df43997d2e51b8d03"
+    }
+  },
+  {
+    "project": "2474V-Match-Profiles",
+    "classification": "Selected independent recovery snapshot",
+    "source_files": 679,
+    "source_sha256": "e5e6e53d18f387b834abee2655463498c0eae34ab12ff4f284d064fffacbfe30",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "ef0705293f518cb23fed00380f6efef918ef6adca576bdf7d6cd1391a7d315f5",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "31a85e4e25f89aa92a25198549e80de05c84cdb0b0ac23118710d0040eb4fac9",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V-EZ-resume-backup-2026-12-04/project/output/safety-removal-20261101-143137/backup/output/auton-toggle/build",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 389,
+    "source_sha256": "99b5567a3d72395b6057d8effbd88dc104f8d2783c3d47e68661d84ceb0c76ce",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {
+      "hot.package.bin": "064d62fe7d447b221882dab853cfacd4da034ff305a1806168377d6e315e1b6d",
+      "cold.package.bin": "d94276eeb2ba3f78c2b747b91da9f138448826d0f411e77cd009886dbcd2840a",
+      "hot.package.elf": "11c6474f8e43ec25856aff2fd090bf58f6e1c123f0a49486bc0c1a7c90682d72",
+      "cold.package.elf": "3e3077d69a04c61fa4d2fb9b826905d453f28cf18e15d53dde74d5d8df1a1cfb"
+    }
+  },
+  {
+    "project": "2474V-EZ-resume-backup-2026-12-04/project/output/foundation-removal/before",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 389,
+    "source_sha256": "1da684458121804f1bf6577bbe1ac4885c3c2cc025e307c68c5411d19e24b95e",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-EZ-checkpoint-2026-11-25/repository/diagnostics/lift_conflict/brain_project",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 1,
+    "source_sha256": "2afbc65acd2e4549b71c7d13badde59fe4385840fed7728354a3fbed220b76f7",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "kernel": "4.1.1"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-EZ-resume-backup-2026-12-04/project/output/safety-removal-20261101-143137/backup/output/ez-source-verification/upstream/EZ-Template-Example-Project",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 340,
+    "source_sha256": "2c26a103bf32773c0fdf37b57ae1d2ad81235e89e6babe720a81efaf4166d116",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-EZ-checkpoint-2026-11-25/build/diagnostics/lift_conflict/brain_project",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 1,
+    "source_sha256": "2afbc65acd2e4549b71c7d13badde59fe4385840fed7728354a3fbed220b76f7",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "kernel": "4.1.1"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-EZ-resume-backup-2026-12-04/project/output/ez-source-verification/upstream",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 361,
+    "source_sha256": "a4579d3200e1755d11318dd39afedd68c612c14b1db3232e53aad8b7ed8e6484",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 1,
+    "dependencies": {
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-LemLib-2E",
+    "classification": "Selected independent recovery snapshot",
+    "source_files": 678,
+    "source_sha256": "28e89eed93c2085ac5e9a16af87f445ec4a46e18715cf3e6a5f215eabbeeb63a",
+    "git_head": "a089a41e4484e2c6c2f91ec6d539a32005cc82be",
+    "git_branch": "override-software-ready-2026-12-07",
+    "dirty": true,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "87cc86c3a942e85a25d33573cecc6513e819195536304ed58a876343bf35dc03",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "97ed4be85a911a43366fa0b6bac8402359063716564240174432e4f647c78e67",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V-LemLib-2E/work/autonomous-regression/mode-probe",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 43,
+    "source_sha256": "2bde2ccb09d13df2c73659a09f21133d0c7e75441648c4b64fbdc2652c525234",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 8,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "8c4b3a5b5ed15f8c6eedd676a4d2fdb7d0ce86fd1e1af1492d4a4a52e8deadc6",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "804d41d7e95e20cbc7b2044e14faed4d6066eceb4d0e6f9c9089721bee96a61c",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V-LemLib-2E/work/autonomous-regression/history/2474V_Second_Pass_20261202-122252",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 6,
+    "source_sha256": "72c62e2c9a3907f003bd849528e58bb07911c355955434fb4b10a76a9e2ec723",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-LemLib-2E/work/autonomous-regression/history/2474V_Pre_Lift_Test",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 6,
+    "source_sha256": "9765c1906510f97798ff8587d6d576ef93155e4eaded4258cbe7125701329600",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-LemLib-Phase5B-Verified-20261126-141318",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 596,
+    "source_sha256": "e139cd8318107f8c696a119d8cf6a4cb9e72dc1451e5bb3671a639ff59fb34fb",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "c5668ee961cc96ba16eb221c0428ba73f7e7a8751660f3b098d31ad9fb3fad92",
+      "cold.package.bin": "0c6b992c0a2963c38773159e5e757ea6558e803dea17d019ef437e0cdbb88cc6",
+      "hot.package.elf": "99d8f4db49c8b10c0884e46798853c909011c11fd266d571663c253a3d2ca898",
+      "cold.package.elf": "667b6674262c2b5a237c2c609c1fd47b5f291676a0ad142e5f0eefad826529dc"
+    }
+  },
+  {
+    "project": "2474V-LemLib-2E/work/autonomous-regression/history/2474V_Current_Project_20261128_122047",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 6,
+    "source_sha256": "4de484b0f9c99aa53f4dd90165ab9f3bbcd682dc305ad7a198198cf912d4fc34",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-LemLib-2E/work/autonomous-regression/history/2474V_Current_Project_20261128_120510",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 6,
+    "source_sha256": "4de484b0f9c99aa53f4dd90165ab9f3bbcd682dc305ad7a198198cf912d4fc34",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-LemLib-2E/work/autonomous-regression/history/2474V_Current_Full_Source_20261130-232125",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 6,
+    "source_sha256": "a30b6048e28b166fc3e5da8b067fb679be3f139a9ada8f0bd3c96f19a4a6f3b4",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-EZ-resume-backup-2026-12-04/project/output/ez-source-verification/upstream/EZ-Template-Example-Project",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 340,
+    "source_sha256": "2c26a103bf32773c0fdf37b57ae1d2ad81235e89e6babe720a81efaf4166d116",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-LemLib-Phase4D-Verified-20261126-043248",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 595,
+    "source_sha256": "e79c50ef039625d2c589b90ff062e13b6f223a9f1482d2a0189e1a6b669395f4",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "b2b1d697c1bb7c8790530de1565bb14bdd14574fa962769c7b5d97640cdb93ba",
+      "cold.package.bin": "0c6b992c0a2963c38773159e5e757ea6558e803dea17d019ef437e0cdbb88cc6",
+      "hot.package.elf": "08f467d702a44449b6ac1d6cd0b0c7c57e569bdf5db5b0e1809bdf4831f4c5cc",
+      "cold.package.elf": "667b6674262c2b5a237c2c609c1fd47b5f291676a0ad142e5f0eefad826529dc"
+    }
+  },
+  {
+    "project": "2474V-Driver-Skills",
+    "classification": "Selected independent recovery snapshot",
+    "source_files": 679,
+    "source_sha256": "5e0e12871f0ca852159dd20bce13842fac0c3104cd031021bf5ad5d7ab382320",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "4e0f213e675772dd2c91ffabe161f5eacf6927874d240734a730ed85984fbcd4",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "7d124ad218d8aeb3aac3991146d9a6e77048789f0663433f0c3fc09cad9aebfc",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V-LemLib",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 589,
+    "source_sha256": "42cf2e35445b8fa43f128b52262efa41127649b69e367ac60ffb4c6e6bc113c8",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "c70c0e899014c61e7fae8e0b7f386a83b4db1517cda3a4b5956c0eb682eb32b0",
+      "cold.package.bin": "1f984fd1d349e0a8f453045ef95556f7540961befd0f2bb4dd20b3b7cff053a9",
+      "hot.package.elf": "a794ba9c24c81799f52063e5a6af2a6c45b08084d0ecf1d83b50ba5d76f49d2b",
+      "cold.package.elf": "e3c5f559e2b53b9aade760bdfea474d2df226a1fb9af790f81b23ad1856d9a3a"
+    }
+  },
+  {
+    "project": "2474V-LeftPreload-Final-20261212/RED_BACKUP_20261212-152056",
+    "classification": "Selected independent recovery snapshot",
+    "source_files": 681,
+    "source_sha256": "d2653c7088c2c6b5bf8f4c9009ba3d4cc1a77e95b9bca9660ab0c050e6f44128",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 1,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "d0f36258d12d3852191388ce26282c881a12b84379fdd7e09702ab75e21cf58f",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "174dafddae9a3ab5a89175c87e1bfcfe6ac2725c2bbafb7d9347e08fe65901aa",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V-Dec1-Comparison",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 617,
+    "source_sha256": "cdb37d8b08dffff4cda440f3afac16e5ca4f3a99fd72d06cb65f87374b6b5933",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "c0237c474f05cea5fcfc263cb9bcfdcecc17f87b7f27068e308f758c1eee1a29",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "60a51b77d1312a47ae5261efd34cc6421ea1384c48e8bef60776c29f59ed63a6",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V-LemLib-Phase2D1-Checkpoint",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 579,
+    "source_sha256": "4842b83fe9f2d1961d07a46ddb1101b6378f5ebedeecb28f2d82f776a5f87466",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "fdba55e44f0d69defac202484a0e103eb89a95d84b8d1ed03e01556e03c37ded",
+      "cold.package.bin": "1f984fd1d349e0a8f453045ef95556f7540961befd0f2bb4dd20b3b7cff053a9",
+      "hot.package.elf": "4e7fb562483337051a5234f8439972483f8dfdb55406d98e877a4181002f09a7",
+      "cold.package.elf": "e3c5f559e2b53b9aade760bdfea474d2df226a1fb9af790f81b23ad1856d9a3a"
+    }
+  },
+  {
+    "project": "2474V-LemLib-Phase2D2A-Checkpoint",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 584,
+    "source_sha256": "67c04a129430b0c48eae540de64e960e1b1ea189e63b05236bd454bd119d0c53",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "1ee03319875eecbea72eb141f78ade2d1dd9bb73861a750bd374cbb469c6784c",
+      "cold.package.bin": "1f984fd1d349e0a8f453045ef95556f7540961befd0f2bb4dd20b3b7cff053a9",
+      "hot.package.elf": "bc12cc304025da45df537833c40c4c7adf5a68664845f36c538c58c65f5bc9fb",
+      "cold.package.elf": "e3c5f559e2b53b9aade760bdfea474d2df226a1fb9af790f81b23ad1856d9a3a"
+    }
+  },
+  {
+    "project": "2474V-LeftPreload-Final-20261212/RED",
+    "classification": "Selected independent recovery snapshot",
+    "source_files": 681,
+    "source_sha256": "d2653c7088c2c6b5bf8f4c9009ba3d4cc1a77e95b9bca9660ab0c050e6f44128",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 1,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "a0afd5a8749c45e2608c24cf184d806477f71086f9fea5f317abe35cd9a0c387",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "4c5645c1c9447adfdaf7254d908e977c1984c68b70e37d9c2e52336b5e147481",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V-LeftPreload-Final-20261212/BLUE",
+    "classification": "Selected independent recovery snapshot",
+    "source_files": 681,
+    "source_sha256": "d2653c7088c2c6b5bf8f4c9009ba3d4cc1a77e95b9bca9660ab0c050e6f44128",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 2,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "7c6e7347192b77505bb5a175e58316378aeeae9ca32ca2c4047048df63c35033",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "70c622a369ff1fa9b8b2872d507d45554d5094ce45360ef23832991d689e7e58",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V-Competition-Final",
+    "classification": "Selected independent recovery snapshot",
+    "source_files": 679,
+    "source_sha256": "ad84829a90314974f59eb50fa2ff1aa3b32e9d3612812ccc73058cfabac9345c",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "339da7c61eb2fae3131a97a1f624cd08ad6a502ded5ff7344f392d2fe8bd07c1",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "fadf56100be1fd32f120e3bd1448dd7cf7e68a459086e183c0912b2e76eb453c",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V-Competition-EXP-SLOT8/work/batch2b/verified-source",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 653,
+    "source_sha256": "ec157e8a4db19fa317726da7d9e857a34bbd37486b2e0e7e80e9c87e27fd964e",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 8,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-Competition-EXP-SLOT8",
+    "classification": "Selected independent recovery snapshot",
+    "source_files": 685,
+    "source_sha256": "0b8eb760d668dec8beb252c7a544eb39822fbd6527afc975a7a1b7d6dd3f7562",
+    "git_head": "6c977aefd4aa63605ff065aaf7db20285e0816cc",
+    "git_branch": "slot8-batch2b-continuous-20261212",
+    "dirty": false,
+    "slot_metadata": 8,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {
+      "hot.package.bin": "292a24acf3b65cb722046e0500f819630ee5cbd73839ebf6f89563fba300e89d",
+      "cold.package.bin": "fdba499f9aece5e94c3cf1e1807f9482ed8495eff1ea29d2145c9e8b075e14f6",
+      "hot.package.elf": "b07a224a0db6e88b65d98b4c14cde4c95817068d84246d918131156abec19f21",
+      "cold.package.elf": "11930e6f3acf656563384fea1596ce96a53b01975356d1a48cd90be2444c74a9"
+    }
+  },
+  {
+    "project": "2474V Startup Recovery",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 413,
+    "source_sha256": "b62e6efffe9c9ec15d1531552f13c4278f5727ac884734e64d9a9c964a60caf5",
+    "git_head": "82b77ae1fbfc3ee46d071ce33112312876abcd47",
+    "git_branch": "startup-recovery-checkpoint-2026-11-06",
+    "dirty": true,
+    "slot_metadata": 1,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V Startup Recovery/diagnostics/lift_conflict/brain_project",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 1,
+    "source_sha256": "2afbc65acd2e4549b71c7d13badde59fe4385840fed7728354a3fbed220b76f7",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "kernel": "4.1.1"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V Startup Recovery/output/startup-investigation-20261102/before",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 0,
+    "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V Startup Recovery/output/ez-source-verification/upstream",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 361,
+    "source_sha256": "a4579d3200e1755d11318dd39afedd68c612c14b1db3232e53aad8b7ed8e6484",
+    "git_head": "de322910376b2d3ba152ca8ae744d071a86ded6b",
+    "git_branch": "",
+    "dirty": false,
+    "slot_metadata": 1,
+    "dependencies": {
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V Startup Recovery/output/powered-safety-20261030/build",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 385,
+    "source_sha256": "ab68c1dbcc2628a7a64613b42c4b3b118af2ac89a6c328ce8d6258733a421d9f",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {
+      "hot.package.bin": "ee9e882d6968a1ad07f4fd5a67d528eaf9c4d09044c0ac2b1cb149e66e9c30c0",
+      "cold.package.bin": "dfcdb55c72d917a9a17600b3bb7d576adb33ebbd9bea4243af529ec78ce2ec42",
+      "hot.package.elf": "15c15695c494d0dcb0a810cb4b2d0ba2ff67af7cc2a1beaba2b4a5e1fc33e90f",
+      "cold.package.elf": "78b714d070aa5e4f8bbd35d1d78d6e43cf4524b033ef77e3e512f650f3f90105"
+    }
+  },
+  {
+    "project": "2474V Startup Recovery/output/auton-toggle/build",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 389,
+    "source_sha256": "99b5567a3d72395b6057d8effbd88dc104f8d2783c3d47e68661d84ceb0c76ce",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {
+      "hot.package.bin": "064d62fe7d447b221882dab853cfacd4da034ff305a1806168377d6e315e1b6d",
+      "cold.package.bin": "d94276eeb2ba3f78c2b747b91da9f138448826d0f411e77cd009886dbcd2840a",
+      "hot.package.elf": "11c6474f8e43ec25856aff2fd090bf58f6e1c123f0a49486bc0c1a7c90682d72",
+      "cold.package.elf": "3e3077d69a04c61fa4d2fb9b826905d453f28cf18e15d53dde74d5d8df1a1cfb"
+    }
+  },
+  {
+    "project": "2474V Startup Recovery/output/full-system-diag/before",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 386,
+    "source_sha256": "9a210ba16691f838316738c706491dc74377abaa03bbbe8fb07c80d7ba3f8c17",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V Startup Recovery/output/safety-removal-20261101-143137/backup",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 389,
+    "source_sha256": "342b03a5e6045961e81cda205e8499dd9ba7061e919346196d6338c82606b1f6",
+    "git_head": "b536874275c28d97c7489f9a038fb39cda257576",
+    "git_branch": "full-system-diagnostic-2026-11-01",
+    "dirty": false,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {
+      "hot.package.bin": "7c82d959f01d58fb855d21b0bbd876912b7a530ea23d526b7d29a04d880e3792",
+      "cold.package.bin": "ed011724829600414314dde566586bd164f488d18075e09d331a280edc77cd96",
+      "hot.package.elf": "c10f70bd9b01246385bee9b6c490c0c049d4eea5b67e994e0a367b16fd55a38f",
+      "cold.package.elf": "9be6a4e011d9ca526cca1f2a36b3eea1e461d7dff9ec6b0278b51d0032a1220c"
+    }
+  },
+  {
+    "project": "2474V Startup Recovery/output/ez-source-verification/upstream/EZ-Template-Example-Project",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 340,
+    "source_sha256": "2c26a103bf32773c0fdf37b57ae1d2ad81235e89e6babe720a81efaf4166d116",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V Startup Recovery/output/safety-removal-20261101-143137/backup/output/preauton-review-20261030/build",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 385,
+    "source_sha256": "ab68c1dbcc2628a7a64613b42c4b3b118af2ac89a6c328ce8d6258733a421d9f",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {
+      "hot.package.bin": "8f9faefc8a336408f5a1531cc79f916af063dea67108835fb45c0cb1813db67e",
+      "cold.package.bin": "dfcdb55c72d917a9a17600b3bb7d576adb33ebbd9bea4243af529ec78ce2ec42",
+      "hot.package.elf": "ff5cdbdc99f838f709b6887d7573dd44543144216142fb899b0827410e0ca029",
+      "cold.package.elf": "6e3e85374ef670ef94f8f6fa740f0518537f826a7ba1079d94e13b13d58afec8"
+    }
+  },
+  {
+    "project": "2474V Startup Recovery/output/safety-removal-20261101-143137/backup/output/powered-safety-20261030/build",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 385,
+    "source_sha256": "ab68c1dbcc2628a7a64613b42c4b3b118af2ac89a6c328ce8d6258733a421d9f",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {
+      "hot.package.bin": "ee9e882d6968a1ad07f4fd5a67d528eaf9c4d09044c0ac2b1cb149e66e9c30c0",
+      "cold.package.bin": "dfcdb55c72d917a9a17600b3bb7d576adb33ebbd9bea4243af529ec78ce2ec42",
+      "hot.package.elf": "15c15695c494d0dcb0a810cb4b2d0ba2ff67af7cc2a1beaba2b4a5e1fc33e90f",
+      "cold.package.elf": "78b714d070aa5e4f8bbd35d1d78d6e43cf4524b033ef77e3e512f650f3f90105"
+    }
+  },
+  {
+    "project": "2474V Startup Recovery/output/safety-removal-20261101-143137/backup/output/foundation-safety/review-build",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 389,
+    "source_sha256": "9ffe5cd93f74b866e244f9771935375f99ad57ddf2961b4e3473d79a526c69d7",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {
+      "hot.package.bin": "c3391f30933b899dce128fc1f7dba918b16503232f5494d927a9033540b479fb",
+      "cold.package.bin": "d94276eeb2ba3f78c2b747b91da9f138448826d0f411e77cd009886dbcd2840a",
+      "hot.package.elf": "08901dfe7567de0c55fa1a6d02c4493e41ff33180463cdeec7a096e4b59ea693",
+      "cold.package.elf": "5147cf71970f227d03e145cfc2ee643c0f46e873788d66b4e4ffc52adeb61a0c"
+    }
+  },
+  {
+    "project": "2474V Startup Recovery/output/preauton-review-20261030/build",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 385,
+    "source_sha256": "ab68c1dbcc2628a7a64613b42c4b3b118af2ac89a6c328ce8d6258733a421d9f",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {
+      "hot.package.bin": "8f9faefc8a336408f5a1531cc79f916af063dea67108835fb45c0cb1813db67e",
+      "cold.package.bin": "dfcdb55c72d917a9a17600b3bb7d576adb33ebbd9bea4243af529ec78ce2ec42",
+      "hot.package.elf": "ff5cdbdc99f838f709b6887d7573dd44543144216142fb899b0827410e0ca029",
+      "cold.package.elf": "6e3e85374ef670ef94f8f6fa740f0518537f826a7ba1079d94e13b13d58afec8"
+    }
+  },
+  {
+    "project": "2474V Startup Recovery/output/safety-removal-20261101-143137/backup/output/auton-toggle/build",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 389,
+    "source_sha256": "99b5567a3d72395b6057d8effbd88dc104f8d2783c3d47e68661d84ceb0c76ce",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {
+      "hot.package.bin": "064d62fe7d447b221882dab853cfacd4da034ff305a1806168377d6e315e1b6d",
+      "cold.package.bin": "d94276eeb2ba3f78c2b747b91da9f138448826d0f411e77cd009886dbcd2840a",
+      "hot.package.elf": "11c6474f8e43ec25856aff2fd090bf58f6e1c123f0a49486bc0c1a7c90682d72",
+      "cold.package.elf": "3e3077d69a04c61fa4d2fb9b826905d453f28cf18e15d53dde74d5d8df1a1cfb"
+    }
+  },
+  {
+    "project": "2474V Startup Recovery/output/safety-removal-20261101-143137/backup/output/full-system-diag/before",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 386,
+    "source_sha256": "9a210ba16691f838316738c706491dc74377abaa03bbbe8fb07c80d7ba3f8c17",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V Startup Recovery/output/foundation-safety/review-build",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 389,
+    "source_sha256": "9ffe5cd93f74b866e244f9771935375f99ad57ddf2961b4e3473d79a526c69d7",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {
+      "hot.package.bin": "c3391f30933b899dce128fc1f7dba918b16503232f5494d927a9033540b479fb",
+      "cold.package.bin": "d94276eeb2ba3f78c2b747b91da9f138448826d0f411e77cd009886dbcd2840a",
+      "hot.package.elf": "08901dfe7567de0c55fa1a6d02c4493e41ff33180463cdeec7a096e4b59ea693",
+      "cold.package.elf": "5147cf71970f227d03e145cfc2ee643c0f46e873788d66b4e4ffc52adeb61a0c"
+    }
+  },
+  {
+    "project": "2474V Startup Recovery/output/foundation-safety/build",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 389,
+    "source_sha256": "b5cfb041b39a952c383a6b875b135f8831b68ebf862af70ce582c68c5922d313",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {
+      "hot.package.bin": "0476cbdd79188a19ddae7e5b3c5fcb50df10fd8bed43be577f3b14e10bcf4216",
+      "cold.package.bin": "07c656eabd2efe90cf3c91ffd04f4591df00319341ed86254662e723e1427b58",
+      "hot.package.elf": "b39da5cc0a160f645d9c711eac7d774bc8362881377b731e490108a36095f938",
+      "cold.package.elf": "691d458ba2d318d0b29351d0e7873583e2fdc3911425989d08bf6042d79393e4"
+    }
+  },
+  {
+    "project": "2474V Startup Recovery/output/safety-removal-20261101-143137/backup/output/foundation-safety/final-build",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 389,
+    "source_sha256": "02ef914cb2de52835b10edeefc3c1ddc38589ba5eef90b377fd50325ddf5d2da",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {
+      "hot.package.bin": "b812ffb61a954843b24cd51dad9f48fd27d5aea17c3e5010ea649ed3a1990eb0",
+      "cold.package.bin": "78b1541dbd0834a4a96720bf32c3f3d003fb50087daf63acd6b2faf73e98c4cd",
+      "hot.package.elf": "98887f5d988f41793bb437ec57d6b53848f1dc36d73bf4abeaff48e3d67efb4b",
+      "cold.package.elf": "14d2bca79c56c970731e0bbb34e7ac2d21b16ac39bcf909df43997d2e51b8d03"
+    }
+  },
+  {
+    "project": "2474V Startup Recovery/output/foundation-safety/final-build",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 389,
+    "source_sha256": "02ef914cb2de52835b10edeefc3c1ddc38589ba5eef90b377fd50325ddf5d2da",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {
+      "hot.package.bin": "b812ffb61a954843b24cd51dad9f48fd27d5aea17c3e5010ea649ed3a1990eb0",
+      "cold.package.bin": "78b1541dbd0834a4a96720bf32c3f3d003fb50087daf63acd6b2faf73e98c4cd",
+      "hot.package.elf": "98887f5d988f41793bb437ec57d6b53848f1dc36d73bf4abeaff48e3d67efb4b",
+      "cold.package.elf": "14d2bca79c56c970731e0bbb34e7ac2d21b16ac39bcf909df43997d2e51b8d03"
+    }
+  },
+  {
+    "project": "2474V Startup Recovery/output/safety-removal-20261101-143137/backup/output/foundation-removal/before",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 389,
+    "source_sha256": "1da684458121804f1bf6577bbe1ac4885c3c2cc025e307c68c5411d19e24b95e",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V Startup Recovery/output/foundation-safety/baseline",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 385,
+    "source_sha256": "ab68c1dbcc2628a7a64613b42c4b3b118af2ac89a6c328ce8d6258733a421d9f",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V Startup Recovery/output/safety-removal-20261101-143137/backup/output/ez-source-verification/upstream",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 361,
+    "source_sha256": "a4579d3200e1755d11318dd39afedd68c612c14b1db3232e53aad8b7ed8e6484",
+    "git_head": "de322910376b2d3ba152ca8ae744d071a86ded6b",
+    "git_branch": "",
+    "dirty": false,
+    "slot_metadata": 1,
+    "dependencies": {
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V Startup Recovery/output/foundation-removal/before",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 389,
+    "source_sha256": "1da684458121804f1bf6577bbe1ac4885c3c2cc025e307c68c5411d19e24b95e",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V Startup Recovery/output/safety-removal-20261101-143137/backup/output/ez-source-verification/upstream/EZ-Template-Example-Project",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 340,
+    "source_sha256": "2c26a103bf32773c0fdf37b57ae1d2ad81235e89e6babe720a81efaf4166d116",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V Startup Recovery/output/safety-removal-20261101-143137/backup/output/foundation-safety/build",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 389,
+    "source_sha256": "b5cfb041b39a952c383a6b875b135f8831b68ebf862af70ce582c68c5922d313",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {
+      "hot.package.bin": "0476cbdd79188a19ddae7e5b3c5fcb50df10fd8bed43be577f3b14e10bcf4216",
+      "cold.package.bin": "07c656eabd2efe90cf3c91ffd04f4591df00319341ed86254662e723e1427b58",
+      "hot.package.elf": "b39da5cc0a160f645d9c711eac7d774bc8362881377b731e490108a36095f938",
+      "cold.package.elf": "691d458ba2d318d0b29351d0e7873583e2fdc3911425989d08bf6042d79393e4"
+    }
+  },
+  {
+    "project": "2474V Startup Recovery/output/safety-removal-20261101-143137/backup/output/foundation-safety/baseline",
+    "classification": "Historical/reference project; not selected as current",
+    "source_files": 385,
+    "source_sha256": "ab68c1dbcc2628a7a64613b42c4b3b118af2ac89a6c328ce8d6258733a421d9f",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": null,
+    "dependencies": {
+      "EZ-Template": "3.2.2",
+      "kernel": "4.1.1",
+      "liblvgl": "8.3.8",
+      "okapilib": "5.0.0"
+    },
+    "binaries": {}
+  },
+  {
+    "project": "2474V-PostCompetition-Sync-20261213/archive-source/2474V_Skills18_Slot3/2474V-Skills18-20261212",
+    "classification": "Selected independent recovery snapshot",
+    "source_files": 686,
+    "source_sha256": "3a4cfc7b62530fd49b99bfc59e512e621e384a7858483ebd8d1d918602a8962d",
+    "git_head": "",
+    "git_branch": "",
+    "dirty": null,
+    "slot_metadata": 3,
+    "dependencies": {
+      "LemLib": "0.5.6",
+      "kernel": "4.2.1",
+      "liblvgl": "9.2.0"
+    },
+    "binaries": {}
+  }
+]
